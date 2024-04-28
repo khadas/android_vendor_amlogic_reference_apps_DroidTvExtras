@@ -156,4 +156,12 @@
         android:persistent="false"
         android:title="@string/pq_picture_advanced_memc"/>
 
+    <ListPreference
+        android:key="pq_picture_advanced_film"
+        android:persistent="false"
+        android:entries="@array/pq_picture_advanced_film_entries"
+        android:entryValues="@array/pq_picture_advanced_film_entry_values"
+        android:title="@string/pq_picture_advanced_film"
+        android:summary="%s" />
+
 </PreferenceScreen>

@@ -2550,6 +2550,7 @@
     <string name="pq_picture_advanced_memc">MEMC</string>
     <string name="pq_picture_advanced_memc_switch">MEMC Switch</string>
     <string name="pq_picture_advanced_memc_demo_switch">MEMC Demo</string>
+    <string name="pq_picture_advanced_film">Film Mode</string>
     <string name="pq_picture_advanced_manual_gamma_level">Level</string>
     <string name="pq_picture_advanced_manual_gamma_rgain">R Gain</string>
     <string name="pq_picture_advanced_manual_gamma_ggain">G Gain</string>

@@ -66,6 +66,7 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
     private static final String PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE = "pq_picture_advanced_color_temperature";
     private static final String PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE = "pq_picture_advanced_color_customize";
     private static final String PQ_PICTURE_ADVANCED_MEMC = "pq_picture_advanced_memc";
+    private static final String PQ_PICTURE_ADVANCED_FILM = "pq_picture_advanced_film";
     private static final String PQ_PICTURE_T5 = "T963";
 
     private static final int PQ_PICTURE_ADVANCED_SOURCE_HDR = 1;
@@ -123,6 +124,7 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         final Preference pictureAdvancedColorTemperaturePref = (Preference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE);
         final Preference pictureAdvancedColorCustomizePref = (Preference) findPreference(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE);
         final Preference pictureAdvancedMemcPref = (Preference) findPreference(PQ_PICTURE_ADVANCED_MEMC);
+        final ListPreference pictureAdvancedFilmPref = (ListPreference) findPreference(PQ_PICTURE_ADVANCED_FILM);
 
         mSystemControlManager = SystemControlManager.getInstance();
         mHasMemc = mSystemControlManager.hasMemcFunc();
@@ -203,6 +205,10 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         } else {
             pictureAdvancedMemcPref.setVisible(false);
         }
+
+        pictureAdvancedFilmPref.setValueIndex(mPQSettingsManager.getFilmMakerMode());
+        pictureAdvancedFilmPref.setOnPreferenceChangeListener(this);
+
     }
 
     @Override
@@ -272,6 +278,11 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
                 break;
             case PQ_PICTURE_ADVANCED_DECONTOUR:
                 mPQSettingsManager.setAdvancedDecontourStatus(selection);
+                break;
+            case PQ_PICTURE_ADVANCED_FILM:
+                mPQSettingsManager.setFilmMakerMode(selection);
+                break;
+            default:
                 break;
         }
         return true;

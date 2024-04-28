@@ -1363,6 +1363,15 @@ public class PQSettingsManager {
         return mSystemControlManager.SetPQModuleDemoState(MEMC_DEMO, stateValue);
     }
 
+    public int getFilmMakerMode() {
+        return mSystemControlManager.GetFilmMakerMode();
+    }
+
+    public void setFilmMakerMode (int value) {
+        logDebug(TAG, false, "SetFilmMakerMode value:" + value);
+        mSystemControlManager.SetFilmMakerMode(value);
+    }
+
     public int getAisreDemoEnabled() {
         final int AISR_DEMO = 1;
         return mSystemControlManager.GetPQModuleDemoState(AISR_DEMO);
