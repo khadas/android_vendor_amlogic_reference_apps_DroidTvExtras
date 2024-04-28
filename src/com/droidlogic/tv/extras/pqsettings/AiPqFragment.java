@@ -88,7 +88,7 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
             mAipqLevelPref.setValueIndex(mPQSettingsManager.getAipqModeLevel());
             mAipqLevelPref.setOnPreferenceChangeListener(this);
         } else {
-            mAipqLevelPref.setVisible(false);
+            mAipqLevelPref.setEnabled(false);
         }
 
         mAisrLevelPref = (ListPreference) findPreference(KEY_LEVEL_AISR);
@@ -96,7 +96,7 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
             mAisrLevelPref.setValueIndex(mPQSettingsManager.getAisrModeLevel());
             mAisrLevelPref.setOnPreferenceChangeListener(this);
         } else {
-            mAisrLevelPref.setVisible(false);
+            mAisrLevelPref.setEnabled(false);
         }
 
         mEnableAipqInfoPref = (TwoStatePreference) findPreference(KEY_ENABLE_AIPQ_INFO);
@@ -105,12 +105,20 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
         mEnableAipqInfoPref.setChecked(mPQSettingsManager.getAipqInfo(PROP_AIPQ_ENABLE));
 
         mEnableAiColorPref = (TwoStatePreference) findPreference(KEY_ENABLE_AI_COLOR);
-        mEnableAiColorPref.setOnPreferenceChangeListener(this);
-        mEnableAiColorPref.setChecked(mPQSettingsManager.getAiColor() == 1);
+        if (mPQSettingsManager.hasAiColorFunc()) {
+            mEnableAiColorPref.setOnPreferenceChangeListener(this);
+            mEnableAiColorPref.setChecked(mPQSettingsManager.getAiColor() == 1);
+        } else {
+            mEnableAiColorPref.setEnabled(false);
+        }
 
         mEnableAisrDemoPref = (TwoStatePreference) findPreference(KEY_ENABLE_AISR_DEMO);
-        mEnableAisrDemoPref.setOnPreferenceChangeListener(this);
-        mEnableAisrDemoPref.setChecked(mPQSettingsManager.getAisreDemoEnabled() >= 1 ? true : false);
+        if (mPQSettingsManager.hasAisrFunc()) {
+            mEnableAisrDemoPref.setOnPreferenceChangeListener(this);
+            mEnableAisrDemoPref.setChecked(mPQSettingsManager.getAisreDemoEnabled() >= 1 ? true : false);
+        } else {
+            mEnableAisrDemoPref.setEnabled(false);
+        }
     }
 
     @Override

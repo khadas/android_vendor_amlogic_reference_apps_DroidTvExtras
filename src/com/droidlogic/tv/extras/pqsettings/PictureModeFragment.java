@@ -240,7 +240,7 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
 
         final Preference aipqPref = (Preference) findPreference(PQ_AI_PQ);
         if (!mPQSettingsManager.hasAipqFunc() && !mPQSettingsManager.hasAisrFunc()) {
-            aipqPref.setVisible(false);
+            aipqPref.setEnabled(false);
         }
 
         final Preference backlightPref = (Preference) findPreference(PQ_BACKLIGHT);

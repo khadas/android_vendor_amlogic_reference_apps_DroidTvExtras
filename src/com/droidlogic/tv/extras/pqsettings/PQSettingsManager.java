@@ -858,6 +858,10 @@ public class PQSettingsManager {
         return mSystemControlManager.hasAisrFunc();
     }
 
+    public boolean hasAiColorFunc() {
+        return mSystemControlManager.hasAiColorFunc();
+    }
+
     public int getAisrModeLevel() {
         return mSystemControlManager.GetAisrMode();
     }
