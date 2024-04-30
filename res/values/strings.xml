@@ -2532,6 +2532,7 @@
     <string name="pq_picture_advanced_dynamic_tone_mapping">Dynamic Tone Mapping</string>
     <string name="pq_picture_advanced_gamma">Gamma</string>
     <string name="pq_picture_advanced_dark_detail">Dark Detail</string>
+    <string name="pq_picture_advanced_dv_precision_detail">Dolby Vision precision detail</string>
     <string name="pq_picture_advanced_vrr_or_freesync">AMD FreeSync Premium Pro</string>
     <string name="pq_picture_advanced_manual_gamma">Manual Gamma</string>
     <string name="pq_picture_advanced_color_temperature">Color Temperature</string>

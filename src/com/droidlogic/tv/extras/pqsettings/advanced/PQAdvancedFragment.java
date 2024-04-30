@@ -60,6 +60,7 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
     private static final String PQ_PICTURE_ADVANCED_DECONTOUR = "pq_picture_advanced_decontour";
 
     private static final String PQ_PICTURE_ADVANCED_DARK_DETAIL = "pq_picture_advanced_dark_detail";
+    private static final String PQ_PICTURE_ADVANCED_DV_PRECISION_DETAIL = "pq_picture_advanced_dv_precision_detail";
     private static final String PQ_PICTURE_ADVANCED_VRR = "pq_picture_advanced_vrr";
     private static final String PQ_PICTURE_ADVANCED_GAMMA = "pq_picture_advanced_gamma";
     private static final String PQ_PICTURE_ADVANCED_MANUAL_GAMMA = "pq_picture_advanced_manual_gamma";
@@ -118,6 +119,7 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         final ListPreference pictureAdvancedDecontourPref = (ListPreference) findPreference(PQ_PICTURE_ADVANCED_DECONTOUR);
 
         final TwoStatePreference pictureAdvancedDarkDetailPref = (TwoStatePreference) findPreference(PQ_PICTURE_ADVANCED_DARK_DETAIL);
+        final TwoStatePreference pictureAdvancedDvPrecisionDetailPref = (TwoStatePreference) findPreference(PQ_PICTURE_ADVANCED_DV_PRECISION_DETAIL);
         final TwoStatePreference pictureAdvancedVRRPref = (TwoStatePreference) findPreference(PQ_PICTURE_ADVANCED_VRR);
         final Preference pictureAdvancedGammaPref = (Preference) findPreference(PQ_PICTURE_ADVANCED_GAMMA);
         final Preference pictureAdvancedManualGammaPref = (Preference) findPreference(PQ_PICTURE_ADVANCED_MANUAL_GAMMA);
@@ -187,6 +189,15 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
             pictureAdvancedDarkDetailPref.setVisible(false);
         }
 
+        if (-1 != mPQSettingsManager.getDolbyPrecisionDetail()) {
+            pictureAdvancedDvPrecisionDetailPref.setVisible(true);
+            pictureAdvancedDvPrecisionDetailPref.setOnPreferenceChangeListener(this);
+            pictureAdvancedDvPrecisionDetailPref.setChecked(
+                    mPQSettingsManager.getDolbyPrecisionDetail() == 1 ? true : false);
+        } else {
+            pictureAdvancedDvPrecisionDetailPref.setEnabled(false);
+        }
+
         pictureAdvancedVRRPref.setVisible(true);
         pictureAdvancedVRRPref.setOnPreferenceChangeListener(this);
         pictureAdvancedVRRPref.setChecked(mPQSettingsManager.getVrr());
@@ -228,6 +239,10 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         // the processing logic is separated separately
         if (TextUtils.equals(preference.getKey(), PQ_PICTURE_ADVANCED_DARK_DETAIL)) {
             mPQSettingsManager.setDolbyDarkDetail((boolean) newValue);
+            return true;
+        }
+        if (TextUtils.equals(preference.getKey(), PQ_PICTURE_ADVANCED_DV_PRECISION_DETAIL)) {
+            mPQSettingsManager.setDolbyPrecisionDetail((boolean) newValue);
             return true;
         }
         if (TextUtils.equals(preference.getKey(), PQ_PICTURE_ADVANCED_VRR)) {

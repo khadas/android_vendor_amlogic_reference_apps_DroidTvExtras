@@ -252,6 +252,17 @@ public class PQSettingsManager {
         return GetDolbyDarkDetailId == 1 ? true : false; //1 is on ,0 is off
     }
 
+    public void setDolbyPrecisionDetail(boolean enabled) {
+        logDebug(TAG, true, "enabled: " + enabled);
+        mSystemControlManager.SetAmDolbyPecisionDetail(enabled ? 1 : 0, mSave);
+    }
+
+    public int getDolbyPrecisionDetail(){
+        int GetDolbyDarkDetailId = mSystemControlManager.GetAmDolbyPecisionDetail();
+        logDebug(TAG, true, "GetDolbyDarkDetail: "+ GetDolbyDarkDetailId);
+        return mSystemControlManager.GetAmDolbyPecisionDetail();
+    }
+
     public boolean getVrr() {
         int vrrEnabled = mTvControlManager.GetVRREnable();
         logDebug(TAG, false, "vrrEnabled: " + vrrEnabled);
