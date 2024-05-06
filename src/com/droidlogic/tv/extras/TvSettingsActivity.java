@@ -22,9 +22,12 @@ import android.content.SharedPreferences;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.IntentFilter;
+import android.database.ContentObserver;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Message;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.transition.Scene;
 import android.transition.Slide;
 import android.transition.Transition;
@@ -58,6 +61,7 @@ public abstract class TvSettingsActivity extends FragmentActivity {
     public static final int MODE_LAUNCHER = 0;
     public static final int MODE_LIVE_TV = 1;
     private int mStartMode = MODE_LAUNCHER;
+    private MenuTimeValueChangeObserver mMenuTimeContentOb;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -151,6 +155,8 @@ public abstract class TvSettingsActivity extends FragmentActivity {
     @Override
     public void onResume() {
         registerSomeReceivers();
+        mMenuTimeContentOb = new MenuTimeValueChangeObserver();
+        getContentResolver().registerContentObserver(Settings.Global.getUriFor(TvOptionSettingManager.KEY_MENU_TIME), false, mMenuTimeContentOb);
         if (SettingsConstant.needDroidlogicCustomization(this)) {
             if (mStartMode == MODE_LIVE_TV) {
                 startShowActivityTimer();
@@ -162,6 +168,8 @@ public abstract class TvSettingsActivity extends FragmentActivity {
     @Override
     public void onPause() {
         super.onPause();
+        getContentResolver().unregisterContentObserver(mMenuTimeContentOb);
+        mMenuTimeContentOb = null;
         handler.removeMessages(0);
         Log.d(TAG, "onPause");
     }
@@ -339,4 +347,17 @@ public abstract class TvSettingsActivity extends FragmentActivity {
             sendBroadcast(intent);
         }
     };
+
+    public class MenuTimeValueChangeObserver extends ContentObserver {
+        public MenuTimeValueChangeObserver() {
+            super(new Handler());
+        }
+        @Override
+        public void onChange(boolean selfChange, Uri uri) {
+            super.onChange(selfChange, uri);
+            if (Settings.Global.getUriFor(TvOptionSettingManager.KEY_MENU_TIME).equals(uri)) {
+                startShowActivityTimer();
+            }
+        }
+    }
 }

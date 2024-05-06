@@ -234,6 +234,7 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
         } else if (TextUtils.equals(preference.getKey(), MENU_TIME)) {
             mTvOptionSettingManager.setMenuTime(selection);
             Settings.Global.putInt(getActivity().getContentResolver(), KEY_MENU_TIME, selection);
+            getActivity().getContentResolver().notifyChange(Settings.Global.getUriFor(KEY_MENU_TIME), null);
         } else if (TextUtils.equals(preference.getKey(), SLEEP_TIMER)) {
             mTvOptionSettingManager.setSleepTimer(selection);
         } else if (TextUtils.equals(preference.getKey(), NOSIGNAL_SLEEP_TIMER)) {
