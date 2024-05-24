@@ -75,6 +75,10 @@
         android:summary="%s"
         android:visibility="gone"/>
 
+    <SwitchPreference
+        android:key="pq_sdr_2_hdr"
+        android:persistent="true"
+        android:title="@string/pq_sdr_2_hdr" />
     <Preference
         android:fragment="com.droidlogic.tv.extras.pqsettings.AdjustValueFragment"
         android:key="pq_custom"

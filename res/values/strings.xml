@@ -2475,6 +2475,7 @@
     <string name="pq_picture_mode_dolbyvision">Picture Mode DolbyVision</string>
     <string name="pq_picture_mode_cvua">Picture Mode CVUA</string>
     <string name="pq_brightness">Brightness</string>
+    <string name="pq_sdr_2_hdr">SDR2HDR</string>
     <string name="pq_contrast">Contrast</string>
     <string name="pq_saturation">Saturation</string>
     <string name="pq_color">color</string>

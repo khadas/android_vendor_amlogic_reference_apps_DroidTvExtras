@@ -217,6 +217,14 @@ public class PQSettingsManager {
         }
     }
 
+    public void setSDR2HDR(boolean enabled) {
+        mSystemControlManager.SetSDR2HDR(enabled ? 1 : 0);
+    }
+
+    public boolean getSDR2HDR(){
+        return mSystemControlManager.GetSDR2HDR() == 1 ? true : false; //1 is on ,0 is off
+    }
+
     /**
      * When Picture Mode is FS2 signal, the display needs to obtain vrrmode.
      * @return VRRModeName

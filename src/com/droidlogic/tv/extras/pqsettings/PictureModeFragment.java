@@ -68,6 +68,7 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
     private boolean FLAG_PQ_PICTURE_MODE_DOLBYVISION = false;
     private boolean FLAG_PQ_PICTURE_MODE_CVUA = false;
 
+    private static final String PQ_SDR_2_HDR = "pq_sdr_2_hdr";
     private static final String PQ_CUSTOM = "pq_custom";
     private static final String PQ_AI_PQ = "ai_pq";
     private static final String PQ_ASPECT_RATIO = "pq_aspect_ratio";
@@ -208,6 +209,14 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
             mPicturemodePref.setEntryValues(setHdmiPicEntryValues());
         }
 
+        final TwoStatePreference pqSdr2HdrPref = (TwoStatePreference) findPreference(PQ_SDR_2_HDR);
+        if (FLAG_PQ_PICTURE_MODE_SDR) {
+            pqSdr2HdrPref.setOnPreferenceChangeListener(this);
+            pqSdr2HdrPref.setChecked(mPQSettingsManager.getSDR2HDR());
+        } else {
+            pqSdr2HdrPref.setEnabled(false);
+        }
+
         logDebug(TAG, true, "curPictureMode:" + curPictureMode
                 + " isTv:" + isTv + " isLiveTv:" + is_from_live_tv);
         setPicturMode(isTv, curPictureMode);
@@ -313,6 +322,8 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
         } else if (TextUtils.equals(preference.getKey(), PQ_ASPECT_RATIO)) {
             final int selection = Integer.parseInt((String)newValue);
             mPQSettingsManager.setAspectRatio(selection);
+        }else if (TextUtils.equals(preference.getKey(), PQ_SDR_2_HDR)) {
+            mPQSettingsManager.setSDR2HDR(((boolean) newValue));
         }
         return true;
     }
