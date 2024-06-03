@@ -566,6 +566,7 @@
         <item>sport</item>
         <item>monitor</item>
         <item>game</item>
+        <item>filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_sdr_entry_values" translatable="false">
         <item>vivid</item>
@@ -574,6 +575,7 @@
         <item>sport</item>
         <item>monitor</item>
         <item>game</item>
+        <item>filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10_no_game_entries">
         <item>hdr10 vivid</item>
@@ -594,6 +596,7 @@
         <item>hdr10 cinema</item>
         <item>hdr10 sport</item>
         <item>hdr10 game</item>
+        <item>hdr10 filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
         <item>vivid</item>
@@ -601,6 +604,7 @@
         <item>cinema</item>
         <item>sport</item>
         <item>game</item>
+        <item>filmmaker</item>
     </string-array>
 
     <string-array name="pq_picture_mode_hdr10plus_entries">
@@ -608,12 +612,14 @@
         <item>hdr10+ standard</item>
         <item>hdr10+ cinema</item>
         <item>hdr10+ sport</item>
+        <item>hdr10+ filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
         <item>vivid</item>
         <item>standard</item>
         <item>cinema</item>
         <item>sport</item>
+        <item>filmmaker</item>
     </string-array>
 
     <string-array name="pq_picture_mode_hlg_entries">
@@ -621,23 +627,27 @@
         <item>hlg standard</item>
         <item>hlg cinema</item>
         <item>hlg sport</item>
+        <item>hlg filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
         <item>vivid</item>
         <item>standard</item>
         <item>cinema</item>
         <item>sport</item>
+        <item>filmmaker</item>
     </string-array>
 
     <string-array name="pq_picture_mode_dolbyvision_entries">
         <item>dolbyvision bright</item>
         <item>dolbyvision dark</item>
         <item>dolbyvision game</item>
+        <item>dolbyvision filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
         <item>bright</item>
         <item>dark</item>
         <item>game</item>
+        <item>filmmaker</item>
     </string-array>
 
     <string-array name="pq_picture_mode_cvua_entries">
