@@ -36,10 +36,13 @@
         android:entryValues="@array/pq_ai_sr_entry_values"
         android:title="@string/ai_sr_enable"
         android:summary="%s" />
-    <SwitchPreference
+    <ListPreference
         android:key="ai_color_enable"
         android:persistent="true"
-        android:title="@string/ai_color_enable" />
+        android:entries="@array/pq_ai_color_entries"
+        android:entryValues="@array/pq_ai_color_entry_values"
+        android:title="@string/ai_color_enable"
+        android:summary="%s"/>
     <SwitchPreference android:key="ai_pq_aisr_demo_switch"
         android:persistent="true"
         android:title="@string/ai_pq_aisr_demo_switch" />

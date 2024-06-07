@@ -53,7 +53,7 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
     private ListPreference mAipqLevelPref;
     private ListPreference mAisrLevelPref;
     private TwoStatePreference mEnableAipqInfoPref;
-    private TwoStatePreference mEnableAiColorPref;
+    private ListPreference mEnableAiColorPref;
     private TwoStatePreference mEnableAisrDemoPref;
 
     private PQSettingsManager mPQSettingsManager;
@@ -104,10 +104,10 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
         logDebug(TAG, false, "init Aipqinfo: " + mPQSettingsManager.getAipqInfo(PROP_AIPQ_ENABLE));
         mEnableAipqInfoPref.setChecked(mPQSettingsManager.getAipqInfo(PROP_AIPQ_ENABLE));
 
-        mEnableAiColorPref = (TwoStatePreference) findPreference(KEY_ENABLE_AI_COLOR);
+        mEnableAiColorPref = (ListPreference) findPreference(KEY_ENABLE_AI_COLOR);
         if (mPQSettingsManager.hasAiColorFunc()) {
             mEnableAiColorPref.setOnPreferenceChangeListener(this);
-            mEnableAiColorPref.setChecked(mPQSettingsManager.getAiColor() == 1);
+            mEnableAiColorPref.setValueIndex(mPQSettingsManager.getAiColor());
         } else {
             mEnableAiColorPref.setEnabled(false);
         }
@@ -152,7 +152,7 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
         } else if (TextUtils.equals(preference.getKey(), KEY_LEVEL_AISR)) {
             mPQSettingsManager.setAisrModeLevel(Integer.parseInt((String) newValue), isSave);
         } else if (TextUtils.equals(preference.getKey(), KEY_ENABLE_AI_COLOR)) {
-            mPQSettingsManager.setAiColor(((boolean) newValue) == true ? 1 : 0, 1);
+            mPQSettingsManager.setAiColor(Integer.parseInt((String) newValue), isSave);
         } else if (TextUtils.equals(preference.getKey(), KEY_ENABLE_AISR_DEMO)) {
             turnOnAiSRDemo((boolean) newValue);
         }
