@@ -101,7 +101,7 @@
         <uses-library android:name="droidlogic.tv.software.core"/>
 
         <activity android:name=".MainActivity"
-              android:label="@string/picture_settings_title"
+              android:label="@string/settings_app_name"
               android:theme="@style/TvSettingsActivityTheme"
               android:configChanges="keyboard|keyboardHidden|navigation"
               android:excludeFromRecents="true"
@@ -123,22 +123,13 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <intent-filter>
-                <action android:name="com.android.tv.action.VIEW_INPUTS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
         </activity>
 
         <activity android:configChanges="keyboard|keyboardHidden|navigation"
               android:name=".pqsettings.PictureModeActivity"
               android:excludeFromRecents="true"
               android:theme="@style/Theme.Settings.Transparent"
-              android:label="@string/picture_settings_title"
               android:exported="true">
-            <intent-filter>
-                <action android:name="android.settings.DISPLAY_SETTINGS" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
         </activity>
 
         <activity
