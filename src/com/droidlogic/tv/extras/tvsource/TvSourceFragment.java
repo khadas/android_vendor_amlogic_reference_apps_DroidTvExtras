@@ -37,6 +37,7 @@ import androidx.preference.TwoStatePreference;
 import android.text.TextUtils;
 import android.widget.ListAdapter;
 
+import com.droidlogic.app.AudioSettingManager;
 import com.droidlogic.app.DataProviderManager;
 import com.droidlogic.tv.extras.SettingsConstant;
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
@@ -258,6 +259,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
             List<HdmiDeviceInfo> hdmiList = getHdmiList();
             HdmiDeviceInfo audioSystem = getOrigHdmiDevice(LOGICAL_ADDRESS_AUDIO_SYSTEM, hdmiList);
 
+            AudioSettingManager audioSettingManager = AudioSettingManager.getInstance(themedContext);
             boolean isGTV = themedContext.getPackageManager().hasSystemFeature(AMATI_FEATURE);
             boolean calledByIntent = false;
             if (mContext != null) {
@@ -285,6 +287,15 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                 logDebug(TAG, false, "updatePreferenceFragment input " + input + "-->" + input.getType());
                 if (input.isHidden(themedContext)) {
                     logDebug(TAG, false, "updatePreferenceFragment this input hidden");
+                    continue;
+                }
+
+                int deviceId = DroidLogicTvUtils.getHardwareDeviceId(input);
+                if (!audioSettingManager.isSoundBarModeEnabled()
+                        && (deviceId == DroidLogicTvUtils.DEVICE_ID_SPDIF
+                        || deviceId == DroidLogicTvUtils.DEVICE_ID_AUX
+                        || deviceId == DroidLogicTvUtils.DEVICE_ID_ARC)) {
+                    logDebug(TAG, true, "updatePreferenceFragment , not a Soundbar scene");
                     continue;
                 }
                 if (input.isPassthroughInput() && input.getParentId() != null) {
