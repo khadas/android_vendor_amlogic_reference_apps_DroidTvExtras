@@ -149,14 +149,21 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         pictureAdvancedColorRangeModePref.setOnPreferenceChangeListener(this);
         pictureAdvancedColorSpacePref.setValueIndex(mPQSettingsManager.getAdvancedColorSpaceStatus());
         pictureAdvancedColorSpacePref.setOnPreferenceChangeListener(this);
-        pictureAdvancedGlobalDimmingPref.setValueIndex(mPQSettingsManager.getAdvancedGlobalDimmingStatus());
-        pictureAdvancedGlobalDimmingPref.setOnPreferenceChangeListener(this);
 
-        if (mHasLocalDimming) {
+        if (mPQSettingsManager.hasPqCaseFunc(
+                SystemControlManager.PqFuncCase.PQ_CASE_FUNC_GLOBAL_DIMMING)) {
+            pictureAdvancedGlobalDimmingPref.setValueIndex(mPQSettingsManager.getAdvancedGlobalDimmingStatus());
+            pictureAdvancedGlobalDimmingPref.setOnPreferenceChangeListener(this);
+        } else {
+            pictureAdvancedGlobalDimmingPref.setEnabled(false);
+        }
+
+        if (mPQSettingsManager.hasPqCaseFunc(
+                SystemControlManager.PqFuncCase.PQ_CASE_FUNC_LOCAL_DIMMING)) {
             pictureAdvancedLocalDimmingPref.setValueIndex(mPQSettingsManager.getAdvancedLocalDimmingStatus());
             pictureAdvancedLocalDimmingPref.setOnPreferenceChangeListener(this);
         } else {
-            pictureAdvancedLocalDimmingPref.setVisible(false);
+            pictureAdvancedLocalDimmingPref.setEnabled(false);
         }
 
         pictureAdvancedBlackStretchPref.setValueIndex(mPQSettingsManager.getAdvancedBlackStretchStatus());
@@ -169,11 +176,20 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         pictureAdvancedSRPref.setOnPreferenceChangeListener(this);
         pictureAdvancedDNRPref.setValueIndex(mPQSettingsManager.getDnrStatus());
         pictureAdvancedDNRPref.setOnPreferenceChangeListener(this);
-        pictureAdvancedDeBlockPref.setValueIndex(mPQSettingsManager.getAdvancedDeBlockStatus());
-        pictureAdvancedDeBlockPref.setOnPreferenceChangeListener(this);
-        pictureAdvancedDeMosquitoPref.setValueIndex(mPQSettingsManager.getAdvancedDeMosquitoStatus());
-        pictureAdvancedDeMosquitoPref.setOnPreferenceChangeListener(this);
-
+        if (mPQSettingsManager.hasPqCaseFunc(
+                SystemControlManager.PqFuncCase.PQ_CASE_FUNC_DEBLOCK)) {
+            pictureAdvancedDeBlockPref.setValueIndex(mPQSettingsManager.getAdvancedDeBlockStatus());
+            pictureAdvancedDeBlockPref.setOnPreferenceChangeListener(this);
+        } else {
+            pictureAdvancedDeBlockPref.setEnabled(false);
+        }
+        if (mPQSettingsManager.hasPqCaseFunc(
+                SystemControlManager.PqFuncCase.PQ_CASE_FUNC_DEMOSQUITO)) {
+            pictureAdvancedDeMosquitoPref.setValueIndex(mPQSettingsManager.getAdvancedDeMosquitoStatus());
+            pictureAdvancedDeMosquitoPref.setOnPreferenceChangeListener(this);
+        } else {
+            pictureAdvancedDeMosquitoPref.setEnabled(false);
+        }
         if (mPQSettingsManager.hasSmoothPlusFunc()) {
             pictureAdvancedDecontourPref.setValueIndex(mPQSettingsManager.getAdvancedDecontourStatus());
             pictureAdvancedDecontourPref.setOnPreferenceChangeListener(this);

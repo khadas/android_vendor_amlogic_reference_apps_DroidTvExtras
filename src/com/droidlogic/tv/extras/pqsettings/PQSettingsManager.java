@@ -1466,4 +1466,10 @@ public class PQSettingsManager {
     public boolean hasSmoothPlusFunc() {
         return mSystemControlManager.hasSmoothPlusFunc();
     }
+
+    public boolean hasPqCaseFunc(SystemControlManager.PqFuncCase type) {
+        boolean isSupported = mSystemControlManager.hasPqCaseFunc(type);
+        logDebug(TAG, true, type + ", isSupported:" + isSupported);
+        return isSupported;
+    }
 }
