@@ -30,6 +30,7 @@ import android.os.Bundle;
 import android.os.SystemClock;
 import android.os.SystemProperties;
 import android.provider.Settings;
+import android.sysprop.HdmiProperties;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
@@ -54,6 +55,7 @@ import com.droidlogic.app.tv.TvScanConfig;
 import com.droidlogic.app.tv.ChannelInfo;
 
 import android.hardware.hdmi.HdmiControlManager;
+import android.hardware.hdmi.HdmiSwitchClient;
 import android.hardware.hdmi.HdmiTvClient;
 import android.media.tv.TvInputHardwareInfo;
 
@@ -104,6 +106,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     private String mStartPackage;
 
     private HdmiTvClient mTvClient;
+    private HdmiSwitchClient mSwitchClient;
 
     // if Fragment has no nullary constructor, it might throw InstantiationException, so add this constructor.
     // For more details, you can visit http://blog.csdn.net/xplee0576/article/details/43057633 .
@@ -119,6 +122,9 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
         mHdmiControlManager = (HdmiControlManager) context.getSystemService(Context.HDMI_CONTROL_SERVICE);
         if (mHdmiControlManager != null) {
             mTvClient = mHdmiControlManager.getTvClient();
+            if (HdmiProperties.is_switch().orElse(false)) {
+                mSwitchClient = mHdmiControlManager.getSwitchClient();
+            }
         }
     }
 
@@ -426,11 +432,16 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     }
 
     private List<HdmiDeviceInfo> getHdmiList() {
-        if (mTvClient == null) {
-            logDebug(TAG, true, "mTvClient null!");
+        if (mTvClient == null && mSwitchClient == null) {
+            logDebug(TAG, true, "mTvClient and mSwitchClient null!");
             return null;
         }
-        return mTvClient.getDeviceList();
+        if (mTvClient != null) {
+            return mTvClient.getDeviceList();
+        } else if (mSwitchClient != null) {
+            return mSwitchClient.getDeviceList();
+        }
+        return null;
     }
 
     /**
