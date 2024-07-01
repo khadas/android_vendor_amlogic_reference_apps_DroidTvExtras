@@ -65,6 +65,7 @@ public class PQSettingsManager {
     public static final String STATUS_HR                            = "hr";
     public static final String STATUS_GAME                          = "game";
     public static final String STATUS_USER                          = "user";
+    public static final String FILMMAKER                          = "filmmaker";
     public static final String STATUS_WARM                          = "warm";
     public static final String STATUS_MUSIC                         = "music";
     public static final String STATUS_NEWS                          = "news";
@@ -171,7 +172,7 @@ public class PQSettingsManager {
 
     public static final int PIC_DV_DARK = 12;
     public static final int PIC_DV_BRIGHT = 13;
-
+    public static final int PIC_FILMMAKER = 16;
 
     public static final int VRR_BASIC = 1;
     public static final int FreeSync = 2;
@@ -212,6 +213,8 @@ public class PQSettingsManager {
                 return STATUS_DARK;
             case PIC_HR:
                 return STATUS_HR;
+            case PIC_FILMMAKER:
+                return FILMMAKER;
             default:
                 return STATUS_STANDARD;
         }
@@ -728,6 +731,8 @@ public class PQSettingsManager {
             mSystemControlManager.SetPQMode(PIC_DV_DARK, mSave, 0);
         } else if (mode.equals(STATUS_HR)) {
             // mSystemControlManager.SetPQMode(PIC_HR, mSave, 0);
+        }else if (mode.equals(FILMMAKER)) {
+            mSystemControlManager.SetPQMode(PIC_FILMMAKER, mSave, 0);
         }
     }
 
