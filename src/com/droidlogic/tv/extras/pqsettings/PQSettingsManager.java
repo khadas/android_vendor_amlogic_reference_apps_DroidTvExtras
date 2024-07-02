@@ -863,6 +863,10 @@ public class PQSettingsManager {
         return mSystemControlManager.hasAisrFunc();
     }
 
+    public boolean isAisrLevelEnableMenu() {
+        return (mSystemControlManager.GetAisrLevelStatus() > 2);
+    }
+
     public boolean hasAiColorFunc() {
         return mSystemControlManager.hasAiColorFunc();
     }

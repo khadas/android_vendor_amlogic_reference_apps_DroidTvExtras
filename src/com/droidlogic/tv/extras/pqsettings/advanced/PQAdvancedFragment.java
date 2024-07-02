@@ -41,6 +41,7 @@ import com.droidlogic.tv.extras.R;
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
 import com.droidlogic.tv.extras.pqsettings.PQSettingsManager;
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
+import com.droidlogic.app.SystemControlManager;
 
 public class PQAdvancedFragment extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
     private static final String TAG = "PQAdvancedFragment";
@@ -140,16 +141,26 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
             pictureAdvancedDynamicToneMappingPref.setValueIndex(mPQSettingsManager.getAdvancedDynamicToneMappingStatus());
             pictureAdvancedDynamicToneMappingPref.setOnPreferenceChangeListener(this);
         } else {
-            pictureAdvancedDynamicToneMappingPref.setVisible(false);
+            pictureAdvancedDynamicToneMappingPref.setEnabled(false);
         }
-
-        pictureAdvancedColorManagementPref.setValueIndex(mPQSettingsManager.getAdvancedColorManagementStatus());
-        pictureAdvancedColorManagementPref.setOnPreferenceChangeListener(this);
-        pictureAdvancedColorRangeModePref.setValueIndex(mPQSettingsManager.getHdmiColorRangeStatus());
-        pictureAdvancedColorRangeModePref.setOnPreferenceChangeListener(this);
-        pictureAdvancedColorSpacePref.setValueIndex(mPQSettingsManager.getAdvancedColorSpaceStatus());
-        pictureAdvancedColorSpacePref.setOnPreferenceChangeListener(this);
-
+        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_MANAGEMENT)) {
+            pictureAdvancedColorManagementPref.setValueIndex(mPQSettingsManager.getAdvancedColorManagementStatus());
+            pictureAdvancedColorManagementPref.setOnPreferenceChangeListener(this);
+        } else {
+            pictureAdvancedColorManagementPref.setEnabled(false);
+        }
+        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_RANGE_MODE)) {
+            pictureAdvancedColorRangeModePref.setValueIndex(mPQSettingsManager.getHdmiColorRangeStatus());
+            pictureAdvancedColorRangeModePref.setOnPreferenceChangeListener(this);
+        } else {
+            pictureAdvancedColorRangeModePref.setEnabled(false);
+        }
+        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_SPACE)) {
+            pictureAdvancedColorSpacePref.setValueIndex(mPQSettingsManager.getAdvancedColorSpaceStatus());
+            pictureAdvancedColorSpacePref.setOnPreferenceChangeListener(this);
+        } else {
+            pictureAdvancedColorSpacePref.setEnabled(false);
+        }
         if (mPQSettingsManager.hasPqCaseFunc(
                 SystemControlManager.PqFuncCase.PQ_CASE_FUNC_GLOBAL_DIMMING)) {
             pictureAdvancedGlobalDimmingPref.setValueIndex(mPQSettingsManager.getAdvancedGlobalDimmingStatus());
@@ -166,16 +177,36 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
             pictureAdvancedLocalDimmingPref.setEnabled(false);
         }
 
-        pictureAdvancedBlackStretchPref.setValueIndex(mPQSettingsManager.getAdvancedBlackStretchStatus());
-        pictureAdvancedBlackStretchPref.setOnPreferenceChangeListener(this);
-        pictureAdvancedDNLPPref.setValueIndex(mPQSettingsManager.getAdvancedDNLPStatus());
-        pictureAdvancedDNLPPref.setOnPreferenceChangeListener(this);
-        pictureAdvancedLocalContrastPref.setValueIndex(mPQSettingsManager.getAdvancedLocalContrastStatus());
-        pictureAdvancedLocalContrastPref.setOnPreferenceChangeListener(this);
-        pictureAdvancedSRPref.setValueIndex(mPQSettingsManager.getAdvancedSRStatus());
-        pictureAdvancedSRPref.setOnPreferenceChangeListener(this);
-        pictureAdvancedDNRPref.setValueIndex(mPQSettingsManager.getDnrStatus());
-        pictureAdvancedDNRPref.setOnPreferenceChangeListener(this);
+        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_BLACK_STRETCH)) {
+            pictureAdvancedBlackStretchPref.setValueIndex(mPQSettingsManager.getAdvancedBlackStretchStatus());
+            pictureAdvancedBlackStretchPref.setOnPreferenceChangeListener(this);
+        } else {
+            pictureAdvancedBlackStretchPref.setEnabled(false);
+        }
+        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_DNLP)) {
+            pictureAdvancedDNLPPref.setValueIndex(mPQSettingsManager.getAdvancedDNLPStatus());
+            pictureAdvancedDNLPPref.setOnPreferenceChangeListener(this);
+        } else {
+            pictureAdvancedDNLPPref.setEnabled(false);
+        }
+        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_LOCAL_CONTRAST)) {
+            pictureAdvancedLocalContrastPref.setValueIndex(mPQSettingsManager.getAdvancedLocalContrastStatus());
+            pictureAdvancedLocalContrastPref.setOnPreferenceChangeListener(this);
+        } else {
+            pictureAdvancedLocalContrastPref.setEnabled(false);
+        }
+        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_SR)) {
+            pictureAdvancedSRPref.setValueIndex(mPQSettingsManager.getAdvancedSRStatus());
+            pictureAdvancedSRPref.setOnPreferenceChangeListener(this);
+        } else {
+            pictureAdvancedSRPref.setEnabled(false);
+        }
+        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_DNR)) {
+            pictureAdvancedDNRPref.setValueIndex(mPQSettingsManager.getDnrStatus());
+            pictureAdvancedDNRPref.setOnPreferenceChangeListener(this);
+        } else {
+            pictureAdvancedDNRPref.setEnabled(false);
+        }
         if (mPQSettingsManager.hasPqCaseFunc(
                 SystemControlManager.PqFuncCase.PQ_CASE_FUNC_DEBLOCK)) {
             pictureAdvancedDeBlockPref.setValueIndex(mPQSettingsManager.getAdvancedDeBlockStatus());
@@ -194,7 +225,7 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
             pictureAdvancedDecontourPref.setValueIndex(mPQSettingsManager.getAdvancedDecontourStatus());
             pictureAdvancedDecontourPref.setOnPreferenceChangeListener(this);
         } else {
-            pictureAdvancedDecontourPref.setVisible(false);
+            pictureAdvancedDecontourPref.setEnabled(false);
         }
 
         if (mPQSettingsManager.HDR_TYPE_DOVI == mPQSettingsManager.GetSourceHdrType()) {
@@ -206,7 +237,7 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
                 pictureAdvancedDarkDetailPref.setEnabled(false);
             }
         } else {
-            pictureAdvancedDarkDetailPref.setVisible(false);
+            pictureAdvancedDarkDetailPref.setEnabled(false);
         }
 
         if (-1 != mPQSettingsManager.getDolbyPrecisionDetail()) {
@@ -228,20 +259,31 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         mPictureAdvancedQmsPref.setOnPreferenceChangeListener(this);
         mPictureAdvancedQmsPref.setVisible(pictureAdvancedVRRPref.isEnabled() && mPQSettingsManager.getVrr() && mPQSettingsManager.isSupportQMS() );
         mPictureAdvancedQmsPref.setChecked(mPQSettingsManager.getQMSEnable());
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_GAMMA)) {
+            pictureAdvancedGammaPref.setEnabled(false);
+        }
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_MANUAL_GAMMA)) {
+            pictureAdvancedManualGammaPref.setEnabled(false);
+        }
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_TEMP)) {
+            pictureAdvancedColorTemperaturePref.setEnabled(false);
+        }
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_CUSTOMIZE)) {
+            pictureAdvancedColorCustomizePref.setEnabled(false);
+        }
 
-        pictureAdvancedGammaPref.setVisible(true);
-        pictureAdvancedManualGammaPref.setVisible(true);
-        pictureAdvancedColorTemperaturePref.setVisible(true);
-        pictureAdvancedColorCustomizePref.setVisible(true);
-
-        if (mHasMemc) {
+        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_MEMC)
+                && mHasMemc) {
             pictureAdvancedMemcPref.setVisible(true);
         } else {
-            pictureAdvancedMemcPref.setVisible(false);
+            pictureAdvancedMemcPref.setEnabled(false);
         }
 
         pictureAdvancedFilmPref.setValueIndex(mPQSettingsManager.getFilmMakerMode());
         pictureAdvancedFilmPref.setOnPreferenceChangeListener(this);
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_MEMC)) {
+            pictureAdvancedFilmPref.setEnabled(false);
+        }
 
     }
 

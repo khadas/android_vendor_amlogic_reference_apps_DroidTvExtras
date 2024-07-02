@@ -28,6 +28,7 @@ import com.droidlogic.tv.extras.SettingsPreferenceFragment;
 import com.droidlogic.tv.extras.R;
 import com.droidlogic.app.SystemControlManager;
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
+import com.droidlogic.app.SystemControlManager;
 
 /**
  * @author Amlogic
@@ -37,6 +38,7 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
 
     private static final String KEY_LEVEL_AIPQ = "ai_pq_level";
     public static final String KEY_ENABLE_AIPQ_INFO = "ai_pq_info_enable";
+    private static final String KEY_ENABLE_AISR = "ai_sr_enable";
     private static final String KEY_LEVEL_AISR = "ai_sr_level";
     private static final String KEY_ENABLE_AI_COLOR = "ai_color_enable";
     private static final String KEY_ENABLE_AISR_DEMO = "ai_pq_aisr_demo_switch";
@@ -53,6 +55,7 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
     private ListPreference mAipqLevelPref;
     private ListPreference mAisrLevelPref;
     private TwoStatePreference mEnableAipqInfoPref;
+    private TwoStatePreference mEnableAiSrPref;
     private ListPreference mEnableAiColorPref;
     private TwoStatePreference mEnableAisrDemoPref;
 
@@ -91,21 +94,38 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
             mAipqLevelPref.setEnabled(false);
         }
 
+        mEnableAiSrPref = (TwoStatePreference) findPreference(KEY_ENABLE_AISR);
         mAisrLevelPref = (ListPreference) findPreference(KEY_LEVEL_AISR);
         if (mPQSettingsManager.hasAisrFunc()) {
-            mAisrLevelPref.setValueIndex(mPQSettingsManager.getAisrModeLevel());
-            mAisrLevelPref.setOnPreferenceChangeListener(this);
+             if (mPQSettingsManager.isAisrLevelEnableMenu()) {
+                 mAisrLevelPref.setValueIndex(mPQSettingsManager.getAisrModeLevel());
+                 mAisrLevelPref.setOnPreferenceChangeListener(this);
+                 mEnableAiSrPref.setEnabled(false);
+             } else {
+                 mEnableAiSrPref.setChecked(mPQSettingsManager.getAisrModeLevel() > 0);
+                 mEnableAiSrPref.setOnPreferenceChangeListener(this);
+                 mAisrLevelPref.setEnabled(false);
+             }
         } else {
-            mAisrLevelPref.setEnabled(false);
+            if (mPQSettingsManager.isAisrLevelEnableMenu()) {
+                mAisrLevelPref.setEnabled(false);
+            } else {
+                mEnableAiSrPref.setEnabled(false);
+            }
         }
 
         mEnableAipqInfoPref = (TwoStatePreference) findPreference(KEY_ENABLE_AIPQ_INFO);
         mEnableAipqInfoPref.setOnPreferenceChangeListener(this);
         logDebug(TAG, false, "init Aipqinfo: " + mPQSettingsManager.getAipqInfo(PROP_AIPQ_ENABLE));
         mEnableAipqInfoPref.setChecked(mPQSettingsManager.getAipqInfo(PROP_AIPQ_ENABLE));
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_PQ)) {
+            mAipqLevelPref.setEnabled(false);
+            mEnableAipqInfoPref.setEnabled(false);
+        }
 
         mEnableAiColorPref = (ListPreference) findPreference(KEY_ENABLE_AI_COLOR);
-        if (mPQSettingsManager.hasAiColorFunc()) {
+        if (mPQSettingsManager.hasAiColorFunc()
+                && mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_COLOR)) {
             mEnableAiColorPref.setOnPreferenceChangeListener(this);
             mEnableAiColorPref.setValueIndex(mPQSettingsManager.getAiColor());
         } else {
@@ -117,6 +137,12 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
             mEnableAisrDemoPref.setOnPreferenceChangeListener(this);
             mEnableAisrDemoPref.setChecked(mPQSettingsManager.getAisreDemoEnabled() >= 1 ? true : false);
         } else {
+            mEnableAisrDemoPref.setEnabled(false);
+        }
+
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_SR)) {
+            mEnableAiSrPref.setEnabled(false);
+            mAisrLevelPref.setEnabled(false);
             mEnableAisrDemoPref.setEnabled(false);
         }
     }
@@ -137,6 +163,8 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
                 Settings.Global.putInt(getActivity().getContentResolver(), SAVE_AIPQ, AIPQ_DISABLE);
             }
             mPQSettingsManager.setAipqModeLevel(Integer.parseInt((String) newValue), isSave);
+        } else if (TextUtils.equals(preference.getKey(), KEY_ENABLE_AISR)) {
+            mPQSettingsManager.setAisrModeLevel(((boolean) newValue) ? 1 : 0, isSave);
         } else if (TextUtils.equals(preference.getKey(), KEY_ENABLE_AIPQ_INFO)) {
             if ((boolean) newValue) {
                 mSystemControlManager.setProperty(PROP_AIPQ_ENABLE, "true");

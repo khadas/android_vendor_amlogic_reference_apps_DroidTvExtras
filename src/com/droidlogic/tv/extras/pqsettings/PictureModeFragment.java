@@ -39,6 +39,7 @@ import android.widget.TextView;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
+import com.droidlogic.app.SystemControlManager;
 import com.droidlogic.tv.extras.SettingsConstant;
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
 import com.droidlogic.tv.extras.MainFragment;
@@ -146,6 +147,15 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
         String curPictureMode = mPQSettingsManager.getPictureModeStatus();
 
         setPicturMode(isTv, curPictureMode);
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE)) {
+            mPicturemodesdrPref.setEnabled(false);
+            mPicturemodehdr10Pref.setEnabled(false);
+            mPicturemodePref.setEnabled(false);
+            mPicturemodehdr10plusPref.setEnabled(false);
+            mPicturemodehlgPref.setEnabled(false);
+            mPicturemodedolbyvisionPref.setEnabled(false);
+            mPicturemodecvuaPref.setEnabled(false);
+        }
 
         final Preference backlightPref = (Preference) findPreference(PQ_BACKLIGHT);
         if ((isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_backlight)) ||
@@ -153,12 +163,12 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
                 (isTv && isDtvKitInput(currentInputInfoId))) {
             backlightPref.setSummary(mPQSettingsManager.getBacklightStatus() + "%");
         } else {
-            backlightPref.setVisible(false);
+            backlightPref.setEnabled(false);
         }
 
         final Preference pictureCustomerPref = (Preference) findPreference(PQ_CUSTOM);
         if (curPictureMode.equals(PQSettingsManager.STATUS_MONITOR) ||
-            curPictureMode.equals(PQSettingsManager.STATUS_GAME)) {
+            curPictureMode.equals(PQSettingsManager.STATUS_GAME) || !curPictureModeShow()) {
             pictureCustomerPref.setVisible(false);
         } else {
             pictureCustomerPref.setVisible(true);
@@ -169,9 +179,19 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
                     (!isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_aspect_ratio))) {
             aspectratioPref.setValueIndex(mPQSettingsManager.getAspectRatioStatus());
         } else {
-            aspectratioPref.setVisible(false);
+            aspectratioPref.setEnabled(false);
         }
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_ASPECT_RATIO)) {
+            aspectratioPref.setEnabled(false);
+        }
+    }
 
+    private boolean curPictureModeShow() {
+        return mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_CONTRAST)
+                && mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_BRIGHTNESS)
+                && mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_SATURATION)
+                && mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_HUE)
+                && mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_SHARPNESS);
     }
 
     @Override
@@ -257,6 +277,9 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
             pictureAllResetPref.setVisible(false);
         } else {
             pictureAllResetPref.setVisible(true);
+        }
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_RESET)) {
+            pictureAllResetPref.setEnabled(false);
         }
     }
 
