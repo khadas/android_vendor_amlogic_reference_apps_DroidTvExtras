@@ -116,13 +116,7 @@
               android:theme="@style/TvSettingsActivityTheme"
               android:configChanges="keyboard|keyboardHidden|navigation"
               android:excludeFromRecents="true"
-              android:label="@string/settings_app_name_gtv"
               android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
 
         <activity android:configChanges="keyboard|keyboardHidden|navigation"
@@ -183,6 +177,28 @@
             android:label="@string/title_inputs"
             android:theme="@style/Theme.Settings.Transparent">
         </activity>
+        <activity
+            android:name=".displaysound.sliceprovider.DisplaySoundActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="com.droidlogic.tv.extras.sliceprovider.DISPLAY_AND_SOUND_WARNING" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <provider
+            android:authorities="com.google.android.tv.settings.display.sliceprovider"
+            android:name=".displaysound.sliceprovider.DisplaySoundSliceProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.app.slice.category.SLICE"/>
+            </intent-filter>
+        </provider>
+
         <service android:exported="true"
                  android:name=".suspend.TimerSuspendService"
                  android:foregroundServiceType="systemExempted">

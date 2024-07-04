@@ -658,10 +658,10 @@
     </string-array>
 
     <string-array name="pq_color_temperature_entries">
-        <item>standard</item>
-        <item>warm1</item>
         <item>cool</item>
-        <item>warm2</item>
+        <item>standard</item>
+        <item>warm</item>
+        <item>user</item>
     </string-array>
 
     <string-array name="pq_color_temperature_entry_values" translatable="false">

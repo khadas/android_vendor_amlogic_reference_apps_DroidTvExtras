@@ -227,10 +227,14 @@
     <string name="device_daydream">Screen saver</string>
     <!-- Preference which changes display settings. [CHAR LIMIT=50] -->
     <string name="device_display">Display</string>
+    <string name="device_display_key">device_display_key</string>
     <!-- Title for preference screen controlling display & sound settings. [CHAR LIMIT=50] -->
     <string name="device_display_sound">Display &amp; Sound</string>
     <!-- Title for preference screen controlling sound settings [CHAR LIMIT=50] -->
     <string name="device_sound">Sound</string>
+    <string name="device_sound_key">device_sound_key</string>
+    <string name="device_audio_output_key">device_audio_output_key</string>
+    <string name="device_audio_output">Audio output</string>
     <!-- Title for preference which controls surround sound passthrough function [CHAR LIMIT=50] -->
     <string name="device_surround_sound">Surround sound</string>
     <!-- Preference and title which changes system sounds settings. [CHAR LIMIT=50] -->
