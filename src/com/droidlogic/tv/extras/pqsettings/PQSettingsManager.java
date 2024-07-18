@@ -233,6 +233,9 @@ public class PQSettingsManager {
      * @return VRRModeName
      */
     String getVRRModeName() {
+        if (mTvControlManager == null) {
+            mTvControlManager = TvControlManager.getInstance();
+        }
         int vrrModeId = mTvControlManager.GetVRRMode();
         String vrrModeName = null;
         if (vrrModeId == VRR_BASIC
@@ -275,6 +278,9 @@ public class PQSettingsManager {
     }
 
     public boolean getVrr() {
+        if (mTvControlManager == null) {
+            mTvControlManager = TvControlManager.getInstance();
+        }
         int vrrEnabled = mTvControlManager.GetVRREnable();
         logDebug(TAG, false, "vrrEnabled: " + vrrEnabled);
         return vrrEnabled == 1; //1 is on ,0 is off
@@ -285,6 +291,9 @@ public class PQSettingsManager {
      * 1:enable; 0:disable
      */
     public void setVrr(boolean enableVrr) {
+        if (mTvControlManager == null) {
+            mTvControlManager = TvControlManager.getInstance();
+        }
         logDebug(TAG, false, "enableVrr: " + enableVrr);
         mTvControlManager.SetVRREnable(enableVrr ? 1 : 0);
     }
