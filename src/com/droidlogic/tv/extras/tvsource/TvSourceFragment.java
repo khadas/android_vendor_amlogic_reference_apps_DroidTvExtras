@@ -267,17 +267,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
 
             DroidAudioManager droidAudioManager = DroidAudioManager.getInstance(themedContext);
             boolean isGTV = themedContext.getPackageManager().hasSystemFeature(AMATI_FEATURE);
-            boolean calledByIntent = false;
-            if (mContext != null) {
-                Intent intent = ((Activity) mContext).getIntent();
-                logDebug(TAG, false, "updatePreferenceFragment " + intent);
-                if (intent != null) {
-                    if (TextUtils.equals(intent.getAction(), "com.android.tv.action.VIEW_INPUTS")) {
-                        calledByIntent = true;
-                    }
-                }
-            }
-            if (isGTV && calledByIntent) {
+            if (isGTV) {
                 Preference sourcePreference = new Preference(themedContext);
                 sourcePreference.setKey(INPUT_SOURCE_GOOGLE_HOME_KEY);
                 sourcePreference.setPersistent(false);
@@ -310,7 +300,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                     // sources.
                     continue;
                 }
-                if (isGTV && calledByIntent && !input.isHardwareInput()) {
+                if (isGTV && !input.isHardwareInput()) {
                     logDebug(TAG, false, "updatePreferenceFragment, Input switcher don't show " + input);
                     continue;
                 }
