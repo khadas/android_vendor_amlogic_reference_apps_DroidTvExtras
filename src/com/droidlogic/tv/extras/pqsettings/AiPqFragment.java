@@ -57,7 +57,7 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
     private TwoStatePreference mEnableAipqInfoPref;
     private TwoStatePreference mEnableAiSrPref;
     private ListPreference mEnableAiColorPref;
-    private TwoStatePreference mEnableAisrDemoPref;
+    private Preference mEnableAisrDemoPref;
 
     private PQSettingsManager mPQSettingsManager;
     private SystemControlManager mSystemControlManager;
@@ -132,11 +132,8 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
             mEnableAiColorPref.setEnabled(false);
         }
 
-        mEnableAisrDemoPref = (TwoStatePreference) findPreference(KEY_ENABLE_AISR_DEMO);
-        if (mPQSettingsManager.hasAisrFunc()) {
-            mEnableAisrDemoPref.setOnPreferenceChangeListener(this);
-            mEnableAisrDemoPref.setChecked(mPQSettingsManager.getAisreDemoEnabled() >= 1 ? true : false);
-        } else {
+        mEnableAisrDemoPref = (Preference) findPreference(KEY_ENABLE_AISR_DEMO);
+        if (!mPQSettingsManager.hasAisrFunc()) {
             mEnableAisrDemoPref.setEnabled(false);
         }
 
@@ -181,19 +178,7 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
             mPQSettingsManager.setAisrModeLevel(Integer.parseInt((String) newValue), isSave);
         } else if (TextUtils.equals(preference.getKey(), KEY_ENABLE_AI_COLOR)) {
             mPQSettingsManager.setAiColor(Integer.parseInt((String) newValue), isSave);
-        } else if (TextUtils.equals(preference.getKey(), KEY_ENABLE_AISR_DEMO)) {
-            turnOnAiSRDemo((boolean) newValue);
         }
         return true;
     }
-
-    private void turnOnAiSRDemo(boolean enabled) {
-        mPQSettingsManager.setAisreDemoEnabled(enabled);
-        if (enabled) {
-            mLineView.showLine();
-        } else {
-            mLineView.hideLine();
-        }
-    }
-
 }
