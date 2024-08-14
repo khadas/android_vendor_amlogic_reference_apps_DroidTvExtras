@@ -252,12 +252,11 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         pictureAdvancedVRRPref.setVisible(true);
         pictureAdvancedVRRPref.setOnPreferenceChangeListener(this);
         pictureAdvancedVRRPref.setChecked(mPQSettingsManager.getVrr());
-        String pictureMode = mPQSettingsManager.getPictureModeStatus();
-        if (!mPQSettingsManager.STATUS_GAME.equals(pictureMode) || !mPQSettingsManager.isHdmi20Status()) {
+        if (!mPQSettingsManager.isHdmi20Status()) {
             pictureAdvancedVRRPref.setEnabled(false);
         }
         mPictureAdvancedQmsPref.setOnPreferenceChangeListener(this);
-        mPictureAdvancedQmsPref.setVisible(pictureAdvancedVRRPref.isEnabled() && mPQSettingsManager.getVrr() && mPQSettingsManager.isSupportQMS() );
+        mPictureAdvancedQmsPref.setVisible(pictureAdvancedVRRPref.isEnabled() && mPQSettingsManager.getVrr() && mPQSettingsManager.isSupportQMS());
         mPictureAdvancedQmsPref.setChecked(mPQSettingsManager.getQMSEnable());
         if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_GAMMA)) {
             pictureAdvancedGammaPref.setEnabled(false);
