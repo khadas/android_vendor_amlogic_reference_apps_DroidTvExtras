@@ -300,10 +300,6 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                     // sources.
                     continue;
                 }
-                if (isGTV && !input.isHardwareInput()) {
-                    logDebug(TAG, false, "updatePreferenceFragment, Input switcher don't show " + input);
-                    continue;
-                }
                 Preference sourcePreference = new Preference(themedContext);
                 sourcePreference.setKey(input.getId());
                 sourcePreference.setPersistent(false);
