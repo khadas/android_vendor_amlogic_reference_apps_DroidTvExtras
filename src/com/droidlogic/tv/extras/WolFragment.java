@@ -28,7 +28,7 @@ import androidx.preference.Preference;
 import androidx.preference.TwoStatePreference;
 
 import com.droidlogic.app.SystemControlManager;
-import com.droidlogic.app.tv.TvControlDataManager;
+//import com.droidlogic.app.tv.TvControlDataManager;
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
 
 
@@ -71,7 +71,8 @@ public class WolFragment extends SettingsPreferenceFragment implements Preferenc
         enableWolPref = (TwoStatePreference) findPreference(KEY_ENABLE_WOL);
         logDebug(TAG, false, "enableWolPref :" + enableWolPref);
         enableWolPref.setOnPreferenceChangeListener(this);
-        WOL_MODE = TvControlDataManager.getInstance(mContext).getInt(mContext.getContentResolver(), SAVE_WOL, 0);
+        WOL_MODE = Settings.Global.getInt(getActivity().getContentResolver(), SAVE_WOL, WOL_DISABLE);
+        //WOL_MODE = TvControlDataManager.getInstance(mContext).getInt(mContext.getContentResolver(), SAVE_WOL, 0);
         if (WOL_MODE == 1) {
             enableWolPref.setChecked(true);
         }
@@ -83,7 +84,6 @@ public class WolFragment extends SettingsPreferenceFragment implements Preferenc
             enableWolPref.setChecked(false);
             setWolEnabled(false);
             WOL_MODE = 0;
-            //Settings.System.putInt(getActivity().getContentResolver(), SAVE_WOL, WOL_DISABLE);
             mDevHitToast = Toast.makeText(getActivity(), R.string.show_ethernet_request, Toast.LENGTH_LONG);
             mDevHitToast.show();
             logDebug(TAG, false, "no ethernet");
@@ -97,8 +97,9 @@ public class WolFragment extends SettingsPreferenceFragment implements Preferenc
         boolean keyValue = (boolean) newValue;
         WOL_MODE = keyValue ? 1 : 0;
         setWolEnabled(keyValue);
-        TvControlDataManager.getInstance(mContext).putInt(
-                mContext.getContentResolver(), SAVE_WOL, keyValue ? WOL_ENABLE : WOL_DISABLE);
+        Settings.Global.putInt(getActivity().getContentResolver(), SAVE_WOL, WOL_MODE);
+        //TvControlDataManager.getInstance(mContext).putInt(
+        //        mContext.getContentResolver(), SAVE_WOL, keyValue ? WOL_ENABLE : WOL_DISABLE);
         logDebug(TAG, false, "WOL_MODE :" + WOL_MODE);
         return true;
     }
