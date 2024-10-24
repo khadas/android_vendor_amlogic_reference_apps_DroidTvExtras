@@ -88,13 +88,7 @@ public class AiSrDemoFragment extends SettingsPreferenceFragment implements Pref
         } else {
             mEnableAisrDemoRightPref.setChecked(false);
         }
-
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_SR)) {
-            mEnableAisrDemoPref.setEnabled(false);
-            mEnableAisrDemoLeftPref.setEnabled(false);
-            mEnableAisrDemoRightPref.setEnabled(false);
-        }
-
+        updatePreferences();
     }
 
     @Override
@@ -123,7 +117,15 @@ public class AiSrDemoFragment extends SettingsPreferenceFragment implements Pref
                 mSystemControlManager.SetPQModuleDemoAisrWin(1);
             }
         }
+        updatePreferences();
         return true;
+    }
+
+    private void updatePreferences() {
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AISR_DEMO_LR_SHOW)) {
+            mEnableAisrDemoLeftPref.setEnabled(false);
+            mEnableAisrDemoRightPref.setEnabled(false);
+        }
     }
 
     private void turnOnAiSRDemo(boolean enabled) {
