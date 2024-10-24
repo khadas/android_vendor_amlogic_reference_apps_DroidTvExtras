@@ -280,7 +280,7 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
 
         pictureAdvancedFilmPref.setValueIndex(mPQSettingsManager.getFilmMakerMode());
         pictureAdvancedFilmPref.setOnPreferenceChangeListener(this);
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_MEMC)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_FILM_MODE)) {
             pictureAdvancedFilmPref.setEnabled(false);
         }
 
