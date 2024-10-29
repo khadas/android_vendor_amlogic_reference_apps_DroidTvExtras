@@ -183,10 +183,13 @@
             </intent-filter>
         </service>
         <receiver android:exported="true"
+                  android:directBootAware="true"
+                  android:priority="1000"
                   android:name=".suspend.TimerSuspendReceiver">
             <intent-filter>
                 <action android:name="droidlogic.intent.action.TIMER_SUSPEND" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
     </application>

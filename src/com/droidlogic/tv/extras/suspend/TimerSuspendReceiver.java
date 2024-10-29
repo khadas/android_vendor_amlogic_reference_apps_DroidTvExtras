@@ -17,6 +17,7 @@ import android.os.PowerManager;
 import android.os.SystemClock;
 import android.view.InputEvent;
 import android.view.KeyEvent;
+import android.util.Log;
 import com.droidlogic.app.DataProviderManager;
 import com.droidlogic.app.DroidLogicKeyEvent;
 import com.droidlogic.app.tv.DroidLogicTvUtils;
@@ -40,6 +41,8 @@ public class TimerSuspendReceiver extends BroadcastReceiver {
                 logDebug(TAG, true, "Clear SleepTime");
                 DataProviderManager.putIntValue(mContext, DroidLogicTvUtils.PROP_DROID_TV_SLEEP_TIME, 0);
                 return;
+            } else if (Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(intent.getAction())) {
+                Log.i(TAG, "Locked boot complete");
             }
             //add for third party application that can't raise power key
             //action:droidlogic.intent.action.TIMER_SUSPEND key:command_suspend value:true
