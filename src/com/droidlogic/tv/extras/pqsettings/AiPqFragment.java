@@ -96,7 +96,7 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
 
         mEnableAiSrPref = (TwoStatePreference) findPreference(KEY_ENABLE_AISR);
         mAisrLevelPref = (ListPreference) findPreference(KEY_LEVEL_AISR);
-        if (mPQSettingsManager.hasAisrFunc()) {
+        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_SR)) {
              if (mPQSettingsManager.isAisrLevelEnableMenu()) {
                  mAisrLevelPref.setValueIndex(mPQSettingsManager.getAisrModeLevel());
                  mAisrLevelPref.setOnPreferenceChangeListener(this);
@@ -133,9 +133,6 @@ public class AiPqFragment extends SettingsPreferenceFragment implements Preferen
         }
 
         mEnableAisrDemoPref = (Preference) findPreference(KEY_ENABLE_AISR_DEMO);
-        if (!mPQSettingsManager.hasAisrFunc()) {
-            mEnableAisrDemoPref.setEnabled(false);
-        }
 
         if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_SR)) {
             mEnableAiSrPref.setEnabled(false);
