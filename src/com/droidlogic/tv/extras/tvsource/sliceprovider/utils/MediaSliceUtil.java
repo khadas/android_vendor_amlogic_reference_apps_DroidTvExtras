@@ -4,6 +4,7 @@ import android.content.Context;
 import android.os.SystemProperties;
 import android.net.Uri;
 import com.droidlogic.tv.extras.R;
+import com.droidlogic.tv.extras.parental.sliceprovider.ParentalControlsConstants;
 import com.droidlogic.tv.extras.tvsource.sliceprovider.MediaSliceConstants;
 
 public class MediaSliceUtil {
@@ -25,6 +26,14 @@ public class MediaSliceUtil {
             case MediaSliceConstants.ADVANCED_SOUND_SETTINGS_PATH:
             case MediaSliceConstants.ADVANCED_SOUND_SETTINGS_FORMAT_SELECTION_PATH:
                 return "content://" + MediaSliceConstants.ADVANCED_SOUND_AUTHORITY + "/" + path;
+            case MediaSliceConstants.CHANNELS_PATH:
+            case MediaSliceConstants.CHANNEL_SCAN_MODE_PATH:
+            case MediaSliceConstants.CHANNEL_SCAN_PATH:
+                return "content://" + MediaSliceConstants.CHANNELS_AND_INPUTS + "/" + path;
+            case MediaSliceConstants.EXTERNAL_INPUTS_PATH:
+                return "content://" + MediaSliceConstants.INPUT_SETTINGS_AUTHORITY + "/" + MediaSliceConstants.PATH_INPUTS;
+            case MediaSliceConstants.CHANNEL_PARENTAL_CONTROL:
+                return "content://" + ParentalControlsConstants.INPUT_SETTINGS_AUTHORITY + "/" + path;
             default:
                 throw new IllegalStateException("Unexpected value: " + path);
         }

@@ -288,4 +288,6 @@
     <dimen name="remote_marginStart">100dp</dimen>
     <!-- DroidLogic end -->
 
+    <dimen name="preference_icon_offset">12dp</dimen>
+
 </resources>

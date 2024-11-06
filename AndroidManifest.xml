@@ -175,6 +175,14 @@
                 android:theme="@style/Theme.Settings.Transparent"
                 android:label="@string/launcher_settings_app_name"
                 android:exported="true" />
+        <activity
+                android:name=".tvsource.sliceprovider.InputLockForwardActivity"
+                android:configChanges="keyboard|keyboardHidden|navigation"
+                android:excludeFromRecents="true"
+                android:exported="false"
+                android:label="@string/title_inputs"
+                android:theme="@style/Theme.Settings.Transparent">
+        </activity>
         <service android:exported="true"
                  android:name=".suspend.TimerSuspendService"
                  android:foregroundServiceType="systemExempted">

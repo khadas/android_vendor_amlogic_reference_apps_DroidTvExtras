@@ -9,6 +9,7 @@ import android.os.Message;
 import android.os.SystemProperties;
 import android.text.TextUtils;
 import android.hardware.hdmi.HdmiDeviceInfo;
+import android.media.tv.TvContract;
 import android.media.tv.TvInputInfo;
 import android.media.tv.TvInputManager;
 import android.provider.Settings;
@@ -37,6 +38,7 @@ public class TvInputContentManager {
     private static final String PERSISTENT_PROPERTY_POWER_KEY_ACTION = "persist.sys.power.key.action";
     private static final String PERSISTENT_PROPERTY_GTV_VERSION_ACTION = "ro.com.google.gmsversion";
 
+
     private final InputsComparator mComparator = new InputsComparator();
     private static final String COMMANDACTION = "action.startlivetv.settingui";
     private static final String PACKAGE_DROIDLOGIC_TVINPUT = "com.droidlogic.tvinput";
@@ -52,7 +54,8 @@ public class TvInputContentManager {
     private static final String INPUT_HDMI = "HDMI";
     private static final String INPUT_HDMI_LOWER = "Hdmi";
 
-    private final String DTVKITSOURCE = "com.droidlogic.dtvkit.inputsource/.DtvkitTvInput/HW19";
+    private static final String INPUT_ID_ATSC = "com.droidlogic.tvinput/.services.ADTVInputService/HW16";
+    private static final String INPUT_ID_DVB = "com.droidlogic.dtvkit.inputsource/.DtvkitTvInput/HW19";
 
     private HdmiTvClient mTvClient;
     private TvInputManager mTvInputManager;
@@ -120,6 +123,7 @@ public class TvInputContentManager {
                 logDebug(TAG, false,
                         "setTvInputSource: isPassthroughInput = " + input.isPassthroughInput()
                         + "\n" + "title = " + getTitle(mContext, input, audioSystem, hdmiList));
+                Intent intent = new Intent(TvInputManager.ACTION_SETUP_INPUTS);
                 if (!input.isPassthroughInput()) {
                     DroidLogicTvUtils.setSearchInputId(mContext, input.getId(), false);
                     if (TextUtils.equals(getTitle(mContext, input, audioSystem, hdmiList),
@@ -132,15 +136,16 @@ public class TvInputContentManager {
                         ArrayList<String> dtvList = TvScanConfig.GetTvDtvSystemList(country);
                         DroidLogicTvUtils.setSearchType(mContext, dtvList.get(0));
                     }
+                } else {
+                    intent = new Intent("android.intent.action.VIEW", TvContract.buildChannelUriForPassthroughInput(input.getId()));
                 }
                 Settings.System.putInt(mContext.getContentResolver(),
                         DroidLogicTvUtils.TV_CURRENT_DEVICE_ID,
                         DroidLogicTvUtils.getHardwareDeviceId(input));
 
                 SystemControlManager mSystemControlManager = SystemControlManager.getInstance();
-                logDebug(TAG, false, "DtvKit source = " + (DTVKITSOURCE.equals(input.getId())));
-                mSystemControlManager.SetDtvKitSourceEnable(DTVKITSOURCE.equals(input.getId()) ? 1 : 0);
-                Intent intent = new Intent(TvInputManager.ACTION_SETUP_INPUTS);
+                logDebug(TAG, false, "DtvKit source = " + (INPUT_ID_DVB.equals(input.getId())));
+                mSystemControlManager.SetDtvKitSourceEnable(INPUT_ID_DVB.equals(input.getId()) ? 1 : 0);
                 intent.putExtra("from_tv_source", true);
                 intent.putExtra(TvInputInfo.EXTRA_INPUT_ID, input.getId());
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -175,6 +180,17 @@ public class TvInputContentManager {
             return null;
         }
         return mTvClient.getDeviceList();
+    }
+
+    public TvInputInfo getTunerInputInfo() {
+        TvInputInfo inputInfo = null;
+        if (mTvInputManager != null) {
+            inputInfo = mTvInputManager.getTvInputInfo(INPUT_ID_ATSC);
+        } else {
+            mTvInputManager = (TvInputManager) mContext.getSystemService(Context.TV_INPUT_SERVICE);
+            inputInfo = mTvInputManager.getTvInputInfo(INPUT_ID_ATSC);
+        }
+        return inputInfo;
     }
 
     private class InputsComparator implements Comparator<TvInputInfo> {

@@ -48,6 +48,11 @@ public class MediaSliceConstants {
   public static final String RESOLUTION_PATH = "resolution";
   public static final String DEVICE_POWER_BEHAVIOR_PATH = "power_boot_resume";
   public static final String CHANNELS_AND_INPUTS_PATH = "channels_and_inputs";
+  public static final String CHANNELS_PATH = "channels";
+  public static final String CHANNEL_SCAN_MODE_PATH = "channel_scan_mode";
+  public static final String CHANNEL_SCAN_PATH = "channel_scan";
+  public static final String CHANNEL_PARENTAL_CONTROL = "package_control";
+  public static final String EXTERNAL_INPUTS_PATH = "external_inputs";
   public static final String HDR_AND_COLOR_FORMAT_PATH = "hdr_and_color_format";
   public static final String HDR_FORMAT_PREFERENCE_PATH = "hdr_format_preference";
   public static final String COLOR_ATTRIBUTE_PATH = "color_attribute";
@@ -59,10 +64,17 @@ public class MediaSliceConstants {
   public static final String GENERAL_INFO_PATH = "general_info";
   public static final String HDMI_CEC_PATH = "switch_cec";
 
+  public static final String INPUT_SETTINGS_AUTHORITY = "com.google.android.tv.inputplayer.settings";
+  public static final String PATH_INPUTS = "inputs";
+
   public static final Uri MATCH_CONTENT_URI =
       Uri.parse("content://" + HDR_AUTHORITY + "/" + MATCH_CONTENT_PATH);
   public static final Uri CHANNELS_AND_INPUTS_URI =
           Uri.parse("content://" + CHANNELS_AND_INPUTS + "/" + CHANNELS_AND_INPUTS_PATH);
+  public static final Uri CHANNELS_PATH_URI =
+          Uri.parse("content://" + CHANNELS_AND_INPUTS + "/" + CHANNELS_PATH);
+  public static final Uri EXTERNAL_INPUTS_PATH_URI =
+          Uri.parse("content://" + CHANNELS_AND_INPUTS + "/" + EXTERNAL_INPUTS_PATH);
   public static final Uri DEVICE_POWER_BOOT_URI =
       Uri.parse("content://" + DEVICE_POWER_BOOT + "/" + DEVICE_POWER_BEHAVIOR_PATH);
   public static final Uri RESOLUTION_URI =

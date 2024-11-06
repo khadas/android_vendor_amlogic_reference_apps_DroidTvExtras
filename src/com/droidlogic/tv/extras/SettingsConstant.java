@@ -33,6 +33,7 @@ public class SettingsConstant {
     public static String PACKAGENAME_LAUNCHERX = "com.google.android.apps.tv.launcherx";
     public static String PACKAGENAME_MBOX_LAUNCHER2 = "com.droidlogic.mboxlauncher";
     private static final String AMATI_FEATURE = "com.google.android.feature.AMATI_EXPERIENCE";
+    private static Boolean mIsGtvPanelTvProduct = null;
 
     public static boolean needDroidlogicMboxFeature(Context context){
         SystemControlManager sm = SystemControlManager.getInstance();
@@ -109,4 +110,21 @@ public class SettingsConstant {
         return ("1".equals(sm.getPropertyString("ro.vendor.platform.is.tv", "")));
     }
 
+    public static boolean isTv() {
+        return SystemControlManager.getInstance().getPropertyBoolean("ro.vendor.platform.has.tvuimode", false);
+    }
+
+    public static boolean isGtvPanelTvProduct(Context context) {
+        if (mIsGtvPanelTvProduct == null) {
+            if (context != null) {
+                boolean isGtv = context.getPackageManager().hasSystemFeature(AMATI_FEATURE);
+                mIsGtvPanelTvProduct = isGtv && isTv();
+            }
+        }
+
+        if (mIsGtvPanelTvProduct != null)
+            return mIsGtvPanelTvProduct;
+
+        return false;
+    }
 }

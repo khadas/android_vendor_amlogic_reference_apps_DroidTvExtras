@@ -1189,9 +1189,14 @@
         <item>1</item>
     </string-array>
 
-  <string-array translatable="false" name="power_saver_auto_whitelist_apps">
+    <string-array translatable="false" name="power_saver_auto_whitelist_apps">
     <item>com.netflix.ninja</item>
-  </string-array>
+    </string-array>
+
+    <string-array name="search_mode_array">
+        <item>Antenna</item>
+        <item>Cable</item>
+    </string-array>
 
     <!-- DroidLogic end -->
 

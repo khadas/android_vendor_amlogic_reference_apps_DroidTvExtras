@@ -175,6 +175,14 @@
             android:theme="@style/Theme.Settings.Transparent"
             android:label="@string/launcher_settings_app_name"
             android:exported="true" />
+        <activity
+            android:name=".tvsource.sliceprovider.InputLockForwardActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/title_inputs"
+            android:theme="@style/Theme.Settings.Transparent">
+        </activity>
         <service android:exported="true"
                  android:name=".suspend.TimerSuspendService"
                  android:foregroundServiceType="systemExempted">
@@ -197,13 +205,28 @@
             android:name=".tvsource.sliceprovider.TvInputSliceProvider"
             android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
+                <action android:name="android.settings.SLICE_SETTINGS"/>
                 <category android:name="android.app.slice.category.SLICE"/>
             </intent-filter>
         </provider>
 
         <receiver
             android:name=".tvsource.sliceprovider.broadcastreceiver.TvInputSliceBroadcastReceiver"
+            android:exported="false">
+        </receiver>
+
+        <provider
+            android:name=".parental.sliceprovider.ParentalControlSliceProvider"
+            android:authorities="com.google.android.tv.settings.livetv.parentalcontrol.settings"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.settings.SLICE_SETTINGS"/>
+                <category android:name="android.app.slice.category.SLICE"/>
+            </intent-filter>
+        </provider>
+
+        <receiver
+            android:name=".parental.sliceprovider.broadcastreceiver.ParentalControlsSliceBroadcastReceiver"
             android:exported="false">
         </receiver>
 

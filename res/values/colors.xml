@@ -183,5 +183,6 @@
     <color name="color_text_item">#FF65686F</color>
     <color name="color_text_prompt">#FF808080</color>
     <!-- DroidLogic end-->
+    <color name="preference_icon_color">@color/two_panel_preference_icon_color</color>
 
 </resources>

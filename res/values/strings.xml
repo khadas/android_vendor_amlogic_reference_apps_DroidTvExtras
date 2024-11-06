@@ -2886,4 +2886,50 @@
     <string name="cancel_suspend">Cancel Countdown</string>
     <string name="countdown_tips">seconds later shut down!</string>
     <!-- for time suspend ui end -->
+
+    <!-- for channels & inputs -->
+    <string name="title_external_inputs">Inputs</string>
+    <string name="summary_external_inputs">Adjust input settings</string>
+    <string name="title_channels">Channels</string>
+    <string name="summary_channels">"Adjust your channel settings and scan for channels"</string>
+
+    <string name="title_rating_lock">Parental rating lock settings</string>
+    <string name="title_parental_control">Parental Control</string>
+    <string name="title_parent_lock">Parent Lock</string>
+    <string name="title_lock_input">"PIN lock"</string>
+    <string name="title_inputs">Inputs</string>
+    <string name="title_channel_scan">Channel Scan</string>
+
+    <string name="summary_channel_scan">Click to start install tuner channels</string>
+    <string name="summary_lock_input">When enabled, changing to this input requires your device PIN.\n\nTo reset or locate your PIN, go to Settings > Privacy > Device PIN.</string>
+
+
+    <string name="summary_rating_lock">Navigate to parental rating lock settings to set up blocking programs based on content and rating levels. \n\nThis setting will also affect composite input.</string>
+
+    <string name="unsecure_input_title_fmt">Unlock <xliff:g id="input" example="HDMI 1">%1$s</xliff:g></string>
+    <string name="unsecure_input_desc_fmt">Enter your password to unlock <xliff:g id="input" example="HDMI 1">%1$s</xliff:g></string>
+    <string name="secure_input_title_fmt">"Lock <xliff:g id="INPUT">%1$s</xliff:g>"</string>
+    <string name="secure_input_desc_fmt">"Enter your password to lock <xliff:g id="INPUT">%1$s</xliff:g>"</string>
+
+    <string name="title_installation_mode">Channel Installation mode</string>
+    <string name="title_select_installation_mode">Select channel installation mode</string>
+    <string name="summary_channel_search_mode_fmt">When selected, The channel search mode will be set to <xliff:g id="MODE">%1$s</xliff:g></string>
+
+    <string name="label_live_tv">Live TV</string>
+    <string name="title_ratings_system">Ratings systems</string>
+    <string name="title_ratings">Ratings</string>
+    <string name="title_downloaded_ratings">Downloaded Ratings</string>
+    <string name="title_sub_ratings">Sub-ratings</string>
+
+    <string name="title_select_rating">Rating Select</string>
+    <string name="summary_ratings_select_fmt">When selected, <xliff:g id="LEVEL">%1$s</xliff:g> level lock and level lock greater than <xliff:g id="LEVEL">%2$s</xliff:g> will be set</string>
+    <string name="summary_ratings_deselected_fmt">When clicked, <xliff:g id="LEVEL">%1$s</xliff:g> level locks and level locks lower than <xliff:g id="LEVEL">%2$s</xliff:g> will be deselected</string>
+    <string name="summary_sub_ratings_deselected_fmt">When clicked, <xliff:g id="LEVEL">%1$s</xliff:g> sub-level lock will be deselected</string>
+    <string name="summary_sub_ratings_select_fmt">When clicked, <xliff:g id="LEVEL">%1$s</xliff:g> sub-level lock will be set</string>
+
+    <string name="summary_rating_system_select_fmt">When clicked, The rating system of <xliff:g id="RATING">%1$s</xliff:g> will be selected</string>
+    <string name="summary_rating_system_deselected_fmt">When clicked, The rating system of <xliff:g id="deselected">%1$s</xliff:g> will be deselected</string>
+
+    <string name="title_download_ratings">Download Ratings</string>
+    <string name="summary_download_ratings">When click, The level lock of RRT5 will be loaded</string>
 </resources>
