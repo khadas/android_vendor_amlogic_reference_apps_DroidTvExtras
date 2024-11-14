@@ -269,7 +269,7 @@ public class TvOptionSettingManager {
         TvControlManager.HdmiPortID[] allport = {TvControlManager.HdmiPortID.HDMI_PORT_1, TvControlManager.HdmiPortID.HDMI_PORT_2,
                 TvControlManager.HdmiPortID.HDMI_PORT_3, TvControlManager.HdmiPortID.HDMI_PORT_4};
         for (int i = 0; i < allport.length; i++) {
-            if (mTvControlManager.GetHdmiEdidVersion(allport[i]) == TvControlManager.HdmiEdidVer.HDMI_EDID_VER_20.toInt()) {
+            if (mTvControlManager.GetHdmiEdidVersion(allport[i]) == TvControlManager.HdmiEdidVer.HDMI_EDID_VER_21.toInt()) {
                 fourHdmiStatus[i] = 1;
             } else {
                 fourHdmiStatus[i] = 0;
@@ -520,10 +520,11 @@ public class TvOptionSettingManager {
         }
         if (mode == 1) {
             // set HDMI mode sequence: save than set
+            // edid version new support 14/20/21, use HDMI_EDID_VER_21 instead of old 20.
             mTvControlManager.SetHdmiEdidVersion(allport[order],
-                    TvControlManager.HdmiEdidVer.HDMI_EDID_VER_20);
+                    TvControlManager.HdmiEdidVer.HDMI_EDID_VER_21);
             mTvControlManager.SaveHdmiEdidVersion(allport[order],
-                    TvControlManager.HdmiEdidVer.HDMI_EDID_VER_20);
+                    TvControlManager.HdmiEdidVer.HDMI_EDID_VER_21);
         } else {
             mTvControlManager.SetHdmiEdidVersion(allport[order],
                     TvControlManager.HdmiEdidVer.HDMI_EDID_VER_14);
