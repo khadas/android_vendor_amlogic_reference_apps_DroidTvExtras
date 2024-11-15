@@ -118,7 +118,8 @@ public class SettingsConstant {
         if (mIsGtvPanelTvProduct == null) {
             if (context != null) {
                 boolean isGtv = context.getPackageManager().hasSystemFeature(AMATI_FEATURE);
-                mIsGtvPanelTvProduct = isGtv && isTv();
+                int pTv = SystemControlManager.getInstance().getPropertyInt("ro.vendor.platform.is.gtv_tv_ref", 0);
+                mIsGtvPanelTvProduct = isGtv && (pTv == 1);
             }
         }
 
