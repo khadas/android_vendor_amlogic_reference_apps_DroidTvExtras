@@ -252,7 +252,7 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         pictureAdvancedVRRPref.setVisible(true);
         pictureAdvancedVRRPref.setOnPreferenceChangeListener(this);
         pictureAdvancedVRRPref.setChecked(mPQSettingsManager.getVrr());
-        if (!mPQSettingsManager.isHdmi20Status()) {
+        if (!mPQSettingsManager.isHdmi20Status() || !mPQSettingsManager.isSupportedVrr()) {
             pictureAdvancedVRRPref.setEnabled(false);
         }
         mPictureAdvancedQmsPref.setOnPreferenceChangeListener(this);

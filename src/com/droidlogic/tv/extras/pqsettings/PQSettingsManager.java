@@ -22,6 +22,8 @@ import android.content.res.Resources;
 
 import com.droidlogic.tv.extras.R;
 import com.droidlogic.tv.extras.SettingsConstant;
+import android.os.SystemProperties;
+
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
 
 import com.droidlogic.app.SystemControlManager;
@@ -275,6 +277,10 @@ public class PQSettingsManager {
         int GetDolbyDarkDetailId = mSystemControlManager.GetAmDolbyPecisionDetail();
         logDebug(TAG, true, "GetDolbyDarkDetail: "+ GetDolbyDarkDetailId);
         return mSystemControlManager.GetAmDolbyPecisionDetail();
+    }
+
+    public boolean isSupportedVrr() {
+        return  SystemProperties.getBoolean("ro.vendor.platform.support.vrr", false);
     }
 
     public boolean getVrr() {
