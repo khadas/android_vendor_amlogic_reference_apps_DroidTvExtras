@@ -21,6 +21,7 @@ import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Resources;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.hardware.hdmi.HdmiDeviceInfo;
 import android.media.tv.TvInputInfo;
@@ -87,6 +88,9 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     private static final String INPUT_AV = "AV";
     private static final String INPUT_HDMI = "HDMI";
     private static final String INPUT_HDMI_LOWER = "Hdmi";
+    private static final String INPUT_SOURCE_AIRPLAY_KEY = "airplay";
+
+    private static final String KEY_AIRPLAY_PACKAGE_NAME = "com.amlogic.airplay";
 
     private final String DTVKITSOURCE = "com.droidlogic.dtvkit.inputsource/.DtvkitTvInput/HW19";
 
@@ -200,6 +204,15 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
             ((Activity) mContext).finish();
             return true;
         }
+
+        if (sourcePreference.getKey().equals(INPUT_SOURCE_AIRPLAY_KEY)) {
+            Intent airplayIntent = new Intent("com.amlogic.tv.AIRPLAY_LAUNCH");
+            airplayIntent.putExtra("bring-to-foreground", true);
+            getContext().sendBroadcast(airplayIntent, "com.amlogic.permission.AP_APP_LAUNCH_REQUEST");
+            ((Activity)mContext).finish();
+            return true;
+        }
+
         List<TvInputInfo> inputList = mTvInputManager.getTvInputList();
         for (TvInputInfo input : inputList) {
             if (sourcePreference.getKey().equals(input.getId())) {
@@ -279,6 +292,16 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                 }
                 preferenceList.add(sourcePreference);
             }
+
+            if (isApkInstalled(KEY_AIRPLAY_PACKAGE_NAME)) {
+                Preference airPlayinputPre = new Preference(themedContext);
+                airPlayinputPre.setKey(INPUT_SOURCE_AIRPLAY_KEY);
+                airPlayinputPre.setPersistent(false);
+                airPlayinputPre.setIcon(R.drawable.air_play);
+                airPlayinputPre.setTitle("AirPlay");
+                preferenceList.add(airPlayinputPre);
+            }
+
             for (TvInputInfo input : inputList) {
                 logDebug(TAG, false, "updatePreferenceFragment input " + input + "-->" + input.getType());
                 if (input.isHidden(themedContext)) {
@@ -588,4 +611,13 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
         return 0;
     }
 
+    private boolean isApkInstalled(String packageName) {
+        PackageManager packageManager = getPreferenceManager().getContext().getPackageManager();
+        try {
+            packageManager.getPackageInfo(packageName, PackageManager.GET_ACTIVITIES);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
 }
