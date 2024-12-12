@@ -89,4 +89,8 @@
         android:key="tv_fbc_upgrade"
         android:persistent="false"
         android:title="@string/tv_fbc_upgrade" />
+    <SwitchPreference
+        android:key="key_tv_vad_switch"
+        android:persistent="false"
+        android:title="@string/title_tv_vad_switch" />
 </PreferenceScreen>

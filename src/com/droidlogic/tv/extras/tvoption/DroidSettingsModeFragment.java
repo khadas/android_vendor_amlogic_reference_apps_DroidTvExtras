@@ -22,6 +22,7 @@ import android.content.DialogInterface;
 import androidx.preference.Preference;
 import androidx.preference.ListPreference;
 import androidx.preference.PreferenceCategory;
+import androidx.preference.TwoStatePreference;
 import android.os.SystemProperties;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -38,6 +39,7 @@ import com.droidlogic.tv.extras.SettingsPreferenceFragment;
 import com.droidlogic.tv.extras.SettingsConstant;
 import com.droidlogic.tv.extras.R;
 
+import com.droidlogic.app.DroidAudioManager;
 import com.droidlogic.app.DataProviderManager;
 import com.droidlogic.app.tv.DroidLogicTvUtils;
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
@@ -64,6 +66,7 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
     private static final String HDMI_SWITCH =  "tv_hdmi_switch";
     private static final String KEY_HDMI_CEC_CONTROL = "hdmicec";
     private static final String KEY_HDMI_AUDIO_LATENCY = "box_hdmi_audio_latency";
+    private static final String KEY_VAD_SWITCH = "key_tv_vad_switch";
 
     private static final String AV_PARENTAL_CONTROLS_ON = "On";
     private static final String AV_PARENTAL_CONTROLS_OFF = "Off";
@@ -73,8 +76,11 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
 
     private static final String INTENT_ACTION_FINISH_FRAGMENT = "action.finish.droidsettingsmodefragment";
 
+    private TwoStatePreference mVadSwitchPref;
+
     private TvOptionSettingManager mTvOptionSettingManager;
     private TvInputManager mTvInputManager;
+    private DroidAudioManager mDroidAudioManager = null;
 
     public static DroidSettingsModeFragment newInstance() {
         return new DroidSettingsModeFragment();
@@ -105,6 +111,10 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
         }
         boolean is_from_new_live_tv = getActivity().getIntent().getIntExtra("from_new_live_tv", 0) == 1;
         boolean isTv = SettingsConstant.needDroidlogicTvFeature(getActivity());
+
+        if (mDroidAudioManager == null) {
+            mDroidAudioManager = DroidAudioManager.getInstance(getActivity());
+        }
 
         final Preference pip = (Preference) findPreference(CLOSED_CAPTIONS);
         pip.setVisible(false);
@@ -172,6 +182,9 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
         }
         final Preference factoryRestore = (Preference) findPreference(RESTORE_FACTORY);
         factoryRestore.setVisible(false);
+
+        mVadSwitchPref = (TwoStatePreference) findPreference(KEY_VAD_SWITCH);
+        mVadSwitchPref.setChecked(mDroidAudioManager.isVadOn());
     }
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
@@ -188,6 +201,8 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
             startUiInLiveTv(PIP);
         } else if (TextUtils.equals(preference.getKey(), KEY_HDMI_CEC_CONTROL)) {
             startHdmiCec();
+        } else if (TextUtils.equals(preference.getKey(), KEY_VAD_SWITCH)) {
+            mDroidAudioManager.setVadOn(mVadSwitchPref.isChecked());
         }
         return super.onPreferenceTreeClick(preference);
     }
