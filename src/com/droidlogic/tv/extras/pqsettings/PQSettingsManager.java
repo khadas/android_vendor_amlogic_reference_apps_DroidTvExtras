@@ -67,7 +67,8 @@ public class PQSettingsManager {
     public static final String STATUS_HR                            = "hr";
     public static final String STATUS_GAME                          = "game";
     public static final String STATUS_USER                          = "user";
-    public static final String FILMMAKER                          = "filmmaker";
+    public static final String FILMMAKER                            = "filmmaker";
+    public static final String IQ                                   = "iq";
     public static final String STATUS_WARM                          = "warm";
     public static final String STATUS_MUSIC                         = "music";
     public static final String STATUS_NEWS                          = "news";
@@ -174,6 +175,7 @@ public class PQSettingsManager {
 
     public static final int PIC_DV_DARK = 12;
     public static final int PIC_DV_BRIGHT = 13;
+    public static final int PIC_IQ = 14;
     public static final int PIC_FILMMAKER = 16;
 
     public static final int VRR_BASIC = 1;
@@ -215,6 +217,8 @@ public class PQSettingsManager {
                 return STATUS_DARK;
             case PIC_HR:
                 return STATUS_HR;
+            case PIC_IQ:
+                return IQ;
             case PIC_FILMMAKER:
                 return FILMMAKER;
             default:
@@ -268,15 +272,23 @@ public class PQSettingsManager {
         return GetDolbyDarkDetailId == 1 ? true : false; //1 is on ,0 is off
     }
 
+    public boolean isEnableDolbyDarkDetailPref(){
+        return hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AMLDOLBY_DARK_DETAIL);
+    }
+
+    public boolean isEnablePrecisionDetailPref(){
+        return hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AMLDOLBY_PECISION_DETAIL);
+    }
+
     public void setDolbyPrecisionDetail(boolean enabled) {
         logDebug(TAG, true, "enabled: " + enabled);
         mSystemControlManager.SetAmDolbyPecisionDetail(enabled ? 1 : 0, mSave);
     }
 
-    public int getDolbyPrecisionDetail(){
+    public boolean getDolbyPrecisionDetail() {
         int GetDolbyDarkDetailId = mSystemControlManager.GetAmDolbyPecisionDetail();
-        logDebug(TAG, true, "GetDolbyDarkDetail: "+ GetDolbyDarkDetailId);
-        return mSystemControlManager.GetAmDolbyPecisionDetail();
+        logDebug(TAG, true, "GetDolbyDarkDetail: " + GetDolbyDarkDetailId);
+        return GetDolbyDarkDetailId == 1 ? true : false;
     }
 
     public boolean isSupportedVrr() {
@@ -746,6 +758,8 @@ public class PQSettingsManager {
             mSystemControlManager.SetPQMode(PIC_DV_DARK, mSave, 0);
         } else if (mode.equals(STATUS_HR)) {
             // mSystemControlManager.SetPQMode(PIC_HR, mSave, 0);
+        }else if (mode.equals(IQ)) {
+            mSystemControlManager.SetPQMode(PIC_IQ, mSave, 0);
         }else if (mode.equals(FILMMAKER)) {
             mSystemControlManager.SetPQMode(PIC_FILMMAKER, mSave, 0);
         }

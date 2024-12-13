@@ -642,12 +642,14 @@
         <item>dolbyvision dark</item>
         <item>dolbyvision game</item>
         <item>dolbyvision filmmaker</item>
+        <item>dolbyvision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
         <item>bright</item>
         <item>dark</item>
         <item>game</item>
         <item>filmmaker</item>
+        <item>iq</item>
     </string-array>
 
     <string-array name="pq_picture_mode_cvua_entries">

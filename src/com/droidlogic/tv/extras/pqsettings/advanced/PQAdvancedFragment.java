@@ -228,26 +228,13 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
             pictureAdvancedDecontourPref.setEnabled(false);
         }
 
-        if (mPQSettingsManager.HDR_TYPE_DOVI == mPQSettingsManager.GetSourceHdrType()) {
-            pictureAdvancedDarkDetailPref.setVisible(true);
-            pictureAdvancedDarkDetailPref.setOnPreferenceChangeListener(this);
-            pictureAdvancedDarkDetailPref.setChecked(mPQSettingsManager.getDolbyDarkDetail());
-            String pictureMode = mPQSettingsManager.getPictureModeStatus();
-            if (mPQSettingsManager.STATUS_DARK.equals(pictureMode) || mPQSettingsManager.STATUS_GAME.equals(pictureMode)) {
-                pictureAdvancedDarkDetailPref.setEnabled(false);
-            }
-        } else {
-            pictureAdvancedDarkDetailPref.setEnabled(false);
-        }
+        pictureAdvancedDarkDetailPref.setOnPreferenceChangeListener(this);
+        pictureAdvancedDarkDetailPref.setChecked(mPQSettingsManager.getDolbyDarkDetail());
+        pictureAdvancedDarkDetailPref.setEnabled(mPQSettingsManager.isEnableDolbyDarkDetailPref());
 
-        if (-1 != mPQSettingsManager.getDolbyPrecisionDetail()) {
-            pictureAdvancedDvPrecisionDetailPref.setVisible(true);
-            pictureAdvancedDvPrecisionDetailPref.setOnPreferenceChangeListener(this);
-            pictureAdvancedDvPrecisionDetailPref.setChecked(
-                    mPQSettingsManager.getDolbyPrecisionDetail() == 1 ? true : false);
-        } else {
-            pictureAdvancedDvPrecisionDetailPref.setEnabled(false);
-        }
+        pictureAdvancedDvPrecisionDetailPref.setOnPreferenceChangeListener(this);
+        pictureAdvancedDvPrecisionDetailPref.setChecked(mPQSettingsManager.getDolbyPrecisionDetail());
+        pictureAdvancedDvPrecisionDetailPref.setEnabled(mPQSettingsManager.isEnablePrecisionDetailPref());
 
         pictureAdvancedVRRPref.setVisible(true);
         pictureAdvancedVRRPref.setOnPreferenceChangeListener(this);
