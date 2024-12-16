@@ -255,9 +255,12 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         if (!mPQSettingsManager.isHdmi20Status() || !mPQSettingsManager.isSupportedVrr()) {
             pictureAdvancedVRRPref.setEnabled(false);
         }
+
+        mPictureAdvancedQmsPref.setVisible(true);
         mPictureAdvancedQmsPref.setOnPreferenceChangeListener(this);
-        mPictureAdvancedQmsPref.setVisible(pictureAdvancedVRRPref.isEnabled() && mPQSettingsManager.getVrr() && mPQSettingsManager.isSupportQMS());
         mPictureAdvancedQmsPref.setChecked(mPQSettingsManager.getQMSEnable());
+        mPictureAdvancedQmsPref.setEnabled(mPQSettingsManager.isHdmi20Status() && mPQSettingsManager.isSupportQMS());
+
         if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_GAMMA)) {
             pictureAdvancedGammaPref.setEnabled(false);
         }
@@ -312,12 +315,6 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         if (TextUtils.equals(preference.getKey(), PQ_PICTURE_ADVANCED_VRR)) {
             boolean isEnabledVrr = (boolean) newValue;
             mPQSettingsManager.setVrr(isEnabledVrr);
-            if (mPQSettingsManager.isSupportQMS()) {
-                mPictureAdvancedQmsPref.setVisible(isEnabledVrr);
-                if (isEnabledVrr && mPQSettingsManager.getQMSEnable()) {
-                    mPQSettingsManager.setQMSEnable(true);
-                }
-            }
             return true;
         }
         if (TextUtils.equals(preference.getKey(), PQ_PICTURE_ADVANCED_QMS)) {
