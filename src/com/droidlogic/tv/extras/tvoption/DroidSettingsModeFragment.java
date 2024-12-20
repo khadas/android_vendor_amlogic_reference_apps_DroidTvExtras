@@ -184,7 +184,7 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
         factoryRestore.setVisible(false);
 
         mVadSwitchPref = (TwoStatePreference) findPreference(KEY_VAD_SWITCH);
-        mVadSwitchPref.setChecked(mDroidAudioManager.isVadOn());
+        mVadSwitchPref.setChecked(mDroidAudioManager.isVadEnabled());
     }
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
@@ -202,7 +202,7 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
         } else if (TextUtils.equals(preference.getKey(), KEY_HDMI_CEC_CONTROL)) {
             startHdmiCec();
         } else if (TextUtils.equals(preference.getKey(), KEY_VAD_SWITCH)) {
-            mDroidAudioManager.setVadOn(mVadSwitchPref.isChecked());
+            mDroidAudioManager.setVadEnabled(mVadSwitchPref.isChecked());
         }
         return super.onPreferenceTreeClick(preference);
     }
