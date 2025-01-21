@@ -81,21 +81,24 @@ public class PQAdvancedColorCustomizeGreenFragment extends SettingsPreferenceFra
         PQPictureAdvancedColorCustomizeGreenSaturationPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_GREEN_STEP);
         PQPictureAdvancedColorCustomizeGreenSaturationPref.setMin(-50);
         PQPictureAdvancedColorCustomizeGreenSaturationPref.setMax(50);
-        PQPictureAdvancedColorCustomizeGreenSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeGreenSaturationStatus());
+        PQPictureAdvancedColorCustomizeGreenSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_GREEN.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal()));
         PQPictureAdvancedColorCustomizeGreenSaturationPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeGreenLumaPref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeGreenLumaPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_GREEN_STEP);
         PQPictureAdvancedColorCustomizeGreenLumaPref.setMin(-15);
         PQPictureAdvancedColorCustomizeGreenLumaPref.setMax(15);
-        PQPictureAdvancedColorCustomizeGreenLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeGreenLumaStatus());
+        PQPictureAdvancedColorCustomizeGreenLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_GREEN.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal()));
         PQPictureAdvancedColorCustomizeGreenLumaPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeGreenHuePref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeGreenHuePref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_GREEN_STEP);
         PQPictureAdvancedColorCustomizeGreenHuePref.setMin(-50);
         PQPictureAdvancedColorCustomizeGreenHuePref.setMax(50);
-        PQPictureAdvancedColorCustomizeGreenHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeGreenHueStatus());
+        PQPictureAdvancedColorCustomizeGreenHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_GREEN.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal()));
         PQPictureAdvancedColorCustomizeGreenHuePref.setVisible(true);
 
     }
@@ -110,13 +113,16 @@ public class PQAdvancedColorCustomizeGreenFragment extends SettingsPreferenceFra
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         switch (preference.getKey()) {
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_GREEN_SATURATION:
-                mPQSettingsManager.setAdvancedColorCustomizeGreenSaturationStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_GREEN.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_GREEN_LUMA:
-                mPQSettingsManager.setAdvancedColorCustomizeGreenLumaStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_GREEN.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_GREEN_HUE:
-                mPQSettingsManager.setAdvancedColorCustomizeGreenHueStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_GREEN.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal(), (int)newValue);
                 break;
             default:
                 break;

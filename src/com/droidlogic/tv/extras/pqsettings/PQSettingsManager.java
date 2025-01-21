@@ -33,10 +33,10 @@ import com.droidlogic.app.tv.DroidLogicTvUtils;
 import com.droidlogic.app.tv.ChannelInfo;
 import com.droidlogic.app.tv.TvDataBaseManager;
 import com.droidlogic.app.DataProviderManager;
+import com.droidlogic.app.DroidPqManager;
 import android.media.tv.TvContract;
 import android.media.AudioManager;
 
-import vendor.amlogic.hardware.systemcontrol.V1_0.SourceInputParam;
 
 public class PQSettingsManager {
     public static final String TAG                                  = "PQSettingsManager";
@@ -94,30 +94,29 @@ public class PQSettingsManager {
     public static final String STATUS_LEFT_CHANNEL                  = "left channel";
     public static final String STATUS_RIGHT_CHANNEL                 = "right channel";
     public static final String STATUS_RAW                           = "raw";
+    public static final String PARAM_HAL_PICTRUE_MODE_STANDARD      = "picture_mode=PQ_MODE_STANDARD";
+    public static final String PARAM_HAL_PICTRUE_MODE_GAME          = "picture_mode=PQ_MODE_GAME";
+
+    public static String currentTag                                 = null;
 
     public static final int PERCENT_INCREASE                        = 1;
     public static final int PERCENT_DECREASE                        = -1;
     public static final int ADVANCED_GAMMA_FIXED_DIFFERENCE         = -6;
+    public static final int HDR_TYPE_DOVI                           = 3;
 
-    public static final int HDR_TYPE_DOVI =3;
-
-    public static String currentTag = null;
-    private final int memcSave = 1;
-    private final int mSave = 1;
-    private int memcStatus = 0;
-
-    public static final String PARAM_HAL_PICTRUE_MODE_STANDARD = "picture_mode=PQ_MODE_STANDARD";
-    public static final String PARAM_HAL_PICTRUE_MODE_GAME = "picture_mode=PQ_MODE_GAME";
-    private AudioManager mAudioManager;
+    private final int memcSave                                      = 1;
+    private final int mSave                                         = 1;
 
     private Resources mResources;
     private Context mContext;
+    private AudioManager mAudioManager;
     private SystemControlManager mSystemControlManager;
     private TvControlManager mTvControlManager;
     private TvDataBaseManager mTvDataBaseManager;
     private TvControlManager.SourceInput mTvSourceInput;
     private TvControlManager.SourceInput_Type mVirtualTvSource;
     private TvControlManager.SourceInput_Type mTvSource;
+    private DroidPqManager mDroidPqManager;
     private int mDeviceId;
     private long mChannelId;
     private int mVideoStd;
@@ -131,6 +130,7 @@ public class PQSettingsManager {
         mChannelId = mActivity.getIntent().getLongExtra(CURRENT_CHANNEL_ID, -1);
         mResources = mContext.getResources();
         mSystemControlManager = SystemControlManager.getInstance();
+        mDroidPqManager = DroidPqManager.getInstance(mContext);
         if (SettingsConstant.needDroidlogicTvFeature(mContext)) {
             ChannelInfo currentChannel;
             if (mTvControlManager == null) {
@@ -189,8 +189,13 @@ public class PQSettingsManager {
      */
     public static final int PIC_HR = 20;
 
+
+    /******************************
+     * Picture UI Func
+     *****************************/
+
     public String getPictureModeStatus () {
-        int pictureModeIndex = mSystemControlManager.GetPQMode();
+        int pictureModeIndex = mDroidPqManager.getPictureMode();
         logDebug(TAG, false, "getPictureModeStatus : " + pictureModeIndex);
         switch (pictureModeIndex) {
             case PIC_STANDARD:
@@ -226,184 +231,161 @@ public class PQSettingsManager {
         }
     }
 
-    public void setSDR2HDR(boolean enabled) {
-        mSystemControlManager.SetSDR2HDR(enabled ? 1 : 0);
-    }
-
-    public boolean getSDR2HDR(){
-        return mSystemControlManager.GetSDR2HDR() == 1 ? true : false; //1 is on ,0 is off
-    }
-
-    /**
-     * When Picture Mode is FS2 signal, the display needs to obtain vrrmode.
-     * @return VRRModeName
-     */
-    String getVRRModeName() {
-        if (mTvControlManager == null) {
-            mTvControlManager = TvControlManager.getInstance();
+    public void setPictureMode (String mode) {
+        logDebug(TAG, false, "setPictureMode: " + mode);
+        if (mode.equals(STATUS_STANDARD)) {
+            mDroidPqManager.setPictureMode(PIC_STANDARD, mSave, 0);
+        } else if (mode.equals(STATUS_VIVID)) {
+            mDroidPqManager.setPictureMode(PIC_VIVID, mSave, 0);
+        } else if (mode.equals(STATUS_SOFT)) {
+            mDroidPqManager.setPictureMode(PIC_SOFT, mSave, 0);
+        } else if (mode.equals(STATUS_USER)) {
+            mDroidPqManager.setPictureMode(PIC_USER, mSave, 0);
+        } else if (mode.equals(STATUS_MONITOR)) {
+            mDroidPqManager.setPictureMode(PIC_MONITOR, mSave, 0);
+        } else if (mode.equals(STATUS_SPORT)) {
+            mDroidPqManager.setPictureMode(PIC_SPORT, mSave, 0);
+        } else if (mode.equals(STATUS_MOVIE)) {
+            mDroidPqManager.setPictureMode(PIC_MOVIE, mSave, 0);
+        } else if (mode.equals(STATUS_CINEMA)) {
+            mDroidPqManager.setPictureMode(PIC_CINEMA, mSave, 0);
+        } else if (mode.equals(STATUS_GAME)) {
+            mDroidPqManager.setPictureMode(PIC_GAME, mSave, 0);
+        } else if (mode.equals(STATUS_BRIGHT)) {
+            mDroidPqManager.setPictureMode(PIC_DV_BRIGHT, mSave, 0);
+        } else if (mode.equals(STATUS_DARK)) {
+            mDroidPqManager.setPictureMode(PIC_DV_DARK, mSave, 0);
+        } else if (mode.equals(STATUS_HR)) {
+            // mDroidPqManager.setPictureMode(PIC_HR, mSave, 0);
+        }else if (mode.equals(IQ)) {
+            mDroidPqManager.setPictureMode(PIC_IQ, mSave, 0);
+        }else if (mode.equals(FILMMAKER)) {
+            mDroidPqManager.setPictureMode(PIC_FILMMAKER, mSave, 0);
         }
-        int vrrModeId = mTvControlManager.GetVRRMode();
-        String vrrModeName = null;
-        if (vrrModeId == VRR_BASIC
-                || vrrModeId == FreeSync
-                || vrrModeId == FreeSync_Premium
-                || vrrModeId == FreeSync_Premium_Pro
-                || vrrModeId == FreeSync_Premium_G_SYNC) {
-            vrrModeName = "(" + mTvControlManager.GetVRRModeString() + ")";
-        }
-        logDebug(TAG, false, "vrrModeId:" + vrrModeId + " vrrModeName:" + vrrModeName);
-        return vrrModeName;
     }
 
-    /**
-     * setDolbyDarkDetail
-     * 1:no
-     * 0:off
-     */
-    public void setDolbyDarkDetail(boolean enableDarkDetail) {
-        logDebug(TAG, false, "enableDarkDetail: " + enableDarkDetail);
-        mSystemControlManager.SetDolbyDarkDetail(enableDarkDetail ? 1 : 0, mSave);
-    }
+    private int setPictureUserMode(String key) {
+        logDebug(TAG, false, "setPictureUserMode : "+ key);
+        int brightness = mDroidPqManager.getBrightness();
+        int contrast = mDroidPqManager.getContrast();
+        int color = mDroidPqManager.getSaturation();
+        int sharpness = mDroidPqManager.getSharpness();
+        int tint = -1;
+        tint = mDroidPqManager.getHue();
+        int ret = -1;
 
-    public boolean getDolbyDarkDetail(){
-        int GetDolbyDarkDetailId = mSystemControlManager.GetDolbyDarkDetail();
-        logDebug(TAG, false, "GetDolbyDarkDetail: "+ GetDolbyDarkDetailId);
-
-        return GetDolbyDarkDetailId == 1 ? true : false; //1 is on ,0 is off
-    }
-
-    public boolean isEnableDolbyDarkDetailPref(){
-        return hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AMLDOLBY_DARK_DETAIL);
-    }
-
-    public boolean isEnablePrecisionDetailPref(){
-        return hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AMLDOLBY_PECISION_DETAIL);
-    }
-
-    public void setDolbyPrecisionDetail(boolean enabled) {
-        logDebug(TAG, true, "enabled: " + enabled);
-        mSystemControlManager.SetAmDolbyPecisionDetail(enabled ? 1 : 0, mSave);
-    }
-
-    public boolean getDolbyPrecisionDetail() {
-        int GetDolbyDarkDetailId = mSystemControlManager.GetAmDolbyPecisionDetail();
-        logDebug(TAG, true, "GetDolbyDarkDetail: " + GetDolbyDarkDetailId);
-        return GetDolbyDarkDetailId == 1 ? true : false;
-    }
-
-    public boolean isSupportedVrr() {
-        return  SystemProperties.getBoolean("ro.vendor.platform.support.vrr", false);
-    }
-
-    public boolean getVrr() {
-        if (mTvControlManager == null) {
-            mTvControlManager = TvControlManager.getInstance();
-        }
-        int vrrEnabled = mTvControlManager.GetVRREnable();
-        logDebug(TAG, false, "vrrEnabled: " + vrrEnabled);
-        return vrrEnabled == 1; //1 is on ,0 is off
-    }
-
-    /**
-     * setVrr
-     * 1:enable; 0:disable
-     */
-    public void setVrr(boolean enableVrr) {
-        if (mTvControlManager == null) {
-            mTvControlManager = TvControlManager.getInstance();
-        }
-        logDebug(TAG, false, "enableVrr: " + enableVrr);
-        mTvControlManager.SetVRREnable(enableVrr ? 1 : 0);
-    }
-
-    public boolean isSupportQMS() {
-        return mTvControlManager.IsSupportQMS();
-    }
-
-    public boolean getQMSEnable() {
-        return mTvControlManager.GetQMSEnable();
-    }
-
-    public void setQMSEnable(boolean enableQms) {
-        mTvControlManager.SetQMSEnable(enableQms ? 1 : 0);
-    }
-
-    private TvControlManager.HdmiPortID getCurrentHdmiPortId(final int currentSourceInput){
-        TvControlManager.HdmiPortID hdmiPortId = null;
-        switch (currentSourceInput) {
-            case TvControlManager.AM_AUDIO_HDMI1:
-                hdmiPortId = TvControlManager.HdmiPortID.HDMI_PORT_1;
-                break;
-            case TvControlManager.AM_AUDIO_HDMI2:
-                hdmiPortId = TvControlManager.HdmiPortID.HDMI_PORT_2;
-                break;
-            case TvControlManager.AM_AUDIO_HDMI3:
-                hdmiPortId = TvControlManager.HdmiPortID.HDMI_PORT_3;
-                break;
-            case TvControlManager.AM_AUDIO_HDMI4:
-                hdmiPortId = TvControlManager.HdmiPortID.HDMI_PORT_4;
+        switch (mDroidPqManager.getPictureMode()) {
+            case PIC_STANDARD:
+            case PIC_VIVID:
+            case PIC_SOFT:
+            case PIC_MONITOR:
+            case PIC_SPORT:
+            case PIC_MOVIE:
+            case PIC_GAME:
+                setPictureMode(STATUS_USER);
                 break;
             default:
                 break;
         }
-        logDebug(TAG, false, "currentSourceInput:" + currentSourceInput
-                + " hdmiPortId: " + hdmiPortId);
-        return hdmiPortId;
+
+        logDebug(TAG, false, " brightness=" + brightness + " contrast=" + contrast + " color=" + color + " sharp=" + sharpness);
+        if (!key.equals(KEY_BRIGHTNESS))
+            mDroidPqManager.setBrightness(brightness, 1);
+        else
+            ret = brightness;
+
+        if (!key.equals(KEY_CONTRAST))
+            mDroidPqManager.setContrast(contrast, 1);
+        else
+            ret = contrast;
+
+        if (!key.equals(KEY_COLOR))
+            mDroidPqManager.setSaturation(color, 1);
+        else
+            ret = color;
+
+        if (!key.equals(KEY_SHARPNESS))
+            mDroidPqManager.setSharpness(sharpness, 1);
+        else
+            ret = sharpness;
+
+        if (!key.equals(KEY_TONE))
+            mDroidPqManager.setHue(tint, 1);
+        else
+            ret = tint;
+        return ret;
     }
 
-    public boolean isHdmi20Status() {
-        TvControlManager.HdmiPortID hdmiPortIdEnum =
-            getCurrentHdmiPortId(mTvControlManager.GetCurrentSourceInput());
-
-        if (hdmiPortIdEnum == null) {
-            return false;
-        }
-      // edidversion: Hdmi2.0 state: 0 off, 1 on
-        int hdmiEdidVersion = mTvControlManager.GetHdmiEdidVersion(hdmiPortIdEnum);
-        logDebug(TAG, false, "hdmiEdidVersion: " + hdmiEdidVersion);
-
-        return hdmiEdidVersion != 0 ? true : false;
-    }
-
-    public String getChipVersionInfo () {
-        String chipVersion = mSystemControlManager.getChipVersionInfo();
-        logDebug(TAG, false, "getChipVersionInfo: "+chipVersion);
-        return chipVersion;
-    }
-
-    public int getBrightnessStatus () {
-        int value = mSystemControlManager.GetBrightness();
-        logDebug(TAG, false, "getBrightnessStatus : " + value);
+    public int getPictureModeSource() {
+        int value = mDroidPqManager.getSourceHdrType();
+        logDebug(TAG, false, "getPictureModeSource: " + value);
         return value;
     }
 
-    public int getContrastStatus () {
-        int value = mSystemControlManager.GetContrast();
-        logDebug(TAG, false, "getContrastStatus : " + value);
-        return value;
+    public int getBrightnessStatus() {
+        int brightness = mDroidPqManager.getBrightness();
+        logDebug(TAG, false, "getBrightnessStatus: " + brightness);
+        return brightness;
     }
 
-    public int getColorStatus () {
-        int value = mSystemControlManager.GetSaturation();
-        logDebug(TAG, false, "getColorStatus : " + value);
-        return value;
+    public void setBrightness(int step) {
+        logDebug(TAG, false, "setBrightness: " + step);
+        mDroidPqManager.setBrightness(getBrightnessStatus() + step, 1);
     }
 
-    public int getSharpnessStatus () {
-        int value = mSystemControlManager.GetSharpness();
-        logDebug(TAG, false, "getSharpnessStatus : " + value);
-        return value;
+    public int getContrastStatus() {
+        int contrast = mDroidPqManager.getContrast();
+        logDebug(TAG, false, "getContrastStatus: " + contrast);
+        return contrast;
     }
 
-    public int getToneStatus () {
-        int value = mSystemControlManager.GetHue();
-        logDebug(TAG, false, "getTintStatus : " + value);
-        return value;
+    public void setContrast(int step) {
+        logDebug(TAG, false, "setContrast: " + step);
+        mDroidPqManager.setContrast(getContrastStatus() + step, 1);
     }
 
-    public int getPictureModeSource () {
-        logDebug(TAG, false, "getPictureModeSource");
-        return mSystemControlManager.GetSourceHdrType();
+    public int getColorStatus() {
+        int stauration = mDroidPqManager.getSaturation();
+        logDebug(TAG, false, "getColorStatus: " + stauration);
+        return stauration;
+    }
+
+    public void setColor(int step) {
+        logDebug(TAG, false, "setColor: " + step);
+        mDroidPqManager.setSaturation(getColorStatus() + step, 1);
+    }
+
+    public int getSharpnessStatus() {
+        int sharpness = mDroidPqManager.getSharpness();
+        logDebug(TAG, false, "getSharpnessStatus: " + sharpness);
+        return sharpness;
+    }
+
+    public void setSharpness(int step) {
+        logDebug(TAG, false, "setSharpness: " + step);
+        mDroidPqManager.setSharpness(getSharpnessStatus() + step, 1);
+    }
+
+    public int getToneStatus() {
+        int hue = mDroidPqManager.getHue();
+        logDebug(TAG, false, "getTintStatus: " + hue);
+        return hue;
+    }
+
+    public void setTone(int step) {
+        logDebug(TAG, false, "setTone: " + step);
+        mDroidPqManager.setHue(getToneStatus() + step, 1);
+    }
+
+    public int getBacklightStatus() {
+        int backlight = mDroidPqManager.getBacklight();
+        logDebug(TAG, false, "getBacklightStatus: " + backlight);
+        return backlight;
+    }
+
+    public void setBacklightValue (int step) {
+        logDebug(TAG, false, "setBacklightValue: "+ step);
+        mDroidPqManager.setBacklight(getBacklightStatus() + step, 1);
     }
 
     public enum Aspect_Ratio_Mode {
@@ -424,6 +406,142 @@ public class PQSettingsManager {
         }
     }
 
+    public int getAspectRatioStatus() {
+        int displayMode = mDroidPqManager.getDisplayMode();
+        logDebug(TAG, false, "getAspectRatioStatus:" + displayMode);
+        if (displayMode == DroidPqManager.display_mode.DISPLAY_MODE_MODE43.toInt()) {
+            return Aspect_Ratio_Mode.ASPEC_RATIO_43.toInt();
+        } else if (displayMode == DroidPqManager.display_mode.DISPLAY_MODE_FULL.toInt()) {
+            return Aspect_Ratio_Mode.ASPEC_RATIO_PANORAMA.toInt();
+        } else if (displayMode == DroidPqManager.display_mode.DISPLAY_MODE_169.toInt()) {
+            return Aspect_Ratio_Mode.ASPEC_RATIO_FULL_SCREEN.toInt();
+        } else if (displayMode == DroidPqManager.display_mode. DISPLAY_MODE_NOSCALEUP.toInt()) {
+            return Aspect_Ratio_Mode.ASPEC_RATIO_DOT_BY_NOT.toInt();
+        } else {
+            return Aspect_Ratio_Mode.ASPEC_RATIO_AUTO.toInt();
+        }
+    }
+
+    public void setAspectRatio(int mode) {
+        logDebug(TAG, false, "setAspectRatio:" + mode);
+        if (mode == 0) {
+            mDroidPqManager.setDisplayMode(DroidPqManager.display_mode.DISPLAY_MODE_NORMAL, 1);
+        } else if (mode == 1) {
+            mDroidPqManager.setDisplayMode(DroidPqManager.display_mode.DISPLAY_MODE_MODE43, 1);
+        } else if (mode == 2) {
+            mDroidPqManager.setDisplayMode(DroidPqManager.display_mode.DISPLAY_MODE_FULL, 1);
+        } else if (mode == 3) {
+            mDroidPqManager.setDisplayMode(DroidPqManager.display_mode.DISPLAY_MODE_169, 1);
+        } else if (mode == 4) {
+            mDroidPqManager.setDisplayMode(DroidPqManager.display_mode.DISPLAY_MODE_NOSCALEUP, 1);
+        }
+    }
+
+    public int getAiColor() {
+        int aiColor = mDroidPqManager.getAiColor();
+        logDebug(TAG, false, "getAiColor: " + aiColor);
+        return aiColor;
+    }
+
+    public int setAiColor(int value, int isSave) {
+        logDebug(TAG, false, "setAiColor value: " + value + ", isSave: " + isSave);
+        return mDroidPqManager.setAiColor(value, isSave);
+    }
+
+    public int getAipqModeLevel() {
+        int aiPq = mDroidPqManager.getAipqMode();
+        logDebug(TAG, false, "getAipqModeLevel: " + aiPq);
+        return aiPq;
+    }
+
+    public void setAipqModeLevel(int value, int isSave) {
+        logDebug(TAG, false, "setAipqModeLevel value: " + value + ", isSave: " + isSave);
+        mDroidPqManager.setAipqMode(value, isSave);
+    }
+
+    public boolean getAipqInfo(String aipqInfoEnable) {
+        return mSystemControlManager.getPropertyBoolean(aipqInfoEnable, false);
+    }
+
+    public boolean isAisrLevelEnableMenu() {
+        return (mDroidPqManager.getAisrModeKind() > 2);
+    }
+
+    public int getAisrModeLevel() {
+        int aiSr = mDroidPqManager.getAisrMode();
+        logDebug(TAG, false, "getAisrModeLevel: " + aiSr);
+        return aiSr;
+    }
+
+    public void setAisrModeLevel(int value, int isSave) {
+        logDebug(TAG, false, "setAisrModeLevel value: " + value + ", isSave: " + isSave);
+        mDroidPqManager.setAisrMode(value, isSave);
+    }
+
+    public int getMemcDemoEnabled() {
+        final int MEMC_DEMO = 0;
+        int demoState = mDroidPqManager.getPQModuleDemoState(MEMC_DEMO);
+        logDebug(TAG, false, "getMemcDemoEnabled: " + demoState);
+        return demoState;
+    }
+
+    public int setMemcDemoEnabled(boolean enable) {
+        final int MEMC_DEMO = 0;
+        logDebug(TAG, false, "setMemcDemoEnabled: " + enable);
+        return mDroidPqManager.setPQModuleDemoState(MEMC_DEMO, enable ? 1 : 0);
+    }
+
+    public int getAisreDemoEnabled() {
+        final int AISR_DEMO = 1;
+        int demoState = mDroidPqManager.getPQModuleDemoState(AISR_DEMO);
+        logDebug(TAG, false, "getAisreDemoEnabled: " + demoState);
+        return demoState;
+    }
+
+    public int setAisreDemoEnabled(boolean enable) {
+        final int AISR_DEMO = 1;
+        logDebug(TAG, false, "setMemcDemoEnabled: " + enable);
+        return mDroidPqManager.setPQModuleDemoState(AISR_DEMO, enable ? 1 : 0);
+    }
+
+    public int getPQModuleDemoAisrWin() {
+        int aisrWin = mDroidPqManager.getPQModuleDemoAisrWin();
+        logDebug(TAG, false, "getPQModuleDemoAisrWin: " + aisrWin);
+        return aisrWin;
+    }
+
+    public int setPQModuleDemoAisrWin(int value) {
+        logDebug(TAG, false, "setPQModuleDemoAisrWin: " + value);
+        return mDroidPqManager.setPQModuleDemoAisrWin(value);
+    }
+
+    public void setSDR2HDR(boolean enable) {
+        logDebug(TAG, false, "setSDR2HDR: " + enable);
+        mDroidPqManager.setSdr2Hdr(enable);
+    }
+
+    public boolean getSDR2HDR() {
+        int sdr2Hdr = mDroidPqManager.getSdr2Hdr();
+        logDebug(TAG, false, "setSDR2HDR: " + sdr2Hdr);
+        return sdr2Hdr == 1 ? true : false; //1 is on ,0 is off
+    }
+
+
+    /******************************
+     * Picture Advance UI Func
+     *****************************/
+
+    public int getAdvancedGammaStatus() {
+        int gamma = mDroidPqManager.getGamma();
+        logDebug(TAG, false, "getAdvancedGammaStatus: " + gamma);
+        return gamma + ADVANCED_GAMMA_FIXED_DIFFERENCE;
+    }
+
+    public void setAdvancedGammaStatus(int value) {
+        logDebug(TAG, false, "setAdvancedGammaStatus: " + value);
+        mDroidPqManager.setGamma(DroidPqManager.gamma_curve.valueOf(value - ADVANCED_GAMMA_FIXED_DIFFERENCE), 1);
+    }
+
     public enum RGB_CHANNEL_TYPE {
         RED_CH(0),
         GREEN_CH(1),
@@ -440,333 +558,489 @@ public class PQSettingsManager {
         }
     }
 
-    public int getAspectRatioStatus () {
-        int itemPosition = mSystemControlManager.GetDisplayMode(TvControlManager.SourceInput.XXXX.toInt());
-        logDebug(TAG, false, "getAspectRatioStatus:" + itemPosition);
-        if (itemPosition == SystemControlManager.Display_Mode.DISPLAY_MODE_MODE43.toInt()) {
-            return Aspect_Ratio_Mode.ASPEC_RATIO_43.toInt();
-        } else if (itemPosition == SystemControlManager.Display_Mode.DISPLAY_MODE_FULL.toInt()) {
-            return Aspect_Ratio_Mode.ASPEC_RATIO_PANORAMA.toInt();
-        } else if (itemPosition == SystemControlManager.Display_Mode.DISPLAY_MODE_169.toInt()) {
-            return Aspect_Ratio_Mode.ASPEC_RATIO_FULL_SCREEN.toInt();
-        } else if (itemPosition == SystemControlManager.Display_Mode. DISPLAY_MODE_NOSCALEUP.toInt()) {
-            return Aspect_Ratio_Mode.ASPEC_RATIO_DOT_BY_NOT.toInt();
-        } else {
-            return Aspect_Ratio_Mode.ASPEC_RATIO_AUTO.toInt();
-        }
-    }
-
-    public int GetSourceHdrType() {
-        int sourceHdrType = mSystemControlManager.GetSourceHdrType();
-        logDebug(TAG, false, "GetSourceHdrType: " + sourceHdrType);
-        return sourceHdrType;
-    }
-
-    public int getAdvancedDynamicToneMappingStatus () {
-        logDebug(TAG, false, "getAdvancedDynamicToneMappingStatus");
-        int dynamicToneMappingStatus = mSystemControlManager.GetHDRTMOMode();
-        return dynamicToneMappingStatus != -1 ? dynamicToneMappingStatus: 0;//0 is on ,1 is off
-    }
-
-    public int getAdvancedColorManagementStatus () {
-        logDebug(TAG, false, "getAdvancedColorManagementStatus");
-        int colorManagementStatus = mSystemControlManager.GetColorBaseMode();
-        return colorManagementStatus != -1 ? colorManagementStatus : 0;
-    }
-
-    public int getAdvancedColorSpaceStatus () {
-        // Leave blank first, add later
-        logDebug(TAG, false, "getAdvancedColorSpaceStatus");
-        return 0;
-    }
-
-    public int getAdvancedGlobalDimmingStatus () {
-        logDebug(TAG, false, "getAdvancedGlobalDimmingStatus");
-        return mSystemControlManager.GetDynamicBacklight();
-    }
-
-    public int getAdvancedLocalDimmingStatus () {
-        int dimmingStatus = mSystemControlManager.GetLocalDimming();
-        logDebug(TAG, false, "getAdvancedLocalDimmingStatus:" + dimmingStatus);
-        return dimmingStatus;
-    }
-
-    public int getAdvancedBlackStretchStatus () {
-        logDebug(TAG, false, "getAdvancedBlackStretchStatus");
-        return mSystemControlManager.GetBlackExtensionMode();
-    }
-
-    public int getAdvancedDNLPStatus () {
-        logDebug(TAG, false, "getAdvancedDNLPStatus");
-        int CurrentSourceInfo[] = mSystemControlManager.GetCurrentSourceInfo();
-        int DNLPStatus = mSystemControlManager.getDNLPCurveParams(SystemControlManager.SourceInput.valueOf(CurrentSourceInfo[0]), SystemControlManager.SignalFmt.valueOf(CurrentSourceInfo[1]), SystemControlManager.TransFmt.valueOf(CurrentSourceInfo[2]));
-        return DNLPStatus != -1? DNLPStatus :0;
-    }
-
-    public int getAdvancedLocalContrastStatus () {
-        logDebug(TAG, false, "getAdvancedLocalContrastStatus");
-        return mSystemControlManager.GetLocalContrastMode();
-    }
-
-    public int getAdvancedSRStatus () {
-        // Leave blank first, add later
-        logDebug(TAG, false, "getAdvancedSRStatus");
-        return 0;
-    }
-
-    public int getAdvancedDeBlockStatus () {
-        logDebug(TAG, false, "getAdvancedDeBlockStatus");
-        int deBlockStatus = mSystemControlManager.GetDeblockMode();
-        return deBlockStatus != -1? deBlockStatus :0;
-    }
-
-    public int getAdvancedDeMosquitoStatus () {
-        logDebug(TAG, false, "getAdvancedDeMosquitoStatus");
-        int deMosquitoStatus = mSystemControlManager.GetDemoSquitoMode();
-        return deMosquitoStatus != -1? deMosquitoStatus :0;
-    }
-
-    public int getAdvancedDecontourStatus () {
-        logDebug(TAG, false, "getAdvancedDecontourStatus");
-        return mSystemControlManager.GetSmoothPlusMode();
-    }
-
-    public int getAdvancedMemcSwitchStatus () {
-        memcStatus = mSystemControlManager.GetMemcMode();
-        logDebug(TAG, false, "getAdvancedGlobalDimmingStatus value: " + memcStatus);
-        return memcStatus;
-    }
-
-    public int getAdvancedMemcCustomizeDejudderStatus () {
-        int DeJudderStatus = mSystemControlManager.GetMemcDeJudderLevel();
-        logDebug(TAG, false, "deBlurStatus: " + DeJudderStatus);
-        return DeJudderStatus;
-    }
-
-    public int getAdvancedMemcCustomizeDeblurStatus () {
-        int deBlurStatus = mSystemControlManager.GetMemcDeBlurLevel();
-        logDebug(TAG, false, "deBlurStatus: " + deBlurStatus);
-        return deBlurStatus;
-    }
-
-    public int getAdvancedGammaStatus () {
-        return mSystemControlManager.GetGammaValue() + ADVANCED_GAMMA_FIXED_DIFFERENCE;
-    }
-
     public int getWhiteBalanceGamma(int channel, int point) {
-        return mSystemControlManager.GetWhitebalanceGamma(channel, point);
+        int manualGamma = mDroidPqManager.getWhitebalanceGamma(channel, point);
+        logDebug(TAG, false, "getWhiteBalanceGamma: " + manualGamma);
+        return manualGamma;
     }
 
     public void setWhiteBalanceGamma(int channel, int point, int offset) {
-        mSystemControlManager.SetWhitebalanceGamma(channel, point, offset);
+        logDebug(TAG, false, "setWhiteBalanceGamma channel: " + channel + ", point: " + point + ", offset: " + offset);
+        mDroidPqManager.setWhitebalanceGamma(channel, point, offset);
     }
 
-    public int getColorTemperatureStatus () {
-        int itemPosition = mSystemControlManager.GetColorTemperature();
-        logDebug(TAG, false, "getColorTemperatureStatus : " + itemPosition);
-        return itemPosition;
+    public int getColorTemperatureStatus() {
+        int colorTemp = mDroidPqManager.getColorTemperature();
+        logDebug(TAG, false, "getColorTemperatureStatus: " + colorTemp);
+        return colorTemp;
     }
 
-    public int getAdvancedColorTemperatureRGainStatus () {
-        return mSystemControlManager.GetColorTemperatureUserParam().r_gain;
+    // 0 1 2 3 ~ standard warm1 cool warm2
+    public void setColorTemperature(int mode) {
+        logDebug(TAG, false, "setColorTemperature: " + mode);
+        mDroidPqManager.setColorTemperature(mode, 1);
     }
 
-    public int getAdvancedColorTemperatureGGainStatus () {
-        return mSystemControlManager.GetColorTemperatureUserParam().g_gain;
+    public int getAdvancedColorTemperatureRGainStatus() {
+        int rGain = mDroidPqManager.getColorTemperatureUserParam().r_gain;
+        logDebug(TAG, false, "getAdvancedColorTemperatureRGainStatus: " + rGain);
+        return rGain;
     }
 
-    public int getAdvancedColorTemperatureBGainStatus () {
-        return mSystemControlManager.GetColorTemperatureUserParam().b_gain;
-    }
-
-    public int getAdvancedColorTemperatureROffsetStatus () {
-        return mSystemControlManager.GetColorTemperatureUserParam().r_offset;
-    }
-
-    public int getAdvancedColorTemperatureGOffsetStatus () {
-        return mSystemControlManager.GetColorTemperatureUserParam().g_offset;
-    }
-
-    public int getAdvancedColorTemperatureBOffsetStatus () {
-        return mSystemControlManager.GetColorTemperatureUserParam().b_offset;
-    }
-
-    public int getDnrStatus () {
-        int itemPosition = mSystemControlManager.GetNoiseReductionMode();
-        logDebug(TAG, false, "getDnrStatus : " + itemPosition);
-        return itemPosition;
-    }
-
-    public int getAdvancedColorCustomizeCyanSaturationStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeCyanLumaStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeCyanHueStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeBlueSaturationStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeBlueLumaStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeBlueHueStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeBlueGreenSaturationStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeBlueGreenLumaStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeBlueGreenHueStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeGreenSaturationStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeGreenLumaStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeGreenHueStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeMagentaSaturationStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeMagentaLumaStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeMagentaHueStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeRedSaturationStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeRedLumaStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeRedHueStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeSkinSaturationStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeSkinLumaStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeSkinHueStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeYellowSaturationStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeYellowLumaStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeYellowHueStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeYellowGreenSaturationStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeYellowGreenLumaStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public int getAdvancedColorCustomizeYellowGreenHueStatus() {
-        // Leave blank first, add later
-        return 0;
-    }
-
-    public void setPictureMode (String mode) {
-        logDebug(TAG, false, "setPictureMode : " + mode);
-        if (mode.equals(STATUS_STANDARD)) {
-            mSystemControlManager.SetPQMode(PIC_STANDARD, mSave, 0);
-        } else if (mode.equals(STATUS_VIVID)) {
-            mSystemControlManager.SetPQMode(PIC_VIVID, mSave, 0);
-        } else if (mode.equals(STATUS_SOFT)) {
-            mSystemControlManager.SetPQMode(PIC_SOFT, mSave, 0);
-        } else if (mode.equals(STATUS_USER)) {
-            mSystemControlManager.SetPQMode(PIC_USER, mSave, 0);
-        } else if (mode.equals(STATUS_MONITOR)) {
-            mSystemControlManager.SetPQMode(PIC_MONITOR, mSave, 0);
-        } else if (mode.equals(STATUS_SPORT)) {
-            mSystemControlManager.SetPQMode(PIC_SPORT, mSave, 0);
-        } else if (mode.equals(STATUS_MOVIE)) {
-            mSystemControlManager.SetPQMode(PIC_MOVIE, mSave, 0);
-        } else if (mode.equals(STATUS_CINEMA)) {
-            mSystemControlManager.SetPQMode(PIC_CINEMA, mSave, 0);
-        } else if (mode.equals(STATUS_GAME)) {
-            mSystemControlManager.SetPQMode(PIC_GAME, mSave, 0);
-        } else if (mode.equals(STATUS_BRIGHT)) {
-            mSystemControlManager.SetPQMode(PIC_DV_BRIGHT, mSave, 0);
-        } else if (mode.equals(STATUS_DARK)) {
-            mSystemControlManager.SetPQMode(PIC_DV_DARK, mSave, 0);
-        } else if (mode.equals(STATUS_HR)) {
-            // mSystemControlManager.SetPQMode(PIC_HR, mSave, 0);
-        }else if (mode.equals(IQ)) {
-            mSystemControlManager.SetPQMode(PIC_IQ, mSave, 0);
-        }else if (mode.equals(FILMMAKER)) {
-            mSystemControlManager.SetPQMode(PIC_FILMMAKER, mSave, 0);
+    public void setAdvancedColorTemperatureRGainStatus(int value) {
+        logDebug(TAG, false, "setAdvancedColorTemperatureRGainStatus: " + value);
+        int colorTemp = getColorTemperatureStatus();
+        switch (colorTemp) {
+                case 0:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.R_GAIN, value);
+                    break;
+                case 1:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.R_GAIN, value);
+                    break;
+                case 2:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.R_GAIN, value);
+                    break;
+                case 3:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.R_GAIN, value);
+                    break;
+                default:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.R_GAIN, value);
+                    break;
         }
     }
 
-    public void setPictureModeSDR (String mode) {
-        logDebug(TAG, false, "setPictureModeSDR : " + mode);
+    public int getAdvancedColorTemperatureGGainStatus() {
+        int gGain = mDroidPqManager.getColorTemperatureUserParam().g_gain;
+        logDebug(TAG, false, "getAdvancedColorTemperatureGGainStatus: " + gGain);
+        return gGain;
+    }
+
+    public void setAdvancedColorTemperatureGGainStatus(int value) {
+        logDebug(TAG, false, "setAdvancedColorTemperatureGGainStatus: " + value);
+        int colorTemp = getColorTemperatureStatus();
+        switch (colorTemp) {
+                case 0:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.G_GAIN, value);
+                    break;
+                case 1:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.G_GAIN, value);
+                    break;
+                case 2:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.G_GAIN, value);
+                    break;
+                case 3:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.G_GAIN, value);
+                    break;
+                default:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.G_GAIN, value);
+                    break;
+        }
+    }
+
+    public int getAdvancedColorTemperatureBGainStatus() {
+        int bGain = mDroidPqManager.getColorTemperatureUserParam().b_gain;
+        logDebug(TAG, false, "getAdvancedColorTemperatureBGainStatus: " + bGain);
+        return bGain;
+    }
+
+    public void setAdvancedColorTemperatureBGainStatus(int value) {
+        logDebug(TAG, false, "setAdvancedColorTemperatureBGainStatus: " + value);
+        int colorTemp = getColorTemperatureStatus();
+        switch (colorTemp) {
+                case 0:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.B_GAIN, value);
+                    break;
+                case 1:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.B_GAIN, value);
+                    break;
+                case 2:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.B_GAIN, value);
+                    break;
+                case 3:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.B_GAIN, value);
+                    break;
+                default:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.B_GAIN, value);
+                    break;
+        }
+    }
+
+    public int getAdvancedColorTemperatureROffsetStatus() {
+        int rOffset = mDroidPqManager.getColorTemperatureUserParam().r_offset;
+        logDebug(TAG, false, "getAdvancedColorTemperatureBGainStatus: " + rOffset);
+        return rOffset;
+    }
+
+    public void setAdvancedColorTemperatureROffsetStatus(int value) {
+        logDebug(TAG, false, "setAdvancedColorTemperatureROffsetStatus: " + value);
+        int colorTemp = getColorTemperatureStatus();
+        switch (colorTemp) {
+                case 0:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.R_POST_OFFSET, value);
+                    break;
+                case 1:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.R_POST_OFFSET, value);
+                    break;
+                case 2:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.R_POST_OFFSET, value);
+                    break;
+                case 3:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.R_POST_OFFSET, value);
+                    break;
+                default:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.R_POST_OFFSET, value);
+                    break;
+        }
+    }
+
+    public int getAdvancedColorTemperatureGOffsetStatus() {
+        int gOffset = mDroidPqManager.getColorTemperatureUserParam().g_offset;
+        logDebug(TAG, false, "getAdvancedColorTemperatureGOffsetStatus: " + gOffset);
+        return gOffset;
+    }
+
+    public void setAdvancedColorTemperatureGOffsetStatus(int value) {
+        logDebug(TAG, false, "setAdvancedColorTemperatureGOffsetStatus: " + value);
+        int colorTemp = getColorTemperatureStatus();
+        switch (colorTemp) {
+                case 0:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.G_POST_OFFSET, value);
+                    break;
+                case 1:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.G_POST_OFFSET, value);
+                    break;
+                case 2:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.G_POST_OFFSET, value);
+                    break;
+                case 3:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.G_POST_OFFSET, value);
+                    break;
+                default:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.G_POST_OFFSET, value);
+                    break;
+        }
+    }
+
+    public int getAdvancedColorTemperatureBOffsetStatus() {
+        int bOffset = mDroidPqManager.getColorTemperatureUserParam().b_offset;
+        logDebug(TAG, false, "getAdvancedColorTemperatureBOffsetStatus: " + bOffset);
+        return bOffset;
+    }
+
+    public void setAdvancedColorTemperatureBOffsetStatus(int value) {
+        logDebug(TAG, false, "setAdvancedColorTemperatureBOffsetStatus: " + value);
+        int colorTemp = getColorTemperatureStatus();
+        switch (colorTemp) {
+                case 0:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.B_POST_OFFSET, value);
+                    break;
+                case 1:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.B_POST_OFFSET, value);
+                    break;
+                case 2:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.B_POST_OFFSET, value);
+                    break;
+                case 3:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.B_POST_OFFSET, value);
+                    break;
+                default:
+                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.B_POST_OFFSET, value);
+                    break;
+        }
+    }
+
+    public int getAdvancedDynamicToneMappingStatus() {
+        int hdrTmo = mDroidPqManager.getHdrTmoMode();
+        logDebug(TAG, false, "getAdvancedDynamicToneMappingStatus: " + hdrTmo);
+        return hdrTmo != -1 ? hdrTmo: 0; //0 is on ,1 is off
+    }
+
+    public void setAdvancedDynamicToneMappingStatus(int value) {
+        logDebug(TAG, false, "setAdvancedDynamicToneMappingStatus: "+value);
+        mDroidPqManager.setHdrTmoMode(value, 1);
+    }
+
+    public int getAdvancedColorManagementStatus() {
+        int colorBase = mDroidPqManager.getColorBaseMode();
+        logDebug(TAG, false, "getAdvancedColorManagementStatus: " + colorBase);
+        return colorBase != -1 ? colorBase : 0;
+    }
+
+    public void setAdvancedColorManagementStatus(int value) {
+        logDebug(TAG, false, "setAdvancedColorManagementStatus: " + value);
+        mDroidPqManager.setColorBaseMode(value, 1);
+    }
+
+    public int getAdvancedGlobalDimmingStatus() {
+        int dynamicBacklight = mDroidPqManager.getDynamicBacklight();
+        logDebug(TAG, false, "getAdvancedGlobalDimmingStatus " + dynamicBacklight);
+        return dynamicBacklight;
+    }
+
+    public void setAdvancedGlobalDimmingStatus(int value) {
+        logDebug(TAG, false, "setAdvancedGlobalDimmingStatus: "+value);
+        mDroidPqManager.setDynamicBacklight(DroidPqManager.dynamic_backlight_mode.valueOf(value), 1);
+    }
+
+    public int getAdvancedLocalDimmingStatus() {
+        int localDimming = mDroidPqManager.getLocalDimming();
+        logDebug(TAG, false, "getAdvancedLocalDimmingStatus: " + localDimming);
+        return localDimming;
+    }
+
+    public void setAdvancedLocalDimmingStatus(int value) {
+        logDebug(TAG, false, "setAdvancedLocalDimmingStatus: "+value);
+        mDroidPqManager.setLocalDimming(value, mSave);
+    }
+
+    public int getAdvancedBlackStretchStatus() {
+        int blackStretch = mDroidPqManager.getBlackExtensionMode();
+        logDebug(TAG, false, "getAdvancedBlackStretchStatus: " + blackStretch);
+        return blackStretch;
+    }
+
+    public void setAdvancedBlackStretchStatus(int value) {
+        logDebug(TAG, false, "setAdvancedBlackStretchStatus: "+value);
+        mDroidPqManager.setBlackExtensionMode(value, 1);
+    }
+
+    public int getAdvancedDNLPStatus() {
+        int dnlpMode = mDroidPqManager.getDnlpMode();
+        logDebug(TAG, false, "getAdvancedDNLPStatus: " + dnlpMode);
+        return dnlpMode != -1 ? dnlpMode :0;
+    }
+
+    public void setAdvancedDNLPStatus(int value) {
+        logDebug(TAG, false, "setAdvancedDNLPStatus: " + value);
+        mDroidPqManager.setDnlpMode(value, 1);
+    }
+
+    public int getAdvancedLocalContrastStatus() {
+        int localContrast = mDroidPqManager.getLocalContrastMode();
+        logDebug(TAG, false, "getAdvancedLocalContrastStatus: " + localContrast);
+        return localContrast;
+    }
+
+    public void setAdvancedLocalContrastStatus(int value) {
+        logDebug(TAG, false, "setAdvancedLocalContrastStatus: "+value);
+        mDroidPqManager.setLocalContrastMode(value, 1);
+    }
+
+    public int getAdvancedDeBlockStatus() {
+        int deblockMode = mDroidPqManager.getDeblockMode();
+        logDebug(TAG, false, "getAdvancedDeBlockStatus: " + deblockMode);
+        return deblockMode != -1 ? deblockMode :0;
+    }
+
+    public void setAdvancedDeBlockStatus(int value) {
+        logDebug(TAG, false, "setAdvancedDeBlockStatus: "+value);
+        mDroidPqManager.setDeblockMode(value, 1);
+    }
+
+    public int getAdvancedDeMosquitoStatus() {
+        int demosquitoMode = mDroidPqManager.getDemoSquitoMode();
+        logDebug(TAG, false, "getAdvancedDeMosquitoStatus: " + demosquitoMode);
+        return demosquitoMode != -1 ? demosquitoMode :0;
+    }
+
+    public void setAdvancedDeMosquitoStatus(int value) {
+        logDebug(TAG, false, "setAdvancedDeMosquitoStatus: "+value);
+        mDroidPqManager.setDemoSquitoMode(value, 1);
+    }
+
+    public int getAdvancedDecontourStatus() {
+        int smoothPlus = mDroidPqManager.getSmoothPlusMode();
+        logDebug(TAG, false, "getAdvancedDecontourStatus: " + smoothPlus);
+        return smoothPlus;
+    }
+
+    public void setAdvancedDecontourStatus(int value) {
+        logDebug(TAG, false, "setAdvancedDecontourStatus: "+value);
+        mDroidPqManager.setSmoothPlusMode(value, 1);
+    }
+
+    public int getDnrStatus() {
+        int nrMode = mDroidPqManager.getNoiseReductionMode();
+        logDebug(TAG, false, "getDnrStatus: " + nrMode);
+        return nrMode;
+    }
+
+    public void setDnr(int mode) {
+        logDebug(TAG, false, "setDnr: "+ mode);
+        mDroidPqManager.setNoiseReductionMode(mode, 1);
+    }
+
+    public int getAdvancedMemcSwitchStatus() {
+        int memcMode = mDroidPqManager.getMemcMode();
+        logDebug(TAG, false, "getAdvancedGlobalDimmingStatus: " + memcMode);
+        return memcMode;
+    }
+
+    public void setAdvancedMemcSwitchStatus(int value) {
+        logDebug(TAG, false, "setAdvancedMemcSwitchStatus: "+value);
+        mDroidPqManager.setMemcMode(value, memcSave);
+    }
+
+    public int getAdvancedMemcCustomizeDejudderStatus() {
+        int dejudderLev = mDroidPqManager.getMemcDeJudderLevel();
+        logDebug(TAG, false, "getAdvancedMemcCustomizeDejudderStatus: " + dejudderLev);
+        return dejudderLev;
+    }
+
+    public void setAdvancedMemcCustomizeDejudderStatus(int value) {
+        logDebug(TAG, false, "setAdvancedMemcCustomizeDejudderStatus: "+value);
+        mDroidPqManager.setMemcDeJudderLevel(value, mSave);
+    }
+
+    public int getAdvancedMemcCustomizeDeblurStatus () {
+        int deblurLev = mDroidPqManager.getMemcDeBlurLevel();
+        logDebug(TAG, false, "getAdvancedMemcCustomizeDeblurStatus: " + deblurLev);
+        return deblurLev;
+    }
+
+    public void setAdvancedMemcCustomizeDeblurStatus (int value) {
+        logDebug(TAG, false, "setAdvancedMemcCustomizeDeblurStatus: "+value);
+        mDroidPqManager.setMemcDeBlurLevel(value, mSave);
+    }
+
+    public int getFilmMakerMode() {
+        int filmMaker = mDroidPqManager.getFilmMakerMode();
+        logDebug(TAG, false, "getFilmMakerMode: " + filmMaker);
+        return filmMaker;
+    }
+
+    public void setFilmMakerMode(int value) {
+        logDebug(TAG, false, "SetFilmMakerMode:" + value);
+        mDroidPqManager.setFilmMakerMode(value);
+    }
+
+    public boolean isEnableDolbyDarkDetailPref() {
+        return hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AMLDOLBY_DARK_DETAIL);
+    }
+
+    public boolean getDolbyDarkDetail() {
+        int darkDetail = mDroidPqManager.getDolbyDarkDetail();
+        logDebug(TAG, false, "GetDolbyDarkDetail: "+ darkDetail);
+        return darkDetail == 1 ? true : false;
+    }
+
+    public void setDolbyDarkDetail(boolean enable) {
+        logDebug(TAG, false, "setDolbyDarkDetail: " + enable);
+        mDroidPqManager.setDolbyDarkDetail(enable ? 1 : 0, mSave);
+    }
+
+    public boolean isEnablePrecisionDetailPref() {
+        return hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AMLDOLBY_PECISION_DETAIL);
+    }
+
+    public boolean getDolbyPrecisionDetail() {
+        int precDetail = mDroidPqManager.getAmDolbyPrecisionDetail();
+        logDebug(TAG, false, "getDolbyPrecisionDetail: "+ precDetail);
+        return precDetail == 1 ? true : false;
+    }
+
+    public void setDolbyPrecisionDetail(boolean enabled) {
+        logDebug(TAG, true, "setDolbyPrecisionDetail: " + enabled);
+        mDroidPqManager.setAmDolbyPrecisionDetail(enabled ? 1 : 0, mSave);
+    }
+
+    public int getAdvancedSRStatus() {
+        // Leave blank first, add later
+        return 0;
+    }
+
+    public void setAdvancedSRStatus(int value) {
+        // Leave blank first, add later
+    }
+
+    public int getAdvancedColorSpaceStatus() {
+        // Leave blank first, add later
+        return 0;
+    }
+
+    public void setAdvancedColorSpaceStatus (int value) {
+        // Leave blank first, add later
+    }
+
+    public enum COLOR_TYPE {
+        COLOR_CYAN(0),
+        COLOR_BLUE(1),
+        COLOR_BLUE_GREEN(2),
+        COLOR_GREEN(3),
+        COLOR_MAGENTA(4),
+        COLOR_RED(5),
+        COLOR_SKIN(6),
+        COLOR_YELLOW(7),
+        COLOR_YELLOW_GREEN(8),
+        MAX_COLOR(9);
+        private int val;
+
+        COLOR_TYPE(int val) {
+            this.val = val;
+        }
+
+        public int getVal() {
+            return val;
+        }
+    }
+
+    public enum CMS_TYPE {
+        CMS_SATURATION(0),
+        CMS_LUMA(1),
+        CMS_HUE(2),
+        MAX_CMS(3);
+        private int val;
+
+        CMS_TYPE(int val) {
+            this.val = val;
+        }
+
+        public int getVal() {
+            return val;
+        }
+    }
+
+    public int getAdvancedColorCustomizeStatus(int color, int type) {
+        // Leave blank first, add later
+        //color: Cyan、Blue、BlueGreen、Green、Magenta、Red、Skin、Yellow、YellowGreen
+        //type: Saturation、Luma、Hue、
+        return 0;
+    }
+
+    public void setAdvancedColorCustomizeStatus(int color, int type, int step) {
+        // Leave blank first, add later
+    }
+
+    public int resetPictureUiSetting() {
+        int value = mDroidPqManager.resetCurSrcPqUiSetting();
+        logDebug(TAG, false, "resetPictureUiSetting : " + value);
+        return value;
+    }
+
+
+    /******************************
+     * Picture Common Func
+     *****************************/
+
+    public boolean hasPqCaseFunc(DroidPqManager.PqFuncCase type) {
+        boolean isSupported = mDroidPqManager.hasPqCaseFunc(type);
+        logDebug(TAG, true, type + ", isSupported:" + isSupported);
+        return isSupported;
+    }
+
+    public int GetSourceHdrType() {
+        int srcHdrType = mDroidPqManager.getSourceHdrType();
+        logDebug(TAG, false, "GetSourceHdrType: " + srcHdrType);
+        return srcHdrType;
+    }
+
+
+    /******************************
+     * Others Func
+     *****************************/
+
+    public void setPictureModeSDR(String mode) {
+        logDebug(TAG, false, "setPictureModeSDR: " + mode);
         if (mode.equals(STATUS_GAME)) {
             mAudioManager.setParameters(PARAM_HAL_PICTRUE_MODE_GAME);
         } else {
@@ -774,37 +1048,7 @@ public class PQSettingsManager {
         }
     }
 
-    public void setBrightness(int step) {
-        logDebug(TAG, false, "setBrightness step : " + step);
-        int brightness = mSystemControlManager.GetBrightness();
-        mSystemControlManager.SetBrightness(brightness + step, 1);
-    }
-
-    public void setContrast(int step) {
-        logDebug(TAG, false, "setContrast step : " + step);
-        int contrast = mSystemControlManager.GetContrast();
-        mSystemControlManager.SetContrast(contrast + step, 1);
-    }
-
-    public void setColor(int step) {
-        logDebug(TAG, false, "setColor step : " + step);
-        int saturation = mSystemControlManager.GetSaturation();
-        mSystemControlManager.SetSaturation(saturation + step, 1);
-    }
-
-    public void setSharpness(int step) {
-        logDebug(TAG, false, "setSharpness step : " + step);
-        int sharpness = mSystemControlManager.GetSharpness();
-        mSystemControlManager.SetSharpness(sharpness + step, 1, 1);
-    }
-
-    public void setTone(int step) {
-        logDebug(TAG, false, "setTint step : " + step);
-        int hue = mSystemControlManager.GetHue();
-        mSystemControlManager.SetHue(hue + step, 1);
-    }
-
-    public String getVideoStd () {
+    public String getVideoStd() {
         if (mVideoStd != -1) {
             switch (mVideoStd) {
                 case 1:
@@ -856,525 +1100,21 @@ public class PQSettingsManager {
         return DataProviderManager.getIntValue(mContext, "current_video_std", DEFAULT_VALUE) == NTSC;
     }
 
-    public void setAspectRatio(int mode) {
-        logDebug(TAG, false, "setAspectRatio:" + mode);
-        int source = TvControlManager.SourceInput.XXXX.toInt();
-        if (mode == 0) {
-            mSystemControlManager.SetDisplayMode(source, SystemControlManager.Display_Mode.DISPLAY_MODE_NORMAL, 1);
-        } else if (mode == 1) {
-            mSystemControlManager.SetDisplayMode(source, SystemControlManager.Display_Mode.DISPLAY_MODE_MODE43, 1);
-        } else if (mode == 2) {
-            mSystemControlManager.SetDisplayMode(source, SystemControlManager.Display_Mode.DISPLAY_MODE_FULL, 1);
-        } else if (mode == 3) {
-            mSystemControlManager.SetDisplayMode(source, SystemControlManager.Display_Mode.DISPLAY_MODE_169, 1);
-        } else if (mode == 4) {
-            mSystemControlManager.SetDisplayMode(source, SystemControlManager.Display_Mode.DISPLAY_MODE_NOSCALEUP, 1);
-        }
-    }
-
-    public boolean hasAipqFunc() {
-        return mSystemControlManager.hasAipqFunc();
-    }
-
-    public int getAipqModeLevel() {
-        return mSystemControlManager.GetAipqMode();
-    }
-
-    public void setAipqModeLevel(int selection, int save) {
-        mSystemControlManager.SetAipqMode(selection, save);
-    }
-
-    public boolean getAipqInfo(String aipqInfoEnable) {
-        return mSystemControlManager.getPropertyBoolean(aipqInfoEnable, false);
-    }
-
-    public boolean hasAisrFunc() {
-        return mSystemControlManager.hasAisrFunc();
-    }
-
-    public boolean isAisrLevelEnableMenu() {
-        return (mSystemControlManager.GetAisrLevelStatus() > 2);
-    }
-
-    public boolean hasAiColorFunc() {
-        return mSystemControlManager.hasAiColorFunc();
-    }
-
-    public int getAisrModeLevel() {
-        return mSystemControlManager.GetAisrMode();
-    }
-
-    public void setAisrModeLevel(int selection, int save) {
-        mSystemControlManager.SetAisrMode(selection, save);
-    }
-
-    public void setAdvancedDynamicToneMappingStatus (int value) {
-        // Leave blank first, add later
-        logDebug(TAG, false, "setAdvancedDynamicToneMappingStatus value:"+value);
-        mSystemControlManager.SetHDRTMOMode(value, 1);
-    }
-
-    public void setAdvancedColorManagementStatus (int value) {
-        // Leave blank first, add later
-        switch (value) {
-                case 0:
-                    mSystemControlManager.SetColorBaseMode( SystemControlManager.ColorBaseMode.COLOR_BASE_MODE_OFF, 1);// off
-                    break;
-                case 1:
-                    mSystemControlManager.SetColorBaseMode( SystemControlManager.ColorBaseMode.COLOR_BASE_MODE_OPTIMIZE, 1);// low
-                    break;
-                case 2:
-                    mSystemControlManager.SetColorBaseMode( SystemControlManager.ColorBaseMode.COLOR_BASE_MODE_ENHANCE, 1);// middle
-                    break;
-                case 3:
-                    mSystemControlManager.SetColorBaseMode( SystemControlManager.ColorBaseMode.COLOR_BASE_MODE_DEMO, 1); // high
-                    break;
-                default:
-                    mSystemControlManager.SetColorBaseMode( SystemControlManager.ColorBaseMode.COLOR_BASE_MODE_OFF, 1);// off
-                    break;
-        }
-    }
-
-    public void setAdvancedColorSpaceStatus (int value) {
-        // Leave blank first, add later
-        logDebug(TAG, false, "setAdvancedColorSpaceStatus value:"+value);
-        switch (value) {
-                case 0:
-                    // auto
-                    break;
-                case 1:
-                     // srgb/rec.709
-                    break;
-                case 2:
-                     // dci-p3
-                    break;
-                case 3:
-                     // adobe rgb
-                    break;
-                case 4:
-                     // bt.2020
-                    break;
-                default:
-                    // auto
-                    break;
-        }
-    }
-
-    public void setAdvancedGlobalDimmingStatus (int value) {
-        logDebug(TAG, false, "setAdvancedGlobalDimmingStatus value:"+value);
-        mSystemControlManager.SetDynamicBacklight(SystemControlManager.Dynamic_Backlight_Mode.valueOf(value), 1);
-    }
-
-    public void setAdvancedLocalDimmingStatus (int value) {
-        logDebug(TAG, false, "setAdvancedLocalDimmingStatus value:"+value);
-        mSystemControlManager.SetLocalDimming(value, mSave);
-    }
-
-    public void setAdvancedBlackStretchStatus (int value) {
-        logDebug(TAG, false, "setAdvancedBlackStretchStatus value:"+value);
-        mSystemControlManager.SetBlackExtensionMode(SystemControlManager.Black_Extension_Mode.valueOf(value), 1);
-    }
-
-    public void setAdvancedDNLPStatus (int value) {
-        logDebug(TAG, false, "setAdvancedDNLPStatus value:"+value);
-        int CurrentSourceInfo[] = mSystemControlManager.GetCurrentSourceInfo();
-        mSystemControlManager.setDNLPCurveParams(SystemControlManager.SourceInput.valueOf(CurrentSourceInfo[0]), SystemControlManager.SignalFmt.valueOf(CurrentSourceInfo[1]), SystemControlManager.TransFmt.valueOf(CurrentSourceInfo[2]), value);
-    }
-
-    public void setAdvancedLocalContrastStatus (int value) {
-        logDebug(TAG, false, "setAdvancedLocalContrastStatus value:"+value);
-        switch (value) {
-                case 0:
-                    mSystemControlManager.SetLocalContrastMode(SystemControlManager.Local_Contrast_Mode.LOCAL_CONTRAST_MODE_OFF,1);// off
-                    break;
-                case 1:
-                     mSystemControlManager.SetLocalContrastMode(SystemControlManager.Local_Contrast_Mode.LOCAL_CONTRAST_MODE_LOW,1); // low
-                    break;
-                case 2:
-                     mSystemControlManager.SetLocalContrastMode(SystemControlManager.Local_Contrast_Mode.LOCAL_CONTRAST_MODE_MID,1); // middle
-                    break;
-                case 3:
-                     mSystemControlManager.SetLocalContrastMode(SystemControlManager.Local_Contrast_Mode.LOCAL_CONTRAST_MODE_HIGH,1); // high
-                    break;
-                default:
-                     mSystemControlManager.SetLocalContrastMode(SystemControlManager.Local_Contrast_Mode.LOCAL_CONTRAST_MODE_OFF,1); // off
-                    break;
-        }
-    }
-
-    public void setAdvancedSRStatus (int value) {
-        // Leave blank first, add later
-        logDebug(TAG, false, "setAdvancedSRStatus value:"+value);
-        switch (value) {
-                case 0:
-                    // off
-                    break;
-                case 1:
-                     // standard
-                    break;
-                case 2:
-                     // enhance
-                    break;
-                default:
-                    // off
-                    break;
-        }
-    }
-
-    public void setAdvancedDeBlockStatus (int value) {
-        logDebug(TAG, false, "setAdvancedDeBlockStatus value:"+value);
-        mSystemControlManager.SetDeblockMode(SystemControlManager.Deblock_Mode.valueOf(value), 1);
-    }
-
-    public void setAdvancedDeMosquitoStatus (int value) {
-        logDebug(TAG, false, "setAdvancedDeMosquitoStatus value:"+value);
-        mSystemControlManager.SetDemoSquitoMode(SystemControlManager.DemoSquito_Mode.valueOf(value), 1);
-    }
-
-    public void setAdvancedDecontourStatus (int value) {
-        logDebug(TAG, false, "setAdvancedDecontourStatus value:"+value);
-        mSystemControlManager.SetSmoothPlusMode(value, 1);
-    }
-
-    public void setAdvancedMemcSwitchStatus (int value) {
-        mSystemControlManager.SetMemcMode(value, memcSave);
-    }
-
-    public void setAdvancedGammaStatus (int value) {
-        mSystemControlManager.SetGammaValue(value - ADVANCED_GAMMA_FIXED_DIFFERENCE, 1);
-    }
-
-    public void setAdvancedMemcCustomizeDejudderStatus (int value) {
-        mSystemControlManager.SetMemcDeJudderLevel(value, mSave);
-    }
-
-    public void setAdvancedMemcCustomizeDeblurStatus (int value) {
-        mSystemControlManager.SetMemcDeBlurLevel(value, mSave);
-    }
-
-    // 0 1 2 3 ~ standard warm1 cool warm2
-    public void setColorTemperature(int mode) {
-        logDebug(TAG, false, "setColorTemperature : " + mode);
-        mSystemControlManager.SetColorTemperature(mode, 1);
-    }
-
-    public void setAdvancedColorTemperatureRGainStatus (int value) {
-        int currentColorTemperatureType = mSystemControlManager.GetColorTemperature();
-        switch (currentColorTemperatureType) {
-                case 0:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.R_GAIN, value);
-                    break;
-                case 1:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_WARM, 1, SystemControlManager.rgb_type.R_GAIN, value);
-                    break;
-                case 2:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature. COLOR_TEMP_COLD, 1, SystemControlManager.rgb_type.R_GAIN, value);
-                    break;
-                case 3:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_USER, 1, SystemControlManager.rgb_type.R_GAIN, value);
-                    break;
-                default:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.R_GAIN, value);
-                    break;
-        }
-    }
-
-    public void setAdvancedColorTemperatureGGainStatus (int value) {
-        int currentColorTemperatureType = mSystemControlManager.GetColorTemperature();
-        switch (currentColorTemperatureType) {
-                case 0:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.G_GAIN, value);
-                    break;
-                case 1:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_WARM, 1, SystemControlManager.rgb_type.G_GAIN, value);
-                    break;
-                case 2:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature. COLOR_TEMP_COLD, 1, SystemControlManager.rgb_type.G_GAIN, value);
-                    break;
-                case 3:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_USER, 1, SystemControlManager.rgb_type.G_GAIN, value);
-                    break;
-                default:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.G_GAIN, value);
-                    break;
-        }
-    }
-
-    public void setAdvancedColorTemperatureBGainStatus (int value) {
-        int currentColorTemperatureType = mSystemControlManager.GetColorTemperature();
-        switch (currentColorTemperatureType) {
-                case 0:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.B_GAIN, value);
-                    break;
-                case 1:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_WARM, 1, SystemControlManager.rgb_type.B_GAIN, value);
-                    break;
-                case 2:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature. COLOR_TEMP_COLD, 1, SystemControlManager.rgb_type.B_GAIN, value);
-                    break;
-                case 3:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_USER, 1, SystemControlManager.rgb_type.B_GAIN, value);
-                    break;
-                default:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.B_GAIN, value);
-                    break;
-        }
-    }
-
-    public void setAdvancedColorTemperatureROffsetStatus (int value) {
-        int currentColorTemperatureType = mSystemControlManager.GetColorTemperature();
-        switch (currentColorTemperatureType) {
-                case 0:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.R_POST_OFFSET, value);
-                    break;
-                case 1:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_WARM, 1, SystemControlManager.rgb_type.R_POST_OFFSET, value);
-                    break;
-                case 2:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature. COLOR_TEMP_COLD, 1, SystemControlManager.rgb_type.R_POST_OFFSET, value);
-                    break;
-                case 3:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_USER, 1, SystemControlManager.rgb_type.R_POST_OFFSET, value);
-                    break;
-                default:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.R_POST_OFFSET, value);
-                    break;
-        }
-    }
-
-    public void setAdvancedColorTemperatureGOffsetStatus (int value) {
-        int currentColorTemperatureType = mSystemControlManager.GetColorTemperature();
-        switch (currentColorTemperatureType) {
-                case 0:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.G_POST_OFFSET, value);
-                    break;
-                case 1:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_WARM, 1, SystemControlManager.rgb_type.G_POST_OFFSET, value);
-                    break;
-                case 2:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature. COLOR_TEMP_COLD, 1, SystemControlManager.rgb_type.G_POST_OFFSET, value);
-                    break;
-                case 3:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_USER, 1, SystemControlManager.rgb_type.G_POST_OFFSET, value);
-                    break;
-                default:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.G_POST_OFFSET, value);
-                    break;
-        }
-    }
-
-    public void setAdvancedColorTemperatureBOffsetStatus (int value) {
-        int currentColorTemperatureType = mSystemControlManager.GetColorTemperature();
-        switch (currentColorTemperatureType) {
-                case 0:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.B_POST_OFFSET, value);
-                    break;
-                case 1:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_WARM, 1, SystemControlManager.rgb_type.B_POST_OFFSET, value);
-                    break;
-                case 2:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature. COLOR_TEMP_COLD, 1, SystemControlManager.rgb_type.B_POST_OFFSET, value);
-                    break;
-                case 3:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_USER, 1, SystemControlManager.rgb_type.B_POST_OFFSET, value);
-                    break;
-                default:
-                    mSystemControlManager.SetColorTemperatureUserParam(SystemControlManager.color_temperature.COLOR_TEMP_STANDARD, 1, SystemControlManager.rgb_type.B_POST_OFFSET, value);
-                    break;
-        }
-    }
-
-    //0 1 2 3 4 ~ off low medium high auto
-    public void setDnr (int mode) {
-        logDebug(TAG, false, "setDnr : "+ mode);
-        mSystemControlManager.SetNoiseReductionMode(mode, 1);
-    }
-
-    public void setAdvancedColorCustomizeBlueSaturationStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeBlueLumaStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeBlueHueStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeBlueGreenSaturationStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeBlueGreenLumaStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeBlueGreenHueStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeCyanSaturationStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeCyanLumaStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeCyanHueStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeGreenSaturationStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeGreenLumaStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeGreenHueStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeMagentaSaturationStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeMagentaLumaStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeMagentaHueStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeRedSaturationStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeRedLumaStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeRedHueStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeSkinSaturationStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeSkinLumaStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeSkinHueStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeYellowSaturationStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeYellowLumaStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeYellowHueStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeYellowGreenSaturationStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeYellowGreenLumaStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    public void setAdvancedColorCustomizeYellowGreenHueStatus(int step) {
-        // Leave blank first, add later
-    }
-
-    private int setPictureUserMode(String key) {
-        logDebug(TAG, false, "setPictureUserMode : "+ key);
-        int brightness = mSystemControlManager.GetBrightness();
-        int contrast = mSystemControlManager.GetContrast();
-        int color = mSystemControlManager.GetSaturation();
-        int sharpness = mSystemControlManager.GetSharpness();
-        int tint = -1;
-        tint = mSystemControlManager.GetHue();
-        int ret = -1;
-
-        switch (mSystemControlManager.GetPQMode()) {
-            case PIC_STANDARD:
-            case PIC_VIVID:
-            case PIC_SOFT:
-            case PIC_MONITOR:
-            case PIC_SPORT:
-            case PIC_MOVIE:
-            case PIC_GAME:
-                setPictureMode(STATUS_USER);
-                break;
-            default:
-                break;
-        }
-
-        logDebug(TAG, false, " brightness=" + brightness + " contrast=" + contrast + " color=" + color + " sharp=" + sharpness);
-        if (!key.equals(KEY_BRIGHTNESS))
-            mSystemControlManager.SetBrightness(brightness, 1);
-        else
-            ret = brightness;
-
-        if (!key.equals(KEY_CONTRAST))
-            mSystemControlManager.SetContrast(contrast, 1);
-        else
-            ret = contrast;
-
-        if (!key.equals(KEY_COLOR))
-            mSystemControlManager.SetSaturation(color, 1);
-        else
-            ret = color;
-
-        if (!key.equals(KEY_SHARPNESS))
-            mSystemControlManager.SetSharpness(sharpness, 1 , 1);
-        else
-            ret = sharpness;
-
-        if (!key.equals(KEY_TONE))
-            mSystemControlManager.SetHue(tint, 1);
-        else
-            ret = tint;
-        return ret;
-    }
-
-    public void setBacklightValue (int value) {
-        logDebug(TAG, false, "setBacklightValue : "+ value);
-        mSystemControlManager.SetBacklight(getBacklightStatus() + value, 1);
-    }
-
-    public int getBacklightStatus () {
-        int value = mSystemControlManager.GetBacklight();
-        logDebug(TAG, false, "getBacklightStatus : " + value);
-        return value;
-    }
-
-    public int SSMRecovery() {
-        int value = mSystemControlManager.SSMRecovery();
-        logDebug(TAG, false, "SSMRecovery : " + value);
-        if (value == 1) {
-            //srcInputParam not used
-            SourceInputParam srcInputParam= new SourceInputParam();
-            value = mSystemControlManager.LoadPQSettings(srcInputParam);
-        }
-        return value;
-    }
-
     private static final int AUTO_RANGE = 0;
     private static final int FULL_RANGE = 1;
     private static final int LIMIT_RANGE = 2;
+
+    public int getHdmiColorRangeStatus () {
+        int value = 0;
+        if (mTvControlManager == null) {
+            mTvControlManager = TvControlManager.getInstance();
+        }
+        if (mTvControlManager != null) {
+            value = mTvControlManager.GetHdmiColorRangeMode();
+        }
+        logDebug(TAG, false, "getHdmiColorRangeStatus : " + value);
+        return value;
+    }
 
     public void setHdmiColorRangeValue (int value) {
         logDebug(TAG, false, "setHdmiColorRangeValue : "+ value);
@@ -1399,64 +1139,6 @@ public class PQSettingsManager {
         if (mTvControlManager != null) {
             mTvControlManager.SetHdmiColorRangeMode(hdmicolor);
         }
-    }
-
-    public int getHdmiColorRangeStatus () {
-        int value = 0;
-        if (mTvControlManager == null) {
-            mTvControlManager = TvControlManager.getInstance();
-        }
-        if (mTvControlManager != null) {
-            value = mTvControlManager.GetHdmiColorRangeMode();
-        }
-        logDebug(TAG, false, "getHdmiColorRangeStatus : " + value);
-        return value;
-    }
-
-    public int getAiColor() {
-        return mSystemControlManager.GetAiColor();
-    }
-
-    public int setAiColor(int value, int isSave) {
-        logDebug(TAG, false, "setAiColor value: " + value + ", isSave: " + isSave);
-        return mSystemControlManager.SetAiColor(value, isSave);
-    }
-
-    public int getMemcDemoEnabled() {
-        final int MEMC_DEMO = 0;
-        return mSystemControlManager.GetPQModuleDemoState(MEMC_DEMO);
-    }
-
-    public int setMemcDemoEnabled(boolean enable) {
-        final int MEMC_DEMO = 0;
-        int stateValue = 0;
-        if (enable) {
-            stateValue = 1;
-        }
-        return mSystemControlManager.SetPQModuleDemoState(MEMC_DEMO, stateValue);
-    }
-
-    public int getFilmMakerMode() {
-        return mSystemControlManager.GetFilmMakerMode();
-    }
-
-    public void setFilmMakerMode (int value) {
-        logDebug(TAG, false, "SetFilmMakerMode value:" + value);
-        mSystemControlManager.SetFilmMakerMode(value);
-    }
-
-    public int getAisreDemoEnabled() {
-        final int AISR_DEMO = 1;
-        return mSystemControlManager.GetPQModuleDemoState(AISR_DEMO);
-    }
-
-    public int setAisreDemoEnabled(boolean enable) {
-        final int AISR_DEMO = 1;
-        int stateValue = 0;
-        if (enable) {
-            stateValue = 1;
-        }
-        return mSystemControlManager.SetPQModuleDemoState(AISR_DEMO, stateValue);
     }
 
     public boolean isHdmiSource() {
@@ -1501,13 +1183,98 @@ public class PQSettingsManager {
         return false;
     }
 
-    public boolean hasSmoothPlusFunc() {
-        return mSystemControlManager.hasSmoothPlusFunc();
+    public boolean isSupportedVrr() {
+        return  SystemProperties.getBoolean("ro.vendor.platform.support.vrr", false);
     }
 
-    public boolean hasPqCaseFunc(SystemControlManager.PqFuncCase type) {
-        boolean isSupported = mSystemControlManager.hasPqCaseFunc(type);
-        logDebug(TAG, true, type + ", isSupported:" + isSupported);
-        return isSupported;
+    public boolean getVrr() {
+        if (mTvControlManager == null) {
+            mTvControlManager = TvControlManager.getInstance();
+        }
+        int vrrEnabled = mTvControlManager.GetVRREnable();
+        logDebug(TAG, false, "vrrEnabled: " + vrrEnabled);
+        return vrrEnabled == 1; //1 is on ,0 is off
+    }
+
+    /**
+     * setVrr
+     * 1:enable; 0:disable
+     */
+    public void setVrr(boolean enableVrr) {
+        if (mTvControlManager == null) {
+            mTvControlManager = TvControlManager.getInstance();
+        }
+        logDebug(TAG, false, "enableVrr: " + enableVrr);
+        mTvControlManager.SetVRREnable(enableVrr ? 1 : 0);
+    }
+
+    /**
+     * When Picture Mode is FS2 signal, the display needs to obtain vrrmode.
+     * @return VRRModeName
+     */
+    String getVRRModeName() {
+        if (mTvControlManager == null) {
+            mTvControlManager = TvControlManager.getInstance();
+        }
+        int vrrModeId = mTvControlManager.GetVRRMode();
+        String vrrModeName = null;
+        if (vrrModeId == VRR_BASIC
+                || vrrModeId == FreeSync
+                || vrrModeId == FreeSync_Premium
+                || vrrModeId == FreeSync_Premium_Pro
+                || vrrModeId == FreeSync_Premium_G_SYNC) {
+            vrrModeName = "(" + mTvControlManager.GetVRRModeString() + ")";
+        }
+        logDebug(TAG, false, "vrrModeId:" + vrrModeId + " vrrModeName:" + vrrModeName);
+        return vrrModeName;
+    }
+
+    public boolean isSupportQMS() {
+        return mTvControlManager.IsSupportQMS();
+    }
+
+    public boolean getQMSEnable() {
+        return mTvControlManager.GetQMSEnable();
+    }
+
+    public void setQMSEnable(boolean enableQms) {
+        mTvControlManager.SetQMSEnable(enableQms ? 1 : 0);
+    }
+
+    private TvControlManager.HdmiPortID getCurrentHdmiPortId(final int currentSourceInput){
+        TvControlManager.HdmiPortID hdmiPortId = null;
+        switch (currentSourceInput) {
+            case TvControlManager.AM_AUDIO_HDMI1:
+                hdmiPortId = TvControlManager.HdmiPortID.HDMI_PORT_1;
+                break;
+            case TvControlManager.AM_AUDIO_HDMI2:
+                hdmiPortId = TvControlManager.HdmiPortID.HDMI_PORT_2;
+                break;
+            case TvControlManager.AM_AUDIO_HDMI3:
+                hdmiPortId = TvControlManager.HdmiPortID.HDMI_PORT_3;
+                break;
+            case TvControlManager.AM_AUDIO_HDMI4:
+                hdmiPortId = TvControlManager.HdmiPortID.HDMI_PORT_4;
+                break;
+            default:
+                break;
+        }
+        logDebug(TAG, false, "currentSourceInput:" + currentSourceInput
+                + " hdmiPortId: " + hdmiPortId);
+        return hdmiPortId;
+    }
+
+    public boolean isHdmi20Status() {
+        TvControlManager.HdmiPortID hdmiPortIdEnum =
+            getCurrentHdmiPortId(mTvControlManager.GetCurrentSourceInput());
+
+        if (hdmiPortIdEnum == null) {
+            return false;
+        }
+      // edidversion: Hdmi2.0 state: 0 off, 1 on
+        int hdmiEdidVersion = mTvControlManager.GetHdmiEdidVersion(hdmiPortIdEnum);
+        logDebug(TAG, false, "hdmiEdidVersion: " + hdmiEdidVersion);
+
+        return hdmiEdidVersion != 0 ? true : false;
     }
 }

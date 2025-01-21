@@ -24,6 +24,7 @@ import android.util.Log;
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
 import com.droidlogic.tv.extras.R;
 import com.droidlogic.app.SystemControlManager;
+import com.droidlogic.app.DroidPqManager;
 
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
@@ -41,7 +42,6 @@ public class AiSrDemoFragment extends SettingsPreferenceFragment implements Pref
     private TwoStatePreference mEnableAisrDemoRightPref;
 
     private PQSettingsManager mPQSettingsManager;
-    private SystemControlManager mSystemControlManager;
     private AisrDemoLineView mLineView;
 
     public static AiSrDemoFragment newInstance() {
@@ -54,7 +54,6 @@ public class AiSrDemoFragment extends SettingsPreferenceFragment implements Pref
         if (mPQSettingsManager == null) {
             mPQSettingsManager = new PQSettingsManager(getActivity());
         }
-        mSystemControlManager = SystemControlManager.getInstance();
         mLineView = AisrDemoLineView.getInstance(getActivity().getApplicationContext());
         super.onCreate(savedInstanceState);
     }
@@ -75,7 +74,7 @@ public class AiSrDemoFragment extends SettingsPreferenceFragment implements Pref
 
         mEnableAisrDemoLeftPref = (TwoStatePreference) findPreference(KEY_ENABLE_AISR_DEMO_LEFT);
         mEnableAisrDemoLeftPref.setOnPreferenceChangeListener(this);
-        if (demoEnable && mSystemControlManager.GetPQModuleDemoAisrWin() == 1) {
+        if (demoEnable && mPQSettingsManager.getPQModuleDemoAisrWin() == 1) {
             mEnableAisrDemoLeftPref.setChecked(true);
         } else {
             mEnableAisrDemoLeftPref.setChecked(false);
@@ -83,7 +82,7 @@ public class AiSrDemoFragment extends SettingsPreferenceFragment implements Pref
 
         mEnableAisrDemoRightPref = (TwoStatePreference) findPreference(KEY_ENABLE_AISR_DEMO_RIGHT);
         mEnableAisrDemoRightPref.setOnPreferenceChangeListener(this);
-        if (demoEnable && mSystemControlManager.GetPQModuleDemoAisrWin() == 0) {
+        if (demoEnable && mPQSettingsManager.getPQModuleDemoAisrWin() == 0) {
             mEnableAisrDemoRightPref.setChecked(true);
         } else {
             mEnableAisrDemoRightPref.setChecked(false);
@@ -99,22 +98,22 @@ public class AiSrDemoFragment extends SettingsPreferenceFragment implements Pref
         } else if (TextUtils.equals(preference.getKey(), KEY_ENABLE_AISR_DEMO_LEFT)) {
             if ((boolean) newValue) {
                 mEnableAisrDemoLeftPref.setChecked(true);
-                mSystemControlManager.SetPQModuleDemoAisrWin(1);
+                mPQSettingsManager.setPQModuleDemoAisrWin(1);
                 mEnableAisrDemoRightPref.setChecked(false);
             } else {
                 mEnableAisrDemoLeftPref.setChecked(false);
                 mEnableAisrDemoRightPref.setChecked(true);
-                mSystemControlManager.SetPQModuleDemoAisrWin(0);
+                mPQSettingsManager.setPQModuleDemoAisrWin(0);
             }
         } else if (TextUtils.equals(preference.getKey(), KEY_ENABLE_AISR_DEMO_RIGHT)) {
             if ((boolean) newValue) {
                 mEnableAisrDemoRightPref.setChecked(true);
-                mSystemControlManager.SetPQModuleDemoAisrWin(0);
+                mPQSettingsManager.setPQModuleDemoAisrWin(0);
                 mEnableAisrDemoLeftPref.setChecked(false);
             } else {
                 mEnableAisrDemoRightPref.setChecked(false);
                 mEnableAisrDemoLeftPref.setChecked(true);
-                mSystemControlManager.SetPQModuleDemoAisrWin(1);
+                mPQSettingsManager.setPQModuleDemoAisrWin(1);
             }
         }
         updatePreferences();
@@ -122,7 +121,7 @@ public class AiSrDemoFragment extends SettingsPreferenceFragment implements Pref
     }
 
     private void updatePreferences() {
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AISR_DEMO_LR_SHOW)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AISR_DEMO_LR_SHOW)) {
             mEnableAisrDemoLeftPref.setEnabled(false);
             mEnableAisrDemoRightPref.setEnabled(false);
         }

@@ -80,21 +80,24 @@ public class PQAdvancedColorCustomizeYellowFragment extends SettingsPreferenceFr
         PQPictureAdvancedColorCustomizeYellowSaturationPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_YELLOW_STEP);
         PQPictureAdvancedColorCustomizeYellowSaturationPref.setMin(-50);
         PQPictureAdvancedColorCustomizeYellowSaturationPref.setMax(50);
-        PQPictureAdvancedColorCustomizeYellowSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeYellowSaturationStatus());
+        PQPictureAdvancedColorCustomizeYellowSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_YELLOW.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal()));
         PQPictureAdvancedColorCustomizeYellowSaturationPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeYellowLumaPref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeYellowLumaPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_YELLOW_STEP);
         PQPictureAdvancedColorCustomizeYellowLumaPref.setMin(-15);
         PQPictureAdvancedColorCustomizeYellowLumaPref.setMax(15);
-        PQPictureAdvancedColorCustomizeYellowLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeYellowLumaStatus());
+        PQPictureAdvancedColorCustomizeYellowLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_YELLOW.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal()));
         PQPictureAdvancedColorCustomizeYellowLumaPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeYellowHuePref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeYellowHuePref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_YELLOW_STEP);
         PQPictureAdvancedColorCustomizeYellowHuePref.setMin(-50);
         PQPictureAdvancedColorCustomizeYellowHuePref.setMax(50);
-        PQPictureAdvancedColorCustomizeYellowHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeYellowHueStatus());
+        PQPictureAdvancedColorCustomizeYellowHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_YELLOW.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal()));
         PQPictureAdvancedColorCustomizeYellowHuePref.setVisible(true);
 
     }
@@ -109,13 +112,16 @@ public class PQAdvancedColorCustomizeYellowFragment extends SettingsPreferenceFr
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         switch (preference.getKey()) {
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_YELLOW_SATURATION:
-                mPQSettingsManager.setAdvancedColorCustomizeYellowSaturationStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_YELLOW.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_YELLOW_LUMA:
-                mPQSettingsManager.setAdvancedColorCustomizeYellowLumaStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_YELLOW.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_YELLOW_HUE:
-                mPQSettingsManager.setAdvancedColorCustomizeYellowHueStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_YELLOW.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal(), (int)newValue);
                 break;
             default:
                 break;

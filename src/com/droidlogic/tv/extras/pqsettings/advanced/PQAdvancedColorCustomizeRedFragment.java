@@ -82,21 +82,24 @@ public class PQAdvancedColorCustomizeRedFragment extends SettingsPreferenceFragm
         PQPictureAdvancedColorCustomizeRedSaturationPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_RED_STEP);
         PQPictureAdvancedColorCustomizeRedSaturationPref.setMin(-50);
         PQPictureAdvancedColorCustomizeRedSaturationPref.setMax(50);
-        PQPictureAdvancedColorCustomizeRedSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeRedSaturationStatus());
+        PQPictureAdvancedColorCustomizeRedSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_RED.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal()));
         PQPictureAdvancedColorCustomizeRedSaturationPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeRedLumaPref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeRedLumaPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_RED_STEP);
         PQPictureAdvancedColorCustomizeRedLumaPref.setMin(-15);
         PQPictureAdvancedColorCustomizeRedLumaPref.setMax(15);
-        PQPictureAdvancedColorCustomizeRedLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeRedLumaStatus());
+        PQPictureAdvancedColorCustomizeRedLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_RED.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal()));
         PQPictureAdvancedColorCustomizeRedLumaPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeRedHuePref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeRedHuePref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_RED_STEP);
         PQPictureAdvancedColorCustomizeRedHuePref.setMin(-50);
         PQPictureAdvancedColorCustomizeRedHuePref.setMax(50);
-        PQPictureAdvancedColorCustomizeRedHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeRedHueStatus());
+        PQPictureAdvancedColorCustomizeRedHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_RED.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal()));
         PQPictureAdvancedColorCustomizeRedHuePref.setVisible(true);
 
     }
@@ -111,13 +114,16 @@ public class PQAdvancedColorCustomizeRedFragment extends SettingsPreferenceFragm
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         switch (preference.getKey()) {
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_RED_SATURATION:
-                mPQSettingsManager.setAdvancedColorCustomizeRedSaturationStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_RED.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_RED_LUMA:
-                mPQSettingsManager.setAdvancedColorCustomizeRedLumaStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_RED.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_RED_HUE:
-                mPQSettingsManager.setAdvancedColorCustomizeRedHueStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_RED.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal(), (int)newValue);
                 break;
             default:
                 break;

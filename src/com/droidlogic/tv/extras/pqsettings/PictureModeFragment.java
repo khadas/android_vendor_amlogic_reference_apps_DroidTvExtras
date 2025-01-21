@@ -39,7 +39,7 @@ import android.widget.TextView;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
-import com.droidlogic.app.SystemControlManager;
+import com.droidlogic.app.DroidPqManager;
 import com.droidlogic.tv.extras.SettingsConstant;
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
 import com.droidlogic.tv.extras.MainFragment;
@@ -147,7 +147,7 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
         String curPictureMode = mPQSettingsManager.getPictureModeStatus();
 
         setPicturMode(isTv, curPictureMode);
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE)) {
             mPicturemodesdrPref.setEnabled(false);
             mPicturemodehdr10Pref.setEnabled(false);
             mPicturemodePref.setEnabled(false);
@@ -181,17 +181,17 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
         } else {
             aspectratioPref.setEnabled(false);
         }
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_ASPECT_RATIO)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_ASPECT_RATIO)) {
             aspectratioPref.setEnabled(false);
         }
     }
 
     private boolean curPictureModeShow() {
-        return mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_CONTRAST)
-                || mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_BRIGHTNESS)
-                || mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_SATURATION)
-                || mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_HUE)
-                || mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_SHARPNESS);
+        return mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_CONTRAST)
+                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_BRIGHTNESS)
+                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_SATURATION)
+                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_HUE)
+                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_SHARPNESS);
     }
 
     @Override
@@ -260,8 +260,8 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
 
         final Preference aipqPref = (Preference) findPreference(PQ_AI_PQ);
 
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_PQ)
-                || mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_AI_SR)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_PQ)
+                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_SR)) {
             aipqPref.setEnabled(true);
         } else {
             aipqPref.setEnabled(false);
@@ -282,7 +282,7 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
         } else {
             pictureAllResetPref.setVisible(true);
         }
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_RESET)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_RESET)) {
             pictureAllResetPref.setEnabled(false);
         }
     }

@@ -36,12 +36,11 @@ import java.util.Map;
 import java.util.ArrayList;
 
 import com.droidlogic.app.DisplayPositionManager;
-import com.droidlogic.app.SystemControlManager;
+import com.droidlogic.app.DroidPqManager;
 import com.droidlogic.tv.extras.R;
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
 import com.droidlogic.tv.extras.pqsettings.PQSettingsManager;
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
-import com.droidlogic.app.SystemControlManager;
 
 public class PQAdvancedFragment extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
     private static final String TAG = "PQAdvancedFragment";
@@ -71,7 +70,6 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
     private static final String PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE = "pq_picture_advanced_color_customize";
     private static final String PQ_PICTURE_ADVANCED_MEMC = "pq_picture_advanced_memc";
     private static final String PQ_PICTURE_ADVANCED_FILM = "pq_picture_advanced_film";
-    private static final String PQ_PICTURE_T5 = "T963";
 
     private static final int PQ_PICTURE_ADVANCED_SOURCE_HDR = 1;
 
@@ -82,7 +80,6 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
     private boolean mHasMemc = false;
     private boolean mHasLocalDimming = true;
 
-    private SystemControlManager mSystemControlManager;
 
     public static PQAdvancedFragment newInstance() {
         return new PQAdvancedFragment();
@@ -133,36 +130,33 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         final Preference pictureAdvancedMemcPref = (Preference) findPreference(PQ_PICTURE_ADVANCED_MEMC);
         final ListPreference pictureAdvancedFilmPref = (ListPreference) findPreference(PQ_PICTURE_ADVANCED_FILM);
 
-        mSystemControlManager = SystemControlManager.getInstance();
-        mHasMemc = mSystemControlManager.hasMemcFunc();
-        if (PQ_PICTURE_ADVANCED_SOURCE_HDR == mPQSettingsManager.GetSourceHdrType()
-                && (mPQSettingsManager.getChipVersionInfo() != null
-                && PQ_PICTURE_T5 == mPQSettingsManager.getChipVersionInfo())) {
+        mHasMemc = mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_MEMC);
+        if (PQ_PICTURE_ADVANCED_SOURCE_HDR == mPQSettingsManager.GetSourceHdrType()) {
             pictureAdvancedDynamicToneMappingPref.setValueIndex(mPQSettingsManager.getAdvancedDynamicToneMappingStatus());
             pictureAdvancedDynamicToneMappingPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedDynamicToneMappingPref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_MANAGEMENT)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_COLOR_MANAGEMENT)) {
             pictureAdvancedColorManagementPref.setValueIndex(mPQSettingsManager.getAdvancedColorManagementStatus());
             pictureAdvancedColorManagementPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedColorManagementPref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_RANGE_MODE)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_COLOR_RANGE_MODE)) {
             pictureAdvancedColorRangeModePref.setValueIndex(mPQSettingsManager.getHdmiColorRangeStatus());
             pictureAdvancedColorRangeModePref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedColorRangeModePref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_SPACE)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_COLOR_SPACE)) {
             pictureAdvancedColorSpacePref.setValueIndex(mPQSettingsManager.getAdvancedColorSpaceStatus());
             pictureAdvancedColorSpacePref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedColorSpacePref.setEnabled(false);
         }
         if (mPQSettingsManager.hasPqCaseFunc(
-                SystemControlManager.PqFuncCase.PQ_CASE_FUNC_GLOBAL_DIMMING)) {
+                DroidPqManager.PqFuncCase.PQ_CASE_FUNC_GLOBAL_DIMMING)) {
             pictureAdvancedGlobalDimmingPref.setValueIndex(mPQSettingsManager.getAdvancedGlobalDimmingStatus());
             pictureAdvancedGlobalDimmingPref.setOnPreferenceChangeListener(this);
         } else {
@@ -170,58 +164,59 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         }
 
         if (mPQSettingsManager.hasPqCaseFunc(
-                SystemControlManager.PqFuncCase.PQ_CASE_FUNC_LOCAL_DIMMING)) {
+                DroidPqManager.PqFuncCase.PQ_CASE_FUNC_LOCAL_DIMMING)) {
             pictureAdvancedLocalDimmingPref.setValueIndex(mPQSettingsManager.getAdvancedLocalDimmingStatus());
             pictureAdvancedLocalDimmingPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedLocalDimmingPref.setEnabled(false);
         }
 
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_BLACK_STRETCH)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_BLACK_STRETCH)) {
             pictureAdvancedBlackStretchPref.setValueIndex(mPQSettingsManager.getAdvancedBlackStretchStatus());
             pictureAdvancedBlackStretchPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedBlackStretchPref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_DNLP)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_DNLP)) {
             pictureAdvancedDNLPPref.setValueIndex(mPQSettingsManager.getAdvancedDNLPStatus());
             pictureAdvancedDNLPPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedDNLPPref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_LOCAL_CONTRAST)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_LOCAL_CONTRAST)) {
             pictureAdvancedLocalContrastPref.setValueIndex(mPQSettingsManager.getAdvancedLocalContrastStatus());
             pictureAdvancedLocalContrastPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedLocalContrastPref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_SR)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_SR)) {
             pictureAdvancedSRPref.setValueIndex(mPQSettingsManager.getAdvancedSRStatus());
             pictureAdvancedSRPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedSRPref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_DNR)) {
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_DNR)) {
             pictureAdvancedDNRPref.setValueIndex(mPQSettingsManager.getDnrStatus());
             pictureAdvancedDNRPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedDNRPref.setEnabled(false);
         }
         if (mPQSettingsManager.hasPqCaseFunc(
-                SystemControlManager.PqFuncCase.PQ_CASE_FUNC_DEBLOCK)) {
+                DroidPqManager.PqFuncCase.PQ_CASE_FUNC_DEBLOCK)) {
             pictureAdvancedDeBlockPref.setValueIndex(mPQSettingsManager.getAdvancedDeBlockStatus());
             pictureAdvancedDeBlockPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedDeBlockPref.setEnabled(false);
         }
         if (mPQSettingsManager.hasPqCaseFunc(
-                SystemControlManager.PqFuncCase.PQ_CASE_FUNC_DEMOSQUITO)) {
+                DroidPqManager.PqFuncCase.PQ_CASE_FUNC_DEMOSQUITO)) {
             pictureAdvancedDeMosquitoPref.setValueIndex(mPQSettingsManager.getAdvancedDeMosquitoStatus());
             pictureAdvancedDeMosquitoPref.setOnPreferenceChangeListener(this);
         } else {
             pictureAdvancedDeMosquitoPref.setEnabled(false);
         }
-        if (mPQSettingsManager.hasSmoothPlusFunc()) {
+        if (mPQSettingsManager.hasPqCaseFunc(
+                DroidPqManager.PqFuncCase.PQ_CASE_FUNC_DECONTOUR)) {
             pictureAdvancedDecontourPref.setValueIndex(mPQSettingsManager.getAdvancedDecontourStatus());
             pictureAdvancedDecontourPref.setOnPreferenceChangeListener(this);
         } else {
@@ -248,20 +243,20 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
         mPictureAdvancedQmsPref.setChecked(mPQSettingsManager.getQMSEnable());
         mPictureAdvancedQmsPref.setEnabled(mPQSettingsManager.isHdmi20Status() && mPQSettingsManager.isSupportQMS());
 
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_GAMMA)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_GAMMA)) {
             pictureAdvancedGammaPref.setEnabled(false);
         }
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_MANUAL_GAMMA)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_MANUAL_GAMMA)) {
             pictureAdvancedManualGammaPref.setEnabled(false);
         }
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_TEMP)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_COLOR_TEMP)) {
             pictureAdvancedColorTemperaturePref.setEnabled(false);
         }
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_COLOR_CUSTOMIZE)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_COLOR_CUSTOMIZE)) {
             pictureAdvancedColorCustomizePref.setEnabled(false);
         }
 
-        if (mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_MEMC)
+        if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_MEMC)
                 && mHasMemc) {
             pictureAdvancedMemcPref.setVisible(true);
         } else {
@@ -270,7 +265,7 @@ public class PQAdvancedFragment extends SettingsPreferenceFragment implements Pr
 
         pictureAdvancedFilmPref.setValueIndex(mPQSettingsManager.getFilmMakerMode());
         pictureAdvancedFilmPref.setOnPreferenceChangeListener(this);
-        if (!mPQSettingsManager.hasPqCaseFunc(SystemControlManager.PqFuncCase.PQ_CASE_FUNC_FILM_MODE)) {
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_FILM_MODE)) {
             pictureAdvancedFilmPref.setEnabled(false);
         }
 

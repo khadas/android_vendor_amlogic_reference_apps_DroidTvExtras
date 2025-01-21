@@ -25,10 +25,38 @@ license {
     ],
 }
 
+bootstrap_go_package {
+    name: "soong-app_droidtvextras",
+    pkgPath: "android/soong/app_droidtvextras",
+    deps: [
+    "blueprint",
+    "blueprint-pathtools",
+    "soong",
+    "soong-android",
+    "soong-java",
+    "soong-genrule",
+    ],
+    srcs: [
+        "droid_tvextra.go",
+    ],
+    pluginFor: ["soong_build"],
+}
+
+app_droidtvextras_compatible_defaults {
+    name: "droid_tvextra_go_defaults",
+}
+
+java_import {
+   name: "tvextras-sliceshard-jar",
+   jars: ["fake_libs/SliceShard.jar"],
+   sdk_version: "system_current",
+}
+
 android_app {
     name: "DroidTvExtras",
     enabled: true,   // OTT-only products have this tag set to false
     manifest: "AndroidManifest.xml",
+	defaults: ["droid_tvextra_go_defaults"],
     srcs: [
         "src/**/*.java",
         "src/**/I*.aidl",
@@ -77,6 +105,7 @@ android_app {
     name: "DroidTvExtrasTwoPanel",
     enabled: true, // OTT-only products have this tag set to false
     manifest: "AndroidManifest_gtv.xml",
+	defaults: ["droid_tvextra_go_defaults"],
     srcs: [
         "src/**/*.java",
         "src/**/I*.aidl",

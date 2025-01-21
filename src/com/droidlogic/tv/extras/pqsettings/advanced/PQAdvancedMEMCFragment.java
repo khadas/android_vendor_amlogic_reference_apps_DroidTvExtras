@@ -35,7 +35,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 
-import com.droidlogic.app.SystemControlManager;
 
 public class PQAdvancedMEMCFragment extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
     private static final String TAG = "PQAdvancedMEMCFragment";

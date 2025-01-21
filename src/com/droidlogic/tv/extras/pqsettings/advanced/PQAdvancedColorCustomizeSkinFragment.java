@@ -82,21 +82,24 @@ public class PQAdvancedColorCustomizeSkinFragment extends SettingsPreferenceFrag
         PQPictureAdvancedColorCustomizeSkinSaturationPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_SKIN_STEP);
         PQPictureAdvancedColorCustomizeSkinSaturationPref.setMin(-50);
         PQPictureAdvancedColorCustomizeSkinSaturationPref.setMax(50);
-        PQPictureAdvancedColorCustomizeSkinSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeSkinSaturationStatus());
+        PQPictureAdvancedColorCustomizeSkinSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_SKIN.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal()));
         PQPictureAdvancedColorCustomizeSkinSaturationPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeSkinLumaPref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeSkinLumaPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_SKIN_STEP);
         PQPictureAdvancedColorCustomizeSkinLumaPref.setMin(-15);
         PQPictureAdvancedColorCustomizeSkinLumaPref.setMax(15);
-        PQPictureAdvancedColorCustomizeSkinLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeSkinLumaStatus());
+        PQPictureAdvancedColorCustomizeSkinLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_SKIN.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal()));
         PQPictureAdvancedColorCustomizeSkinLumaPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeSkinHuePref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeSkinHuePref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_SKIN_STEP);
         PQPictureAdvancedColorCustomizeSkinHuePref.setMin(-50);
         PQPictureAdvancedColorCustomizeSkinHuePref.setMax(50);
-        PQPictureAdvancedColorCustomizeSkinHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeSkinHueStatus());
+        PQPictureAdvancedColorCustomizeSkinHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_SKIN.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal()));
         PQPictureAdvancedColorCustomizeSkinHuePref.setVisible(true);
 
     }
@@ -111,13 +114,16 @@ public class PQAdvancedColorCustomizeSkinFragment extends SettingsPreferenceFrag
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         switch (preference.getKey()) {
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_SKIN_SATURATION:
-                mPQSettingsManager.setAdvancedColorCustomizeSkinSaturationStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_SKIN.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_SKIN_LUMA:
-                mPQSettingsManager.setAdvancedColorCustomizeSkinLumaStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_SKIN.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_SKIN_HUE:
-                mPQSettingsManager.setAdvancedColorCustomizeSkinHueStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_SKIN.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal(), (int)newValue);
                 break;
             default:
                 break;

@@ -82,21 +82,24 @@ public class PQAdvancedColorCustomizeMagentaFragment extends SettingsPreferenceF
         PQPictureAdvancedColorCustomizeMagentaSaturationPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_MAGENTA_STEP);
         PQPictureAdvancedColorCustomizeMagentaSaturationPref.setMin(-50);
         PQPictureAdvancedColorCustomizeMagentaSaturationPref.setMax(50);
-        PQPictureAdvancedColorCustomizeMagentaSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeMagentaSaturationStatus());
+        PQPictureAdvancedColorCustomizeMagentaSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_MAGENTA.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal()));
         PQPictureAdvancedColorCustomizeMagentaSaturationPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeMagentaLumaPref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeMagentaLumaPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_MAGENTA_STEP);
         PQPictureAdvancedColorCustomizeMagentaLumaPref.setMin(-15);
         PQPictureAdvancedColorCustomizeMagentaLumaPref.setMax(15);
-        PQPictureAdvancedColorCustomizeMagentaLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeMagentaLumaStatus());
+        PQPictureAdvancedColorCustomizeMagentaLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_MAGENTA.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal()));
         PQPictureAdvancedColorCustomizeMagentaLumaPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeMagentaHuePref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeMagentaHuePref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_MAGENTA_STEP);
         PQPictureAdvancedColorCustomizeMagentaHuePref.setMin(-50);
         PQPictureAdvancedColorCustomizeMagentaHuePref.setMax(50);
-        PQPictureAdvancedColorCustomizeMagentaHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeMagentaHueStatus());
+        PQPictureAdvancedColorCustomizeMagentaHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_MAGENTA.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal()));
         PQPictureAdvancedColorCustomizeMagentaHuePref.setVisible(true);
 
     }
@@ -111,13 +114,16 @@ public class PQAdvancedColorCustomizeMagentaFragment extends SettingsPreferenceF
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         switch (preference.getKey()) {
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_MAGENTA_SATURATION:
-                mPQSettingsManager.setAdvancedColorCustomizeMagentaSaturationStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_MAGENTA.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_MAGENTA_LUMA:
-                mPQSettingsManager.setAdvancedColorCustomizeMagentaLumaStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_MAGENTA.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_MAGENTA_HUE:
-                mPQSettingsManager.setAdvancedColorCustomizeMagentaHueStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_MAGENTA.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal(), (int)newValue);
                 break;
             default:
                 break;

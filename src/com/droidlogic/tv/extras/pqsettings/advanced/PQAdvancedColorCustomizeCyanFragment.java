@@ -82,21 +82,24 @@ public class PQAdvancedColorCustomizeCyanFragment extends SettingsPreferenceFrag
         PQPictureAdvancedColorCustomizeCyanSaturationPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_CYAN_STEP);
         PQPictureAdvancedColorCustomizeCyanSaturationPref.setMin(-50);
         PQPictureAdvancedColorCustomizeCyanSaturationPref.setMax(50);
-        PQPictureAdvancedColorCustomizeCyanSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeCyanSaturationStatus());
+        PQPictureAdvancedColorCustomizeCyanSaturationPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_CYAN.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal()));
         PQPictureAdvancedColorCustomizeCyanSaturationPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeCyanLumaPref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeCyanLumaPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_CYAN_STEP);
         PQPictureAdvancedColorCustomizeCyanLumaPref.setMin(-15);
         PQPictureAdvancedColorCustomizeCyanLumaPref.setMax(15);
-        PQPictureAdvancedColorCustomizeCyanLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeCyanLumaStatus());
+        PQPictureAdvancedColorCustomizeCyanLumaPref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_CYAN.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal()));
         PQPictureAdvancedColorCustomizeCyanLumaPref.setVisible(true);
 
         PQPictureAdvancedColorCustomizeCyanHuePref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorCustomizeCyanHuePref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_CYAN_STEP);
         PQPictureAdvancedColorCustomizeCyanHuePref.setMin(-50);
         PQPictureAdvancedColorCustomizeCyanHuePref.setMax(50);
-        PQPictureAdvancedColorCustomizeCyanHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeCyanHueStatus());
+        PQPictureAdvancedColorCustomizeCyanHuePref.setValue(mPQSettingsManager.getAdvancedColorCustomizeStatus(
+                PQSettingsManager.COLOR_TYPE.COLOR_CYAN.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal()));
         PQPictureAdvancedColorCustomizeCyanHuePref.setVisible(true);
 
     }
@@ -111,13 +114,16 @@ public class PQAdvancedColorCustomizeCyanFragment extends SettingsPreferenceFrag
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         switch (preference.getKey()) {
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_CYAN_SATURATION:
-                mPQSettingsManager.setAdvancedColorCustomizeCyanSaturationStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_CYAN.getVal(), PQSettingsManager.CMS_TYPE.CMS_SATURATION.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_CYAN_LUMA:
-                mPQSettingsManager.setAdvancedColorCustomizeCyanLumaStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_CYAN.getVal(), PQSettingsManager.CMS_TYPE.CMS_LUMA.getVal(), (int)newValue);
                 break;
             case PQ_PICTURE_ADVANCED_COLOR_CUSTOMIZE_CYAN_HUE:
-                mPQSettingsManager.setAdvancedColorCustomizeCyanHueStatus((int)newValue);
+                mPQSettingsManager.setAdvancedColorCustomizeStatus(
+                        PQSettingsManager.COLOR_TYPE.COLOR_CYAN.getVal(), PQSettingsManager.CMS_TYPE.CMS_HUE.getVal(), (int)newValue);
                 break;
             default:
                 break;
