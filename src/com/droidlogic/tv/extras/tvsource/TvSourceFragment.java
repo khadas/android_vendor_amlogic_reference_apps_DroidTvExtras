@@ -17,6 +17,9 @@
 package com.droidlogic.tv.extras.tvsource;
 
 import android.app.Activity;
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothProfile;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -31,6 +34,7 @@ import android.os.Bundle;
 import android.os.SystemClock;
 import android.os.SystemProperties;
 import android.provider.Settings;
+import android.provider.Settings.Global;
 import android.sysprop.HdmiProperties;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
@@ -41,13 +45,15 @@ import android.widget.ListAdapter;
 
 import com.droidlogic.app.DroidAudioManager;
 import com.droidlogic.app.DataProviderManager;
-import com.droidlogic.tv.extras.SettingsConstant;
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
-import com.droidlogic.tv.extras.overlay.FlavorUtils;
 import com.droidlogic.tv.extras.R;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.List;
 
 import com.droidlogic.app.tv.TvControlManager;
@@ -60,7 +66,6 @@ import android.hardware.hdmi.HdmiSwitchClient;
 import android.hardware.hdmi.HdmiTvClient;
 import android.media.tv.TvInputHardwareInfo;
 
-import java.util.ArrayList;
 
 import com.droidlogic.app.SystemControlManager;
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
@@ -89,6 +94,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     private static final String INPUT_HDMI = "HDMI";
     private static final String INPUT_HDMI_LOWER = "Hdmi";
     private static final String INPUT_SOURCE_AIRPLAY_KEY = "airplay";
+    private static final String INPUT_SOURCE_BT = "BT";
 
     private static final String KEY_AIRPLAY_PACKAGE_NAME = "com.amlogic.airplay";
 
@@ -115,29 +121,36 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
 
     private HdmiTvClient mTvClient;
     private HdmiSwitchClient mSwitchClient;
+    private boolean isSoundBarModeEnabled = false;
 
     // if Fragment has no nullary constructor, it might throw InstantiationException, so add this constructor.
     // For more details, you can visit http://blog.csdn.net/xplee0576/article/details/43057633 .
     public TvSourceFragment() {
     }
 
-    public TvSourceFragment(Context context) {
-        mContext = context;
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        mContext = getContext();
         if (mTvInputManager == null) {
-            mTvInputManager = context.getSystemService(TvInputManager.class);
+            mTvInputManager = mContext.getSystemService(TvInputManager.class);
         }
         mTvControlManager = TvControlManager.getInstance();
-        mHdmiControlManager = (HdmiControlManager) context.getSystemService(Context.HDMI_CONTROL_SERVICE);
+        mHdmiControlManager = (HdmiControlManager) mContext.getSystemService(Context.HDMI_CONTROL_SERVICE);
         if (mHdmiControlManager != null) {
             mTvClient = mHdmiControlManager.getTvClient();
             if (HdmiProperties.is_switch().orElse(false)) {
                 mSwitchClient = mHdmiControlManager.getSwitchClient();
             }
         }
-    }
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
+        isSoundBarModeEnabled = DroidAudioManager.getInstance(mContext).isSoundBarModeEnabled();
+        if (isSoundBarModeEnabled) {
+            checkAvrcpConnected(mContext, connected -> {
+                Preference preference = findPreference(INPUT_SOURCE_BT);
+                if (preference != null) {
+                    preference.setIcon(connected ? R.drawable.ic_bluetooth_connected : R.drawable.ic_bluetooth_disconnected);
+                }
+            });
+        }
         super.onCreate(savedInstanceState);
     }
 
@@ -195,17 +208,32 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
 
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
-        calculatePreSrcToCurSrc(preference);
         float Time = (float) SystemClock.uptimeMillis() / 1000;
         logDebug(TAG, true, "onPreferenceTreeClick SwitchSourceTime = " + Time);
         final Preference sourcePreference = preference;
+        if (sourcePreference.getKey().equals(INPUT_SOURCE_BT)) {
+            //If you are currently in the LiveTV playback interface, LiveTV needs to release resources
+            Intent intent = new Intent();
+            intent.setAction("action.startlivetv.settingui");
+            intent.putExtra("bluetooth", true);
+            getActivity().sendBroadcast(intent);
+            sendAvrcpPassThroughCmd(mContext, true);
+            getActivity().finish();
+            return true;
+        }
         if (sourcePreference.getKey().equals(INPUT_SOURCE_GOOGLE_HOME_KEY)) {
+            if (mFromTvApp) {
+                Intent intent = new Intent();
+                intent.setAction(COMMANDACTION);
+                intent.putExtra("go_to_home", true);
+                getActivity().sendBroadcast(intent);
+            }
             Intent homeIntent = new Intent(Intent.ACTION_MAIN);
             homeIntent.addCategory(Intent.CATEGORY_HOME);
             homeIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                     | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
             getPreferenceManager().getContext().startActivity(homeIntent);
-            ((Activity) mContext).finish();
+            getActivity().finish();
             return true;
         }
 
@@ -213,13 +241,17 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
             Intent airplayIntent = new Intent("com.amlogic.tv.AIRPLAY_LAUNCH");
             airplayIntent.putExtra("bring-to-foreground", true);
             getContext().sendBroadcast(airplayIntent, "com.amlogic.permission.AP_APP_LAUNCH_REQUEST");
-            ((Activity)mContext).finish();
+            getActivity().finish();
             return true;
         }
 
+        calculatePreSrcToCurSrc(preference);
         List<TvInputInfo> inputList = mTvInputManager.getTvInputList();
         for (TvInputInfo input : inputList) {
             if (sourcePreference.getKey().equals(input.getId())) {
+                if (isSoundBarModeEnabled) {
+                    sendAvrcpPassThroughCmd(mContext, false);
+                }
                 logDebug(TAG, false, "onPreferenceTreeClick:  info=" + input);
                 DroidLogicTvUtils.setCurrentInputId(mContext, input.getId());
                 if (!input.isPassthroughInput()) {
@@ -256,12 +288,12 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                     intent.putExtra("from_tv_source", true);
                     intent.putExtra(TvInputInfo.EXTRA_INPUT_ID, input.getId());
                     if (mStartPackage != null && mStartPackage.equals("com.droidlogic.mboxlauncher")) {
-                        ((Activity) mContext).setResult(RESULT_OK, intent);
+                        getActivity().setResult(RESULT_OK, intent);
                     } else {
                         getPreferenceManager().getContext().startActivity(intent);
                     }
                 }
-                ((Activity) mContext).finish();
+                getActivity().finish();
                 break;
             }
         }
@@ -282,7 +314,6 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
             List<HdmiDeviceInfo> hdmiList = getHdmiList();
             HdmiDeviceInfo audioSystem = getOrigHdmiDevice(LOGICAL_ADDRESS_AUDIO_SYSTEM, hdmiList);
 
-            DroidAudioManager droidAudioManager = DroidAudioManager.getInstance(themedContext);
             boolean isGTV = themedContext.getPackageManager().hasSystemFeature(AMATI_FEATURE);
             if (isGTV) {
                 Preference sourcePreference = new Preference(themedContext);
@@ -314,7 +345,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                 }
 
                 int deviceId = DroidLogicTvUtils.getHardwareDeviceId(input);
-                if (!droidAudioManager.isSoundBarModeEnabled()
+                if (!isSoundBarModeEnabled
                         && (deviceId == DroidLogicTvUtils.DEVICE_ID_SPDIF
                         || deviceId == DroidLogicTvUtils.DEVICE_ID_AUX
                         || deviceId == DroidLogicTvUtils.DEVICE_ID_ARC)) {
@@ -334,6 +365,15 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                 sourcePreference.setTitle(getTitle(themedContext, input, audioSystem, hdmiList));
                 preferenceList.add(sourcePreference);
                 addSpecificDtv(themedContext, input, preferenceList);
+            }
+            if (isSoundBarModeEnabled) {
+                logDebug(TAG, true, "updatePreferenceFragment add BT input");
+                Preference sourcePreference = new Preference(themedContext);
+                sourcePreference.setKey(INPUT_SOURCE_BT);
+                sourcePreference.setPersistent(false);
+                sourcePreference.setIcon(R.drawable.ic_bluetooth_disconnected);
+                sourcePreference.setTitle(INPUT_SOURCE_BT);
+                preferenceList.add(sourcePreference);
             }
             for (Preference sourcePreference : preferenceList) {
                 screen.addPreference(sourcePreference);
@@ -636,5 +676,73 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
         } catch (PackageManager.NameNotFoundException e) {
             return false;
         }
+    }
+
+    private void checkAvrcpConnected(Context context, BluetoothCheckCallback callback) {
+        handleAvrcpController(context, callback, null);
+    }
+
+    private void sendAvrcpPassThroughCmd(Context context, boolean isPlayCmd) {
+        handleAvrcpController(context, null, isPlayCmd);
+    }
+
+    private void handleAvrcpController(Context context, BluetoothCheckCallback callback, Boolean isPlayCmd) {
+        BluetoothAdapter bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
+        bluetoothAdapter.getProfileProxy(context, new BluetoothProfile.ServiceListener() {
+            @Override
+            public void onServiceConnected(int profile, BluetoothProfile proxy) {
+                boolean hasConnectedDevice = false;
+                try {
+                    Class<?> avrcpClass = Class.forName("android.bluetooth.BluetoothAvrcpController");
+                    if (bluetoothAdapter.isEnabled() && avrcpClass.isInstance(proxy)) {
+                        Object avrcpController = avrcpClass.cast(proxy);
+                        Method getConnectedDevicesMethod = avrcpClass.getMethod("getConnectedDevices");
+                        List<BluetoothDevice> devices = (List<BluetoothDevice>) getConnectedDevicesMethod.invoke(avrcpController);
+                        hasConnectedDevice = !devices.isEmpty();
+                        logDebug(TAG, true, "AVRCP connected devices: " + devices.size());
+
+                        if (isPlayCmd != null) {
+                            Method sendPassThroughCmd = avrcpClass.getMethod(
+                                    "sendPassThroughCmd",
+                                    BluetoothDevice.class, int.class, int.class);
+                            BluetoothAdapter.getDefaultAdapter().setScanMode(
+                                    isPlayCmd ? BluetoothAdapter.SCAN_MODE_CONNECTABLE_DISCOVERABLE : BluetoothAdapter.SCAN_MODE_CONNECTABLE);
+                            for (BluetoothDevice device : devices) {
+                                if (isPlayCmd) {
+                                    sendPassThroughCmd.invoke(avrcpController, device, 0x44, 0);
+                                    sendPassThroughCmd.invoke(avrcpController, device, 0x44, 1);
+                                    Settings.Global.putString(
+                                            mContext.getContentResolver(), "a2dp_source_state", "connected");
+                                    SystemControlManager.getInstance().setProperty(
+                                            "persist.vendor.tv.sink_audio_input_mute", "0");
+                                } else {
+                                    sendPassThroughCmd.invoke(avrcpController, device, 0x46, 0);
+                                    sendPassThroughCmd.invoke(avrcpController, device, 0x46, 1);
+                                    Settings.Global.putString(
+                                            mContext.getContentResolver(), "a2dp_source_state", "disconnected");
+                                    SystemControlManager.getInstance().setProperty(
+                                            "persist.vendor.tv.sink_audio_input_mute", "1");
+                                }
+                            }
+                        }
+                    }
+                } catch (Exception e) {
+                    logDebug(TAG, true, "===== Exception : " + e);
+                } finally {
+                    bluetoothAdapter.closeProfileProxy(BluetoothProfile.AVRCP_CONTROLLER, proxy);
+                    if (callback != null) {
+                        callback.onResult(hasConnectedDevice);
+                    }
+                }
+            }
+
+            @Override
+            public void onServiceDisconnected(int profile) { }
+        }, BluetoothProfile.AVRCP_CONTROLLER);
+    }
+
+
+    interface BluetoothCheckCallback {
+        void onResult(boolean connected);
     }
 }
