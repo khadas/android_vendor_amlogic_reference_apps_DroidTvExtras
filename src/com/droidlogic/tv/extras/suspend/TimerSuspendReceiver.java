@@ -15,6 +15,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.PowerManager;
 import android.os.SystemClock;
+import android.os.SystemProperties;
 import android.view.InputEvent;
 import android.view.KeyEvent;
 import android.util.Log;
@@ -28,6 +29,7 @@ import java.lang.reflect.Method;
 public class TimerSuspendReceiver extends BroadcastReceiver {
     private static final String TAG = "TimerSuspendReceiver";
     private static final int INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH = 2;
+    private static final String TV_SEARCHING_STATUS = "vendor.tv.dtv.search.status";
 
     private Context mContext = null;
 
@@ -49,21 +51,31 @@ public class TimerSuspendReceiver extends BroadcastReceiver {
             if (intent.getBooleanExtra(DroidLogicTvUtils.KEY_COMMAND_REQUEST_SUSPEND, false)) {
                 pressPowerKey();
             } else {
+                if (intent.getBooleanExtra(DroidLogicTvUtils.KEY_ENABLE_SUSPEND_TIMEOUT, false)
+                    && SystemProperties.getInt(TV_SEARCHING_STATUS, 0) != 0) {
+                    logDebug(TAG, true, "sleep timeout, but searching is going on");
+                    startSleepTimer(1, intent);
+                    return;
+                }
                 if (intent.getBooleanExtra(DroidLogicTvUtils.KEY_ENABLE_SUSPEND_TIMEOUT, false)) {
                     DataProviderManager.putIntValue(mContext, DroidLogicTvUtils.PROP_DROID_TV_SLEEP_TIME, 0);//clear it as acted
                 }
-                startSleepTimer(intent);
+                startSleepTimer(0, intent);
             }
         }
     }
 
-    public void startSleepTimer (Intent intent) {
-        logDebug(TAG, true, "startSleepTimer");
-        TimerSuspendService.startForegroundService(mContext, intent);
-//        Intent intentService = new Intent(mContext, TimerSuspendService.class );
-//        intentService.putExtra(DroidLogicTvUtils.KEY_ENABLE_NOSIGNAL_TIMEOUT, intent.getBooleanExtra(DroidLogicTvUtils.KEY_ENABLE_NOSIGNAL_TIMEOUT, false));
-//        intentService.putExtra(DroidLogicTvUtils.KEY_ENABLE_SUSPEND_TIMEOUT, intent.getBooleanExtra(DroidLogicTvUtils.KEY_ENABLE_SUSPEND_TIMEOUT, false));
-//        mContext.startService (intentService);
+    public void startSleepTimer (int type, Intent intent) {
+        logDebug(TAG, true, "startSleepTimer type=" + type);
+        if (type == 1) {
+            Intent intentService = new Intent(mContext, TimerSuspendService.class);
+            int mode = DataProviderManager.getIntValue(mContext, DroidLogicTvUtils.PROP_DROID_TV_SLEEP_TIME, 0);
+            intentService.putExtra(DroidLogicTvUtils.KEY_ENABLE_SUSPEND_TIMEOUT, true);
+            intentService.putExtra("mode", mode);
+            mContext.startService (intentService);
+        } else {
+            TimerSuspendService.startForegroundService(mContext, intent);
+        }
     }
 
     private void pressPowerKey () {
