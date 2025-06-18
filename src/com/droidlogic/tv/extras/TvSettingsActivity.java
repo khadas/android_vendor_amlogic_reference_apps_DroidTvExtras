@@ -16,7 +16,7 @@
 
 package com.droidlogic.tv.extras;
 
-
+import static android.view.WindowManager.LayoutParams.SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.BroadcastReceiver;
@@ -25,9 +25,10 @@ import android.content.IntentFilter;
 import android.database.ContentObserver;
 import android.net.Uri;
 import android.os.Handler;
-import android.os.Message;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.os.Message;
+import android.os.SystemClock;
 import android.transition.Scene;
 import android.transition.Slide;
 import android.transition.Transition;
@@ -37,10 +38,13 @@ import android.view.KeyEvent;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentManager;
 
 import com.droidlogic.tv.extras.overlay.FlavorUtils;
 import com.droidlogic.tv.extras.tvoption.TvOptionSettingManager;
@@ -48,14 +52,17 @@ import com.droidlogic.app.DataProviderManager;
 
 import com.android.settingslib.core.instrumentation.MetricsFeatureProvider;
 import com.android.settingslib.core.instrumentation.SharedPreferencesLogger;
+import java.util.List;
 
 public abstract class TvSettingsActivity extends FragmentActivity {
     private static final String TAG = "TvSettingsActivity";
 
-    private static final String FRAGMENT_TAG =
+    private static final String SETTINGS_FRAGMENT_TAG =
             "com.droidlogic.tv.extras.MainActivity.SETTINGS_FRAGMENT";
 
     private static final int REQUEST_CODE_STARTUP_VERIFICATION = 1;
+    private static final String EXTRA_START_ACTIVITY_ELAPSED_REALTIME =
+            "extra_start_activity_elapsed_realtime";
 
     public static final String INTENT_ACTION_FINISH_FRAGMENT = "action.finish.droidsettingsmodefragment";
     public static final int MODE_LAUNCHER = 0;
@@ -63,9 +70,51 @@ public abstract class TvSettingsActivity extends FragmentActivity {
     private int mStartMode = MODE_LAUNCHER;
     private MenuTimeValueChangeObserver mMenuTimeContentOb;
 
+    private boolean mReportedStartupLatency;
+
+    public Fragment getVisibleFragment() {
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        List<Fragment> fragments = fragmentManager.getFragments();
+        if (fragments != null) {
+            for (Fragment fragment : fragments) {
+                if (fragment != null && fragment.isVisible()) {
+                    return fragment;
+                }
+            }
+        }
+        return null;
+    }
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        getWindow().addSystemFlags(SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS);
+
+        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_OVERLAY, () -> {
+                    FragmentManager fm = getSupportFragmentManager();
+                    Fragment current = getVisibleFragment();
+
+                    int activityBackStack = fm.getBackStackEntryCount();
+                    int childBackStack = (current != null) ? current.getChildFragmentManager().getBackStackEntryCount() : -1;
+
+                    Log.d(TAG, "registerOnBackInvokedCallback current=" + current
+                            + ", activityBackStack=" + activityBackStack
+                            + ", childBackStack=" + childBackStack);
+
+                    if (current != null && current.getChildFragmentManager().getBackStackEntryCount() > 0) {
+                        current.getChildFragmentManager().popBackStack(); // Handle nested fragment fallbacks
+                        Log.i(TAG, "registerOnBackInvokedCallback pop child backstack");
+                    } else if (fm.getBackStackEntryCount() > 0) {
+                        fm.popBackStack(); // Handles fragment fallbacks for activities
+                        Log.i(TAG, "registerOnBackInvokedCallback pop activity backstack");
+                    } else {
+                        Log.i(TAG, "registerOnBackInvokedCallback finish");
+                        finish();
+                    }
+                });
+
         if ((FlavorUtils.getFlavor(this) & getAvailableFlavors()) == 0) {
             Log.w(TAG, "Activity is not supported in current flavor");
             finish();
@@ -83,8 +132,8 @@ public abstract class TvSettingsActivity extends FragmentActivity {
                 getSupportFragmentManager().beginTransaction()
                         .setCustomAnimations(android.R.animator.fade_in,
                                 android.R.animator.fade_out)
-                        .add(android.R.id.content, fragment, FRAGMENT_TAG)
-                        .commitNow();
+                        .add(android.R.id.content, fragment, SETTINGS_FRAGMENT_TAG)
+                        .commitNowAllowingStateLoss();
                 return;
             }
 
@@ -103,8 +152,8 @@ public abstract class TvSettingsActivity extends FragmentActivity {
                                 }
                                 getSupportFragmentManager().beginTransaction()
                                         .add(android.R.id.content, fragment,
-                                                FRAGMENT_TAG)
-                                        .commitNow();
+                                                SETTINGS_FRAGMENT_TAG)
+                                        .commitNowAllowingStateLoss();
                             });
 
                             final Slide slide = new Slide(Gravity.END);
@@ -163,6 +212,21 @@ public abstract class TvSettingsActivity extends FragmentActivity {
             }
         }
         super.onResume();
+        reportStartupLatency();
+    }
+
+
+    private void reportStartupLatency() {
+        if (mReportedStartupLatency) {
+            return;
+        }
+        mReportedStartupLatency = true;
+        long callerElapsedRealtime = getIntent().getLongExtra(
+                EXTRA_START_ACTIVITY_ELAPSED_REALTIME, -1L);
+        if (callerElapsedRealtime >= 0) {
+            Log.i(TAG, "Startup latency for " + getIntent().getAction() + " is "
+                    + (SystemClock.elapsedRealtime() - callerElapsedRealtime));
+        }
     }
 
     @Override
@@ -181,19 +245,19 @@ public abstract class TvSettingsActivity extends FragmentActivity {
         Log.d(TAG, "onDestroy");
     }
 
+    @Override
     public void finish() {
-        final Fragment fragment = getSupportFragmentManager().findFragmentByTag(FRAGMENT_TAG);
+        final Fragment fragment = getSupportFragmentManager().findFragmentByTag(SETTINGS_FRAGMENT_TAG);
         if (FlavorUtils.isTwoPanel(this)) {
             super.finish();
             return;
         }
-
         if (isResumed() && fragment != null) {
             final ViewGroup root = findViewById(android.R.id.content);
             final Scene scene = new Scene(root);
             scene.setEnterAction(() -> getSupportFragmentManager().beginTransaction()
                     .remove(fragment)
-                    .commitNow());
+                    .commitNowAllowingStateLoss());
             final Slide slide = new Slide(Gravity.END);
             slide.setSlideFraction(
                     getResources().getDimension(R.dimen.lb_settings_pane_width) / root.getWidth());
@@ -265,8 +329,8 @@ public abstract class TvSettingsActivity extends FragmentActivity {
                             .add(
                                     android.R.id.content,
                                     createSettingsFragment(),
-                                    FRAGMENT_TAG)
-                            .commitNow();
+                                    SETTINGS_FRAGMENT_TAG)
+                            .commitNowAllowingStateLoss();
                 }
             } else {
                 Log.v(TAG, "Startup verification cancelled or failed.");
