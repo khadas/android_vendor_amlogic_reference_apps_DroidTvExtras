@@ -20,6 +20,7 @@ import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothProfile;
+import android.app.Instrumentation;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
@@ -42,6 +43,7 @@ import androidx.preference.PreferenceScreen;
 import androidx.preference.TwoStatePreference;
 import android.text.TextUtils;
 import android.widget.ListAdapter;
+import android.view.KeyEvent;
 
 import com.droidlogic.app.DroidAudioManager;
 import com.droidlogic.app.DataProviderManager;
@@ -157,7 +159,19 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     @Override
     public void onResume() {
         super.onResume();
-
+        boolean inTouchMode = getActivity().getWindow().getDecorView().isInTouchMode();
+        logDebug(TAG, true, "onResume  inTouchMode= " + inTouchMode);
+        if (inTouchMode) {
+            new Thread(() -> {
+                try {
+                    Thread.sleep(300);
+                    Instrumentation inst = new Instrumentation();
+                    inst.sendKeyDownUpSync(KeyEvent.KEYCODE_DPAD_UP);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }).start();
+        }
     }
 
     @Override
