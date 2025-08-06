@@ -37,6 +37,8 @@ import com.droidlogic.app.DroidPqManager;
 import android.media.tv.TvContract;
 import android.media.AudioManager;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class PQSettingsManager {
     public static final String TAG                                  = "PQSettingsManager";
@@ -98,6 +100,8 @@ public class PQSettingsManager {
     public static final String PARAM_HAL_PICTRUE_MODE_GAME          = "picture_mode=PQ_MODE_GAME";
 
     public static String currentTag                                 = null;
+
+    public static final String PQ_LCEVC_PATH                        = "/sys/class/video/lcevc_en";
 
     public static final int PERCENT_INCREASE                        = 1;
     public static final int PERCENT_DECREASE                        = -1;
@@ -1098,6 +1102,31 @@ public class PQSettingsManager {
         final int DEFAULT_VALUE = -1;
         final int NTSC = 2;
         return DataProviderManager.getIntValue(mContext, "current_video_std", DEFAULT_VALUE) == NTSC;
+    }
+
+    public int getLcevcStatus() {
+        String content = mSystemControlManager.readSysFs(PQ_LCEVC_PATH);
+        logDebug(TAG, true, "get raw " + PQ_LCEVC_PATH + ": " + content);
+        if (content == null) {
+            return 0;
+        }
+        try {
+            Pattern p = Pattern.compile("lcevc_ctrl\\s*:\\s*(\\d+)");
+            Matcher m = p.matcher(content);
+            if (m.find()) {
+                int value = Integer.parseInt(m.group(1));
+                logDebug(TAG, true, "get " + PQ_LCEVC_PATH + "=" + value);
+                return value;
+            }
+        } catch (Exception e) {
+            logDebug(TAG, true, "get " + PQ_LCEVC_PATH + " error: " + e);
+        }
+        return 0;
+    }
+
+    public void setLcevcStatus(int mode) {
+        logDebug(TAG, true, "set "+ PQ_LCEVC_PATH + " " + mode);
+        mSystemControlManager.writeSysFs(PQ_LCEVC_PATH, String.valueOf(mode));
     }
 
     private static final int AUTO_RANGE = 0;

@@ -693,6 +693,17 @@
         <item>4</item>
     </string-array>
 
+    <string-array name="pq_lcevc_entries">
+        <item>vd2</item>
+        <item>vd1+vd2</item>
+        <item>vd1</item>
+    </string-array>
+    <string-array name="pq_lcevc_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
     <string-array name="pq_ai_pq_entries">
         <item>off</item>
         <item>low</item>

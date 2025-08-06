@@ -73,6 +73,7 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
     private static final String PQ_CUSTOM = "pq_custom";
     private static final String PQ_AI_PQ = "ai_pq";
     private static final String PQ_ASPECT_RATIO = "pq_aspect_ratio";
+    private static final String PQ_LCEVC = "pq_lcevc";
     private static final String PQ_BACKLIGHT = "pq_backlight";
     private static final String PQ_ADVANCED = "pq_advanced";
     private static final String PQ_ALLRESET = "pq_allreset";
@@ -258,6 +259,10 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
             aspectratioPref.setVisible(false);
         }
 
+        final ListPreference lcevcPref = (ListPreference) findPreference(PQ_LCEVC);
+        lcevcPref.setValueIndex(mPQSettingsManager.getLcevcStatus());
+        lcevcPref.setOnPreferenceChangeListener(this);
+
         final Preference aipqPref = (Preference) findPreference(PQ_AI_PQ);
 
         if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_PQ)
@@ -345,6 +350,9 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
             mPQSettingsManager.setAspectRatio(selection);
         }else if (TextUtils.equals(preference.getKey(), PQ_SDR_2_HDR)) {
             mPQSettingsManager.setSDR2HDR(((boolean) newValue));
+        }else if (TextUtils.equals(preference.getKey(), PQ_LCEVC)) {
+            final int selection = Integer.parseInt((String)newValue);
+            mPQSettingsManager.setLcevcStatus(selection);
         }
         return true;
     }

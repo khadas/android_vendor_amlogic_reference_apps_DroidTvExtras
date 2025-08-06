@@ -95,6 +95,13 @@
         android:key="ai_pq"
         android:title="@string/pq_ai_pq_sr"
         android:fragment="com.droidlogic.tv.extras.pqsettings.AiPqFragment"/>
+    <ListPreference
+        android:key="pq_lcevc"
+        android:persistent="false"
+        android:entries="@array/pq_lcevc_entries"
+        android:entryValues="@array/pq_lcevc_entry_values"
+        android:title="@string/pq_lcevc"
+        android:summary="%s" />
     <Preference
         android:fragment="com.droidlogic.tv.extras.pqsettings.AdjustBaclLightFragment"
         android:key="pq_backlight"
