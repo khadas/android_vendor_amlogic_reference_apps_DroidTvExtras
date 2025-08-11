@@ -107,83 +107,59 @@ public class AdjustValueFragment extends SettingsPreferenceFragment implements S
         boolean isTv = SettingsConstant.needDroidlogicTvFeature(getActivity());
         seekbar_brightness = (SeekBar) view.findViewById(R.id.seekbar_brightness);
         text_brightness = (TextView) view.findViewById(R.id.text_brightness);
-        if ((isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_brightness)) ||
-                (!isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_brightness))) {
-            status = mPQSettingsManager.getBrightnessStatus();
-            seekbar_brightness.setOnSeekBarChangeListener(this);
-            seekbar_brightness.setProgress(status);
-            setShow(R.id.seekbar_brightness, status);
-            seekbar_brightness.requestFocus();
-            hasfocused = true;
-        } else {
-            seekbar_brightness.setVisibility(View.GONE);
-            text_brightness.setVisibility(View.GONE);
-        }
+        status = mPQSettingsManager.getBrightnessStatus();
+        seekbar_brightness.setOnSeekBarChangeListener(this);
+        seekbar_brightness.setProgress(status);
+        setShow(R.id.seekbar_brightness, status);
+        seekbar_brightness.requestFocus();
+        hasfocused = true;
+
         seekbar_contrast = (SeekBar) view.findViewById(R.id.seekbar_contrast);
         text_contrast = (TextView) view.findViewById(R.id.text_contrast);
-        if ((isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_contrast)) ||
-                (!isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_contrast))) {
-            status = mPQSettingsManager.getContrastStatus();
-            seekbar_contrast.setOnSeekBarChangeListener(this);
-            seekbar_contrast.setProgress(status);
-            setShow(R.id.seekbar_contrast, status);
-            if (!hasfocused) {
-                seekbar_contrast.requestFocus();
-                hasfocused = true;
-            }
-        } else {
-            seekbar_contrast.setVisibility(View.GONE);
-            text_contrast.setVisibility(View.GONE);
+        status = mPQSettingsManager.getContrastStatus();
+        seekbar_contrast.setOnSeekBarChangeListener(this);
+        seekbar_contrast.setProgress(status);
+        setShow(R.id.seekbar_contrast, status);
+        if (!hasfocused) {
+            seekbar_contrast.requestFocus();
+            hasfocused = true;
         }
+
         seekbar_saturation = (SeekBar) view.findViewById(R.id.seekbar_saturation);
         text_saturation = (TextView) view.findViewById(R.id.text_saturation);
-        if ((isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_saturation)) ||
-                (!isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_saturation))) {
-            status = mPQSettingsManager.getColorStatus();
-            seekbar_saturation.setOnSeekBarChangeListener(this);
-            seekbar_saturation.setProgress(status);
-            setShow(R.id.seekbar_saturation, status);
-            if (!hasfocused) {
-                seekbar_saturation.requestFocus();
-                hasfocused = true;
-            }
-        } else {
-            seekbar_saturation.setVisibility(View.GONE);
-            text_saturation.setVisibility(View.GONE);
+
+        status = mPQSettingsManager.getColorStatus();
+        seekbar_saturation.setOnSeekBarChangeListener(this);
+        seekbar_saturation.setProgress(status);
+        setShow(R.id.seekbar_saturation, status);
+        if (!hasfocused) {
+            seekbar_saturation.requestFocus();
+            hasfocused = true;
         }
+
         seekbar_sharpness = (SeekBar) view.findViewById(R.id.seekbar_sharpness);
         text_sharpness = (TextView) view.findViewById(R.id.text_sharpness);
-        if ((isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_sharpness)) ||
-                (!isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_sharpness))) {
-            status = mPQSettingsManager.getSharpnessStatus();
-            seekbar_sharpness.setOnSeekBarChangeListener(this);
-            seekbar_sharpness.setProgress(status);
-            setShow(R.id.seekbar_sharpness, status);
-            if (!hasfocused) {
-                seekbar_sharpness.requestFocus();
-                hasfocused = true;
-            }
-        } else {
-            seekbar_sharpness.setVisibility(View.GONE);
-            text_sharpness.setVisibility(View.GONE);
+
+        status = mPQSettingsManager.getSharpnessStatus();
+        seekbar_sharpness.setOnSeekBarChangeListener(this);
+        seekbar_sharpness.setProgress(status);
+        setShow(R.id.seekbar_sharpness, status);
+        if (!hasfocused) {
+            seekbar_sharpness.requestFocus();
+            hasfocused = true;
         }
-        seekbar_hue= (SeekBar) view.findViewById(R.id.seekbar_hue);
-        text_hue= (TextView) view.findViewById(R.id.text_hue);
-        if (((isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_hue)) ||
-                (!isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_hue)))
-                && mPQSettingsManager.isNtscSignalOrNot()) {
-            status = mPQSettingsManager.getToneStatus();
-            seekbar_hue.setOnSeekBarChangeListener(this);
-            seekbar_hue.setProgress(status);
-            setShow(R.id.seekbar_hue, status);
-            if (!hasfocused) {
-                seekbar_hue.requestFocus();
-                hasfocused = true;
-            }
-        } else {
-            seekbar_hue.setVisibility(View.GONE);
-            text_hue.setVisibility(View.GONE);
+
+        seekbar_hue = (SeekBar) view.findViewById(R.id.seekbar_hue);
+        text_hue = (TextView) view.findViewById(R.id.text_hue);
+        status = mPQSettingsManager.getToneStatus();
+        seekbar_hue.setOnSeekBarChangeListener(this);
+        seekbar_hue.setProgress(status);
+        setShow(R.id.seekbar_hue, status);
+        if (!hasfocused) {
+            seekbar_hue.requestFocus();
+            hasfocused = true;
         }
+
         isSeekBarInited = true;
     }
 
