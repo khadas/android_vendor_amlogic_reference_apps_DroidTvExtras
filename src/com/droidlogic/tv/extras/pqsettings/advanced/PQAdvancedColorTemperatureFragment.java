@@ -19,6 +19,7 @@ package com.droidlogic.tv.extras.pqsettings.advanced;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 import androidx.preference.Preference;
 import androidx.preference.SeekBarPreference;
 import androidx.preference.PreferenceCategory;
@@ -51,6 +52,14 @@ public class PQAdvancedColorTemperatureFragment extends SettingsPreferenceFragme
     private static final String PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_WBRESET = "pq_picture_advanced_color_temperature_wbreset";
     private static final int PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_STEP = 1;
 
+    private ListPreference PQPictureAdvancedColorTemperatureWbSettingPref;
+    private SeekBarPreference PQPictureAdvancedColorTemperatureRGainPref;
+    private SeekBarPreference PQPictureAdvancedColorTemperatureGGainPref;
+    private SeekBarPreference PQPictureAdvancedColorTemperatureBGainPref;
+    private SeekBarPreference PQPictureAdvancedColorTemperatureROffsetPref;
+    private SeekBarPreference PQPictureAdvancedColorTemperatureGOffsetPref;
+    private SeekBarPreference PQPictureAdvancedColorTemperatureBOffsetPref;
+
     private PQSettingsManager mPQSettingsManager;
 
     public static PQAdvancedColorTemperatureFragment newInstance() {
@@ -77,21 +86,17 @@ public class PQAdvancedColorTemperatureFragment extends SettingsPreferenceFragme
             mPQSettingsManager = new PQSettingsManager(getActivity());
         }
 
-        final ListPreference PQPictureAdvancedColorTemperatureWbsettingPref = (ListPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_WBSETTING);
-        final SeekBarPreference PQPictureAdvancedColorTemperatureRGainPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_RGAIN);
-        final SeekBarPreference PQPictureAdvancedColorTemperatureGGainPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_GGAIN);
-        final SeekBarPreference PQPictureAdvancedColorTemperatureBGainPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_BGAIN);
-        final SeekBarPreference PQPictureAdvancedColorTemperatureROffsetPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_ROFFSET);
-        final SeekBarPreference PQPictureAdvancedColorTemperatureGOffsetPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_GOFFSET);
-        final SeekBarPreference PQPictureAdvancedColorTemperatureBOffsetPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_BOFFSET);
+        PQPictureAdvancedColorTemperatureWbSettingPref = (ListPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_WBSETTING);
+        PQPictureAdvancedColorTemperatureRGainPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_RGAIN);
+        PQPictureAdvancedColorTemperatureGGainPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_GGAIN);
+        PQPictureAdvancedColorTemperatureBGainPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_BGAIN);
+        PQPictureAdvancedColorTemperatureROffsetPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_ROFFSET);
+        PQPictureAdvancedColorTemperatureGOffsetPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_GOFFSET);
+        PQPictureAdvancedColorTemperatureBOffsetPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_BOFFSET);
         final Preference PQPictureAdvancedColorTemperatureResetPref = (Preference) findPreference(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_WBRESET);
 
-        if (true) {//Leave blank first, add conditions later
-            PQPictureAdvancedColorTemperatureWbsettingPref.setValueIndex(mPQSettingsManager.getColorTemperatureStatus());
-            PQPictureAdvancedColorTemperatureWbsettingPref.setOnPreferenceChangeListener(this);
-        } else {
-            PQPictureAdvancedColorTemperatureWbsettingPref.setVisible(false);
-        }
+        PQPictureAdvancedColorTemperatureWbSettingPref.setValueIndex(mPQSettingsManager.getColorTemperatureStatus());
+        PQPictureAdvancedColorTemperatureWbSettingPref.setOnPreferenceChangeListener(this);
 
         PQPictureAdvancedColorTemperatureRGainPref.setOnPreferenceChangeListener(this);
         PQPictureAdvancedColorTemperatureRGainPref.setSeekBarIncrement(PQ_PICTURE_ADVANCED_COLOR_TEMPERATURE_STEP);
@@ -135,6 +140,20 @@ public class PQAdvancedColorTemperatureFragment extends SettingsPreferenceFragme
         PQPictureAdvancedColorTemperatureBOffsetPref.setValue(mPQSettingsManager.getAdvancedColorTemperatureBOffsetStatus());
         PQPictureAdvancedColorTemperatureBOffsetPref.setVisible(true);
 
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        Log.d(TAG, "onResume");
+        PQPictureAdvancedColorTemperatureWbSettingPref.setValueIndex(mPQSettingsManager.getColorTemperatureStatus());
+
+        PQPictureAdvancedColorTemperatureRGainPref.setValue(mPQSettingsManager.getAdvancedColorTemperatureRGainStatus());
+        PQPictureAdvancedColorTemperatureGGainPref.setValue(mPQSettingsManager.getAdvancedColorTemperatureGGainStatus());
+        PQPictureAdvancedColorTemperatureBGainPref.setValue(mPQSettingsManager.getAdvancedColorTemperatureBGainStatus());
+        PQPictureAdvancedColorTemperatureROffsetPref.setValue(mPQSettingsManager.getAdvancedColorTemperatureROffsetStatus());
+        PQPictureAdvancedColorTemperatureGOffsetPref.setValue(mPQSettingsManager.getAdvancedColorTemperatureGOffsetStatus());
+        PQPictureAdvancedColorTemperatureBOffsetPref.setValue(mPQSettingsManager.getAdvancedColorTemperatureBOffsetStatus());
     }
 
     @Override

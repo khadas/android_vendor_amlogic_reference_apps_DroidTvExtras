@@ -595,6 +595,7 @@
         <item>hdr10 standard</item>
         <item>hdr10 cinema</item>
         <item>hdr10 sport</item>
+        <item>hdr10 monitor</item>
         <item>hdr10 game</item>
         <item>hdr10 filmmaker</item>
     </string-array>
@@ -603,6 +604,7 @@
         <item>standard</item>
         <item>cinema</item>
         <item>sport</item>
+        <item>monitor</item>
         <item>game</item>
         <item>filmmaker</item>
     </string-array>
@@ -612,6 +614,7 @@
         <item>hdr10+ standard</item>
         <item>hdr10+ cinema</item>
         <item>hdr10+ sport</item>
+        <item>hdr10+ monitor</item>
         <item>hdr10+ filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
@@ -619,6 +622,7 @@
         <item>standard</item>
         <item>cinema</item>
         <item>sport</item>
+        <item>monitor</item>
         <item>filmmaker</item>
     </string-array>
 
