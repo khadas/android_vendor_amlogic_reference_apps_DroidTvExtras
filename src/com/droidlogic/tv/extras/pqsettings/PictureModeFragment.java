@@ -276,12 +276,6 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
         }
 
         final Preference pictureAllResetPref = (Preference) findPreference(PQ_ALLRESET);
-        if (curPictureMode.equals(PQSettingsManager.STATUS_MONITOR) ||
-            curPictureMode.equals(PQSettingsManager.STATUS_GAME)) {
-            pictureAllResetPref.setVisible(false);
-        } else {
-            pictureAllResetPref.setVisible(true);
-        }
         if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_RESET)) {
             pictureAllResetPref.setEnabled(false);
         }
