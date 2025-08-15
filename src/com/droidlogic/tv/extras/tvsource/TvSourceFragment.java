@@ -93,6 +93,10 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     private static final String KEY_AIRPLAY_PACKAGE_NAME = "com.amlogic.airplay";
 
     private final String DTVKITSOURCE = "com.droidlogic.dtvkit.inputsource/.DtvkitTvInput/HW19";
+    private static final String[] DEFAULT_NAMES = {"TV", "Recorder_1", "Recorder_2", "Tuner_1","Playback_1", "AudioSystem", "Tuner_2",
+            "Tuner_3", "Playback_2", "Recorder_3", "Tuner_4", "Playback_3", "Backup_1", "Backup_2", "Secondary_TV"};
+    private static final int ADDR_TV = 0;
+    private static final int ADDR_SPECIFIC_USE = 14;
 
     private static final int RESULT_OK = -1;
     private static final int LOGICAL_ADDRESS_AUDIO_SYSTEM = 5;
@@ -406,11 +410,17 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
             if (audioSystem != null && audioSystem.getPortId() == portId) {
                 // there is an audiosystem connected.
                 title = audioSystem.getDisplayName();
+                if (title != null && title.length() == 0) {
+                    title = getDefaultDeviceName(audioSystem.getLogicalAddress());
+                }
             } else {
                 HdmiDeviceInfo hdmiDevice = getOrigHdmiDeviceByPort(portId, hdmiList);
                 if (hdmiDevice != null) {
                     // there is a playback connected.
                     title = hdmiDevice.getDisplayName();
+                    if (title != null && title.length() == 0) {
+                        title = getDefaultDeviceName(hdmiDevice.getLogicalAddress());
+                    }
                 }
             }
         } else if (input.getType() == TvInputInfo.TYPE_TUNER) {
@@ -501,6 +511,13 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
         }
 
         return !input.isPassthroughInput() || 1 == connectStatus || deviceId == DroidLogicTvUtils.DEVICE_ID_SPDIF;
+    }
+
+    static String getDefaultDeviceName(int address) {
+        if (address >= ADDR_TV && address <= ADDR_SPECIFIC_USE) {
+            return DEFAULT_NAMES[address];
+        }
+        return "";
     }
 
     private class InputsComparator implements Comparator<TvInputInfo> {
