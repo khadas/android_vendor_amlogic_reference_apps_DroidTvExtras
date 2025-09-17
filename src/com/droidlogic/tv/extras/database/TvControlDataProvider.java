@@ -19,6 +19,8 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.content.UriMatcher;
 
+import java.util.Arrays;
+
 import com.droidlogic.app.tv.TvControlDataManager;
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
 
@@ -95,9 +97,9 @@ public class TvControlDataProvider extends ContentProvider {
         if (db != null) {
             logDebug(TAG, false, "query db = " + db.getPath()
                     + ", SQL uri:" + (uri != null ? uri.toString() : "")
-                    + " projection:" + (projection != null ? projection.toString() : "")
+                    + " projection:" + (projection != null ? Arrays.toString(projection) : "")
                     + " selection:" + selection
-                    + " selectionArgs:"  + (selectionArgs != null ? selectionArgs.toString() : "")
+                    + " selectionArgs:"  + (selectionArgs != null ? Arrays.toString(selectionArgs) : "")
                     + " sortOrder:" + sortOrder);
         } else {
             logDebug(TAG, true, "query db null");
@@ -129,7 +131,7 @@ public class TvControlDataProvider extends ContentProvider {
                     + ", SQL uri:" + (uri != null ? uri.toString() : "")
                     + " values:" + (values != null ? values.toString() : "")
                     + " selection:" + selection
-                    + " selectionArgs:"  + (selectionArgs != null ? selectionArgs.toString() : ""));
+                    + " selectionArgs:"  + (selectionArgs != null ? Arrays.toString(selectionArgs) : ""));
         } else {
             logDebug(TAG, true, "update db null");
         }
@@ -144,7 +146,7 @@ public class TvControlDataProvider extends ContentProvider {
             logDebug(TAG, false, "delete db = " + db.getPath()
                     + ", SQL uri:" + (uri != null ? uri.toString() : "")
                     + " selection:" + selection
-                    + " selectionArgs:"  + (selectionArgs != null ? selectionArgs.toString() : ""));
+                    + " selectionArgs:"  + (selectionArgs != null ? Arrays.toString(selectionArgs) : ""));
         } else {
             logDebug(TAG, true, "delete db null");
         }
