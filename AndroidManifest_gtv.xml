@@ -96,9 +96,11 @@
         android:icon="@drawable/logo_settings_color_48dp_gtv"
         android:label="@string/settings_app_name_gtv"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Settings"
-        android:usesCleartextTraffic="true">
+        android:theme="@style/Theme.Settings">
 
+        <meta-data
+            android:name="tv.reference_plus_preload_category"
+            android:value="soc_1p_app" />
         <uses-library android:name="droidlogic.software.core"/>
         <uses-library android:name="droidlogic.tv.software.core"/>
 
@@ -221,35 +223,6 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
             </intent-filter>
-        </receiver>
-        <provider
-            android:authorities="com.google.android.tv.settings.vendor.sliceprovider"
-            android:name=".tvsource.sliceprovider.TvInputSliceProvider"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.settings.SLICE_SETTINGS"/>
-                <category android:name="android.app.slice.category.SLICE"/>
-            </intent-filter>
-        </provider>
-
-        <receiver
-            android:name=".tvsource.sliceprovider.broadcastreceiver.TvInputSliceBroadcastReceiver"
-            android:exported="false">
-        </receiver>
-
-        <provider
-            android:name=".parental.sliceprovider.ParentalControlSliceProvider"
-            android:authorities="com.google.android.tv.settings.livetv.parentalcontrol.settings"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.settings.SLICE_SETTINGS"/>
-                <category android:name="android.app.slice.category.SLICE"/>
-            </intent-filter>
-        </provider>
-
-        <receiver
-            android:name=".parental.sliceprovider.broadcastreceiver.ParentalControlsSliceBroadcastReceiver"
-            android:exported="false">
         </receiver>
 
     </application>

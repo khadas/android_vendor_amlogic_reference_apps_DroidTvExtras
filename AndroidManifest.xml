@@ -94,8 +94,7 @@
             android:icon="@drawable/logo_settings_color_48dp"
             android:label="@string/settings_app_name"
             android:supportsRtl="true"
-            android:theme="@style/Theme.Settings"
-            android:usesCleartextTraffic="true">
+            android:theme="@style/Theme.Settings">
 
         <uses-library android:name="droidlogic.software.core"/>
         <uses-library android:name="droidlogic.tv.software.core"/>

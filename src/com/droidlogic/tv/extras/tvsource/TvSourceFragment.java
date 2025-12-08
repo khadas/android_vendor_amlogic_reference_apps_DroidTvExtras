@@ -115,8 +115,6 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
 
     private final InputsComparator mComparator = new InputsComparator();
     private Context mContext;
-    private String mPreSource;
-    private String mCurSource;
 
     private boolean mFromTvApp;
     private String mStartPackage;
@@ -193,31 +191,9 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
 
     public void calculatePreSrcToCurSrc(Preference preference) {
         String currentInputId = DroidLogicTvUtils.getCurrentInputId(mContext);
-        if (currentInputId != null) {
-            if (currentInputId.contains(INPUT_ADTV)) {
-                if (DroidLogicTvUtils.isATV(mContext)) {
-                    mPreSource = INPUT_ATV;
-                } else {
-                    mPreSource = INPUT_DTV;
-                }
-            } else if (currentInputId.contains(INPUT_AV)) {
-                mPreSource = INPUT_AV;
-            } else if (currentInputId.contains(INPUT_HDMI_LOWER)) {
-                mPreSource = INPUT_HDMI;
-            }
-        }
-
         String inputId = preference.getKey();
-        if (!TextUtils.isEmpty(inputId) && inputId.contains(INPUT_HDMI_LOWER)) {
-            mCurSource = INPUT_HDMI;
-        } else if (TextUtils.regionMatches(preference.getTitle(), 0, INPUT_AV, 0, 2)) {
-            mCurSource = INPUT_AV;
-        } else if (TextUtils.regionMatches(preference.getTitle(), 0, INPUT_ATV, 0, 3)) {
-            mCurSource = INPUT_ATV;
-        } else if (TextUtils.regionMatches(preference.getTitle(), 0, INPUT_DTV, 0, 3)) {
-            mCurSource = INPUT_DTV;
-        }
-        logDebug(TAG, true, "onPreferenceTreeClick SwitchSourceTime PreSource - CurSource " + mPreSource + "-" + mCurSource);
+
+        logDebug(TAG, true, "onPreferenceTreeClick SwitchSourceTime PreSource - CurSource " + currentInputId + "-" + inputId);
     }
 
     @Override

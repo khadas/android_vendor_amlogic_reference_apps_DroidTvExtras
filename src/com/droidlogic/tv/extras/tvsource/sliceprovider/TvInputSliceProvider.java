@@ -27,7 +27,6 @@ import com.android.tv.twopanelsettings.slices.builders.PreferenceSliceBuilder.Ro
 import com.droidlogic.tv.extras.R;
 import com.droidlogic.tv.extras.SettingsConstant;
 import com.droidlogic.tv.extras.tvsource.sliceprovider.broadcastreceiver.TvInputSliceBroadcastReceiver;
-import com.droidlogic.tv.extras.tvsource.sliceprovider.manager.ChannelsManager;
 import com.droidlogic.tv.extras.tvsource.sliceprovider.manager.TvInputContentManager;
 import com.droidlogic.tv.extras.tvsource.sliceprovider.utils.MediaSliceUtil;
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
@@ -54,12 +53,10 @@ public class TvInputSliceProvider extends MediaSliceProvider {
     private static final String INPUT_SOURCE_GOOGLE_HOME_KEY = "home";
     private static final int LOGICAL_ADDRESS_AUDIO_SYSTEM = 5;
     private Handler mHandler = new Handler();
-    private ChannelsManager mChannelsManager;
 
     @Override
     public boolean onCreateSliceProvider() {
         logDebug(TAG, true, "onCreateSliceProvider");
-        mChannelsManager = ChannelsManager.getChannelsManager(getContext());
         return true;
     }
 
@@ -212,36 +209,8 @@ public class TvInputSliceProvider extends MediaSliceProvider {
                                 getContext(), R.drawable.settingslib_ic_info_outline_24))
                         .setInfoTitle(getContext().getString(R.string.title_channel_scan))
                         .setInfoSummary(getContext().getString(R.string.summary_channel_scan))
-                        .setPendingIntent(
-                                generatePendingIntent(
-                                        getContext(),
-                                        MediaSliceConstants.CHANNEL_SCAN_PATH,
-                                        TvInputSliceBroadcastReceiver.class)));
+                        .setPendingIntent(TvInputSliceBroadcastReceiver.getChannelScanIntent(getContext(), sliceUri)));
 
-        psb.addPreference(
-                new RowBuilder()
-                        .setKey(KEY_CHANNEL_PARENTAL_CONTROL)
-                        .setTitle(getContext().getString(R.string.title_rating_lock))
-                        .setInfoTitleIcon(IconCompat.createWithResource(
-                                getContext(), R.drawable.settingslib_ic_info_outline_24))
-                        .setInfoTitle(getContext().getString(R.string.title_rating_lock))
-                        .setInfoSummary(getContext().getString(R.string.summary_rating_lock))
-                        .setPendingIntent(TvInputSliceBroadcastReceiver.getParentalControlInputIntent(getContext(), sliceUri)));
-
-        TvInputInfo mTunerInputInfo = mTvInputContentManager.getTunerInputInfo();
-        final boolean isLocked = InputLock.isLocked(getContext(), mTunerInputInfo.getId(), UserHandle.USER_SYSTEM);
-        psb.addPreference(
-                new RowBuilder()
-                        .setKey(KEY_CHANNEL_PIN_LOCK)
-                        .setTitle(getContext().getString(R.string.title_lock_input))
-                        .setInfoTitleIcon(IconCompat.createWithResource(
-                                getContext(), R.drawable.settingslib_ic_info_outline_24))
-                        .setInfoTitle(getContext().getString(R.string.title_lock_input))
-                        .setInfoSummary(getContext().getString(R.string.summary_lock_input))
-                        .addSwitch(
-                                TvInputSliceBroadcastReceiver.getLockOrUnlockInputIntent(
-                                        getContext(), sliceUri, mTunerInputInfo.getId(), getContext().getString(R.string.label_live_tv), !isLocked),
-                                isLocked));
     }
 
     private Slice createChannelScanModesSlice(Uri sliceUri) {
