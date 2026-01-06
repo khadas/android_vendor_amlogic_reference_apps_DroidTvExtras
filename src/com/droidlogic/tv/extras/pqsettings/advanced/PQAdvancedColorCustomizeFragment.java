@@ -59,8 +59,8 @@ public class PQAdvancedColorCustomizeFragment extends SettingsPreferenceFragment
             case PQ_ADVANCED_COLOR_CUSTOMIZE_ALLRESET:
                 Intent PQAdvancedColorCustomizeResetAllResetIntent = new Intent();
                 PQAdvancedColorCustomizeResetAllResetIntent.setClassName(
-                        "com.droidlogic.tv.settings",
-                        "com.droidlogic.tv.settings.pqsettings.advanced.PQAdvancedColorCustomizeResetAllActivity");
+                        "com.droidlogic.tv.extras",
+                        "com.droidlogic.tv.extras.pqsettings.advanced.PQAdvancedColorCustomizeResetAllActivity");
                 startActivity(PQAdvancedColorCustomizeResetAllResetIntent);
                 break;
             default:

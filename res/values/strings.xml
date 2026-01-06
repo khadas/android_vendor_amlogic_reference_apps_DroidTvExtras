@@ -228,6 +228,9 @@
     <!-- Preference which changes display settings. [CHAR LIMIT=50] -->
     <string name="device_display">Display</string>
     <string name="device_display_key">device_display_key</string>
+    <!-- Preference which changes screen settings. [CHAR LIMIT=50] -->
+    <string name="device_screen_key">device_screen_key</string>
+    <string name="device_screen_title">Screen</string>
     <!-- Title for preference screen controlling display & sound settings. [CHAR LIMIT=50] -->
     <string name="device_display_sound">Display &amp; Sound</string>
     <!-- Title for preference screen controlling sound settings [CHAR LIMIT=50] -->
@@ -2533,6 +2536,7 @@
     <string name="pq_mode_du">down up mode</string>
     <string name="pq_mode_3d_to_2d">3D to 2D</string>
     <string name="pq_custom">Custom Settings</string>
+    <string name="pq_osd_custom">OSD PQ</string>
     <string name="pq_backlight_settings">Backlight Settings</string>
     <string name="pq_picture_advanced">Advanced</string>
     <string name="pq_picture_advanced_dynamic_tone_mapping">Dynamic Tone Mapping</string>
@@ -2617,6 +2621,8 @@
     <string name="pq_allreset">Reset</string>
     <string name="pq_allreset_title">Picture Mode Reset</string>
     <string name="pq_allreset_success">Picture Reset Success</string>
+    <string name="pq_manual_gamma_reset_success">Manual gamma Reset Success</string>
+    <string name="pq_color_customize_reset_success">Color customize Reset Success</string>
     <string name="pq_allreset_description">This will erase all picture mode data from your device\'s internal storage. Please choose carefully!!!</string>
     <string name="pq_allreset_confirm_description">Erase all your personal picture mode settings on this device? You can\'t reverse this action!</string>
     <string name="pq_advanced_manual_gamma_allreset_title">Manual Gamma Reset</string>

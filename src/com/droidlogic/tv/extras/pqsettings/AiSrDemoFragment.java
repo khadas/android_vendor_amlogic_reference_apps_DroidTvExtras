@@ -23,7 +23,6 @@ import android.util.Log;
 
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
 import com.droidlogic.tv.extras.R;
-import com.droidlogic.app.SystemControlManager;
 import com.droidlogic.app.DroidPqManager;
 
 import androidx.preference.ListPreference;

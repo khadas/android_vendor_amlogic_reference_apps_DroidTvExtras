@@ -27,13 +27,16 @@ import android.os.UserHandle;
 import android.service.oemlock.OemLockManager;
 import android.service.persistentdata.PersistentDataBlockManager;
 import android.util.Log;
+import android.widget.Toast;
 
+import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.leanback.app.GuidedStepFragment;
 import androidx.leanback.widget.GuidanceStylist;
 import androidx.leanback.widget.GuidedAction;
 
 import com.droidlogic.tv.extras.R;
+import com.droidlogic.tv.extras.pqsettings.PQSettingsManager;
 
 import java.util.List;
 
@@ -118,7 +121,7 @@ public class PQAdvancedColorCustomizeResetAllActivity extends Activity {
         public GuidanceStylist.Guidance onCreateGuidance(Bundle savedInstanceState) {
             return new GuidanceStylist.Guidance(
                     getString(R.string.pq_advanced_color_customize_allreset_title),
-                    getString(R.string.pq_advanced_color_customize_allreset_description),
+                    getString(R.string.pq_advanced_color_customize_allreset_confirm_description),
                     null,
                     getContext().getDrawable(R.drawable.ic_settings_backup_restore_132dp));
         }
@@ -131,7 +134,7 @@ public class PQAdvancedColorCustomizeResetAllActivity extends Activity {
                     .build());
             actions.add(new GuidedAction.Builder(getContext())
                     .clickAction(GuidedAction.ACTION_ID_OK)
-                    .title(getString(R.string.pq_advanced_color_customize_allreset_confirm_description))
+                    .title(getString(R.string.confirm_factory_reset_device))
                     .build());
         }
 
@@ -143,6 +146,7 @@ public class PQAdvancedColorCustomizeResetAllActivity extends Activity {
                     getActivity().finish();
                 } else {
                     performFactoryReset();
+                    getActivity().finish();
                 }
             } else if (action.getId() == GuidedAction.ACTION_ID_CANCEL) {
                 getActivity().finish();
@@ -152,52 +156,10 @@ public class PQAdvancedColorCustomizeResetAllActivity extends Activity {
         }
 
         private void performFactoryReset() {
-            /*final PersistentDataBlockManager pdbManager = (PersistentDataBlockManager)
-                    getContext().getSystemService(Context.PERSISTENT_DATA_BLOCK_SERVICE);
-
-            if (shouldWipePersistentDataBlock(pdbManager)) {
-                new AsyncTask<Void, Void, Void>() {
-                    @Override
-                    protected Void doInBackground(Void... params) {
-                        pdbManager.wipe();
-                        return null;
-                    }
-
-                    @Override
-                    protected void onPostExecute(Void aVoid) {
-                        doMainClear();
-                    }
-                }.execute();
-            } else {
-                doMainClear();
-            }*/
+            PQSettingsManager mPQSettingsManager = new PQSettingsManager(getActivity());
+            mPQSettingsManager.resetAllColorCustomize();
+            Toast.makeText(getActivity(), R.string.pq_color_customize_reset_success, Toast.LENGTH_SHORT).show();
         }
 
-        private boolean shouldWipePersistentDataBlock(PersistentDataBlockManager pdbManager) {
-            if (pdbManager == null) {
-                return false;
-            }
-            // If OEM unlock is allowed, the persistent data block will be wiped during FR.
-            // If disabled, it will be wiped here instead.
-            if (((OemLockManager) getActivity().getSystemService(Context.OEM_LOCK_SERVICE))
-                    .isOemUnlockAllowed()) {
-                return false;
-            }
-            return true;
-        }
-
-        /*private void doMainClear() {
-            if (getActivity() == null) {
-                return;
-            }
-            Intent resetIntent = new Intent(Intent.ACTION_FACTORY_RESET);
-            resetIntent.setPackage("android");
-            resetIntent.setFlags(Intent.FLAG_RECEIVER_FOREGROUND);
-            resetIntent.putExtra(Intent.EXTRA_REASON, "ResetConfirmFragment");
-            if (getActivity().getIntent().getBooleanExtra(SHUTDOWN_INTENT_EXTRA, false)) {
-                resetIntent.putExtra(SHUTDOWN_INTENT_EXTRA, true);
-            }
-            getActivity().sendBroadcastAsUser(resetIntent, UserHandle.SYSTEM);
-        }*/
     }
 }

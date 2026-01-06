@@ -64,10 +64,32 @@ public class DisplaySoundSliceProvider extends MediaSliceProvider {
                                         getContext(),
                                         MediaSliceConstants.DISPLAY_AND_SOUND_WARNING,
                                         DisplaySoundActivity.class)));
+
+        psb.addPreference(
+                new RowBuilder()
+                        .setKey(getContext().getString(R.string.device_screen_key))
+                        .setTitle(getContext().getString(R.string.device_screen_title))
+                        .setPendingIntent(
+                                generatePendingIntent(
+                                        getContext(),
+                                        MediaSliceConstants.DISPLAY_AND_SOUND_WARNING,
+                                        DisplaySoundActivity.class)));
+
         psb.addPreference(
                 new RowBuilder()
                         .setKey(getContext().getString(R.string.device_sound_key))
                         .setTitle(getContext().getString(R.string.device_sound))
+                        .setPendingIntent(
+                                generatePendingIntent(
+                                        getContext(),
+                                        MediaSliceConstants.DISPLAY_AND_SOUND_WARNING,
+                                        DisplaySoundActivity.class)));
+
+
+        psb.addPreference(
+                new RowBuilder()
+                        .setKey(getContext().getString(R.string.device_audio_output_key))
+                        .setTitle(getContext().getString(R.string.device_audio_output))
                         .setPendingIntent(
                                 generatePendingIntent(
                                         getContext(),

@@ -144,6 +144,12 @@
                 android:theme="@style/TvSettingsActivityTheme"
                 android:exported="false" />
         <activity
+                android:name=".pqsettings.AdjustOsdValueActivity"
+                android:configChanges="keyboard|keyboardHidden|navigation"
+                android:excludeFromRecents="true"
+                android:theme="@style/TvSettingsActivityTheme"
+                android:exported="false" />
+        <activity
                 android:name=".pqsettings.AdjustBaclLightActivity"
                 android:configChanges="keyboard|keyboardHidden|navigation"
                 android:excludeFromRecents="true"

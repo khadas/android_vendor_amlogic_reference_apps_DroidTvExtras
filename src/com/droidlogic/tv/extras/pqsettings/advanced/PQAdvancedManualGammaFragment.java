@@ -71,6 +71,7 @@ public class PQAdvancedManualGammaFragment extends SettingsPreferenceFragment im
         if (mPQSettingsManager == null) {
             mPQSettingsManager = new PQSettingsManager(getActivity());
         }
+        updateManualGamma(0);
     }
 
     @Override

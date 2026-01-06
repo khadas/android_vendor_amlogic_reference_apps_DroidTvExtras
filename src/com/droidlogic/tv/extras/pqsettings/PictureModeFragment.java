@@ -16,33 +16,21 @@
 
 package com.droidlogic.tv.extras.pqsettings;
 
-import android.content.ContentResolver;
-import android.content.Context;
 import android.content.Intent;
 
 import android.os.Bundle;
-import android.os.SystemProperties;
-import android.provider.Settings;
-import androidx.preference.SwitchPreference;
+import android.util.Log;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceScreen;
 import androidx.preference.TwoStatePreference;
 import android.text.TextUtils;
-import android.util.Log;
 import android.view.View;
-import android.widget.Toast;
-import android.media.tv.TvInputInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import com.droidlogic.app.DroidPqManager;
 import com.droidlogic.tv.extras.SettingsConstant;
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
-import com.droidlogic.tv.extras.MainFragment;
 import com.droidlogic.tv.extras.R;
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
 
@@ -71,6 +59,7 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
 
     private static final String PQ_SDR_2_HDR = "pq_sdr_2_hdr";
     private static final String PQ_CUSTOM = "pq_custom";
+    private static final String PQ_OSD_CUSTOM = "pq_osd_custom";
     private static final String PQ_AI_PQ = "ai_pq";
     private static final String PQ_ASPECT_RATIO = "pq_aspect_ratio";
     private static final String PQ_LCEVC = "pq_lcevc";
@@ -90,6 +79,8 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
     private ListPreference mPicturemodedolbyvisionPref;
     private ListPreference mPicturemodecvuaPref;
 
+    private Preference mBacklightPref;
+
     private PQSettingsManager mPQSettingsManager;
 
     public static PictureModeFragment newInstance() {
@@ -104,95 +95,6 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
         }
         getCurrentSource();
         //Use the interface to get the current source
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        //Use the interface to get the current source
-        mPicturemodePref = (ListPreference) findPreference(PQ_PICTURE_MODE);
-        if (mPQSettingsManager == null) {
-            mPQSettingsManager = new PQSettingsManager(getActivity());
-        }
-        getCurrentSource();
-
-        if (mPQSettingsManager.isHdmiSource()) {
-            mPicturemodePref.setEntries(setHdmiPicEntries());
-            mPicturemodePref.setEntryValues(setHdmiPicEntryValues());
-        }
-
-        int currentPictureModeSource = mPQSettingsManager.getPictureModeSource();
-        if (currentPictureModeSource == Current_Source_Type.PQ_PICTURE_MODE_SDR.toInt()) {
-            if (mPQSettingsManager.isAtvSource()
-                || mPQSettingsManager.isDtvSource()
-                || mPQSettingsManager.isAvSource()
-                || mPQSettingsManager.isMpegSource()
-                || mPQSettingsManager.isNullSource()) {
-                mPicturemodesdrPref.setEntries(R.array.pq_picture_mode_sdr_no_game_monitor_entries);
-                mPicturemodesdrPref.setEntryValues(R.array.pq_picture_mode_sdr_no_game_monitor_entry_values);
-            }
-        } else if (currentPictureModeSource == Current_Source_Type.PQ_PICTURE_MODE_HDR10.toInt()) {
-            if (mPQSettingsManager.isDtvSource()
-                || mPQSettingsManager.isMpegSource()) {
-                mPicturemodehdr10Pref.setEntries(R.array.pq_picture_mode_hdr10_no_game_entries);
-                mPicturemodehdr10Pref.setEntryValues(R.array.pq_picture_mode_hdr10_no_game_entry_values);
-            }
-        }
-
-        mPicturemodePref.setValue(mPQSettingsManager.getPictureModeStatus());
-
-        int is_from_live_tv = getActivity().getIntent().getIntExtra("from_live_tv", 0);
-        String currentInputInfoId = getActivity().getIntent().getStringExtra("current_tvinputinfo_id");
-        boolean isTv = SettingsConstant.needDroidlogicTvFeature(getActivity());
-        boolean hasMboxFeature = SettingsConstant.hasMboxFeature(getActivity());
-        String curPictureMode = mPQSettingsManager.getPictureModeStatus();
-
-        setPicturMode(isTv, curPictureMode);
-        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE)) {
-            mPicturemodesdrPref.setEnabled(false);
-            mPicturemodehdr10Pref.setEnabled(false);
-            mPicturemodePref.setEnabled(false);
-            mPicturemodehdr10plusPref.setEnabled(false);
-            mPicturemodehlgPref.setEnabled(false);
-            mPicturemodedolbyvisionPref.setEnabled(false);
-            mPicturemodecvuaPref.setEnabled(false);
-        }
-
-        final Preference backlightPref = (Preference) findPreference(PQ_BACKLIGHT);
-        if ((isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_backlight)) ||
-                (!isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_backlight)) ||
-                (isTv && isDtvKitInput(currentInputInfoId))) {
-            backlightPref.setSummary(mPQSettingsManager.getBacklightStatus() + "%");
-        } else {
-            backlightPref.setEnabled(false);
-        }
-
-        final Preference pictureCustomerPref = (Preference) findPreference(PQ_CUSTOM);
-        if (curPictureMode.equals(PQSettingsManager.STATUS_MONITOR) ||
-            curPictureMode.equals(PQSettingsManager.STATUS_GAME) || !curPictureModeShow()) {
-            pictureCustomerPref.setVisible(false);
-        } else {
-            pictureCustomerPref.setVisible(true);
-        }
-
-        final ListPreference aspectratioPref = (ListPreference) findPreference(PQ_ASPECT_RATIO);
-        if (is_from_live_tv == 1 || (isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_aspect_ratio)) ||
-                    (!isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_aspect_ratio))) {
-            aspectratioPref.setValueIndex(mPQSettingsManager.getAspectRatioStatus());
-        } else {
-            aspectratioPref.setEnabled(false);
-        }
-        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_ASPECT_RATIO)) {
-            aspectratioPref.setEnabled(false);
-        }
-    }
-
-    private boolean curPictureModeShow() {
-        return mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_CONTRAST)
-                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_BRIGHTNESS)
-                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_SATURATION)
-                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_HUE)
-                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_SHARPNESS);
     }
 
     @Override
@@ -215,7 +117,6 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
         getCurrentSource();
         int is_from_live_tv = getActivity().getIntent().getIntExtra("from_live_tv", 0);
         boolean isTv = SettingsConstant.needDroidlogicTvFeature(getActivity());
-        boolean hasMboxFeature = SettingsConstant.hasMboxFeature(getActivity());
         String curPictureMode = mPQSettingsManager.getPictureModeStatus();
         mPicturemodePref = (ListPreference) findPreference(PQ_PICTURE_MODE);
         mPicturemodesdrPref = (ListPreference) findPreference(PQ_PICTURE_MODE_SDR);
@@ -240,23 +141,33 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
 
         logDebug(TAG, true, "curPictureMode:" + curPictureMode
                 + " isTv:" + isTv + " isLiveTv:" + is_from_live_tv);
-        setPicturMode(isTv, curPictureMode);
+        setPictureMode(isTv, curPictureMode);
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE)) {
+            mPicturemodesdrPref.setEnabled(false);
+            mPicturemodehdr10Pref.setEnabled(false);
+            mPicturemodePref.setEnabled(false);
+            mPicturemodehdr10plusPref.setEnabled(false);
+            mPicturemodehlgPref.setEnabled(false);
+            mPicturemodedolbyvisionPref.setEnabled(false);
+            mPicturemodecvuaPref.setEnabled(false);
+        }
 
         final Preference pictureCustomerPref = (Preference) findPreference(PQ_CUSTOM);
-        if (curPictureMode.equals(PQSettingsManager.STATUS_MONITOR) ||
-            curPictureMode.equals(PQSettingsManager.STATUS_GAME)) {
-            pictureCustomerPref.setVisible(false);
-        } else {
-            pictureCustomerPref.setVisible(true);
+        if (!curPictureModeShow()) {
+            pictureCustomerPref.setEnabled(false);
+        }
+
+        final Preference pictureOsdCustomerPref = (Preference) findPreference(PQ_OSD_CUSTOM);
+        logDebug(TAG, true, "pictureOsdCustomerPref init");
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_OSD_PICTURE_MODE)) {
+            pictureOsdCustomerPref.setEnabled(false);
         }
 
         final ListPreference aspectratioPref = (ListPreference) findPreference(PQ_ASPECT_RATIO);
-        if (is_from_live_tv == 1 || (isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_aspect_ratio)) ||
-                    (!isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_aspect_ratio))) {
-            aspectratioPref.setValueIndex(mPQSettingsManager.getAspectRatioStatus());
-            aspectratioPref.setOnPreferenceChangeListener(this);
-        } else {
-            aspectratioPref.setVisible(false);
+        aspectratioPref.setValueIndex(mPQSettingsManager.getAspectRatioStatus());
+        aspectratioPref.setOnPreferenceChangeListener(this);
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_ASPECT_RATIO)) {
+            aspectratioPref.setEnabled(false);
         }
 
         final ListPreference lcevcPref = (ListPreference) findPreference(PQ_LCEVC);
@@ -264,7 +175,6 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
         lcevcPref.setOnPreferenceChangeListener(this);
 
         final Preference aipqPref = (Preference) findPreference(PQ_AI_PQ);
-
         if (mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_PQ)
                 || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_AI_SR)) {
             aipqPref.setEnabled(true);
@@ -272,17 +182,25 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
             aipqPref.setEnabled(false);
         }
 
-        final Preference backlightPref = (Preference) findPreference(PQ_BACKLIGHT);
-        if ((isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_backlight)) ||
-                (!isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_backlight))) {
-            backlightPref.setSummary(mPQSettingsManager.getBacklightStatus() + "%");
-        } else {
-            backlightPref.setVisible(false);
+        mBacklightPref = (Preference) findPreference(PQ_BACKLIGHT);
+            mBacklightPref.setSummary(mPQSettingsManager.getBacklightStatus() + "%");
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_BACKLIGHT)) {
+            mBacklightPref.setEnabled(false);
         }
 
         final Preference pictureAllResetPref = (Preference) findPreference(PQ_ALLRESET);
         if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_RESET)) {
             pictureAllResetPref.setEnabled(false);
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mBacklightPref != null) {
+        mBacklightPref.setSummary(mPQSettingsManager.getBacklightStatus() + "%");
+        } else {
+            logDebug(TAG, true, "mBacklightPref is null");
         }
     }
 
@@ -360,6 +278,14 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
     @Override
     public int getMetricsCategory() {
         return 0;
+    }
+
+    private boolean curPictureModeShow() {
+        return mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_CONTRAST)
+                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_BRIGHTNESS)
+                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_SATURATION)
+                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_HUE)
+                || mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_SHARPNESS);
     }
 
     private final int[] HDMI_PIC_RES = {
@@ -442,77 +368,76 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
         }
     }
 
-    private void setPicturMode(boolean isTv, String curPictureMode){
-        if ((FLAG_PQ_PICTURE_MODE && isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_picture_mode)) ||
-                (FLAG_PQ_PICTURE_MODE && !isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_picture_mode))) {
-            mPicturemodePref.setValue(curPictureMode);
-            mPicturemodePref.setVisible(true);
-            mPicturemodePref.setOnPreferenceChangeListener(this);
-        } else {
-            mPicturemodePref.setVisible(false);
-        }
+    private void removeInvalidMode(ListPreference pictureModePref, String  invalidMode) {
+        if (!mPQSettingsManager.isHdmiSource()) {
+            CharSequence[] originalEntries = pictureModePref.getEntries();
+            CharSequence[] originalEntryValues = pictureModePref.getEntryValues();
 
-        if ((FLAG_PQ_PICTURE_MODE_SDR && isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_picture_mode)) ||
-                (FLAG_PQ_PICTURE_MODE_SDR && !isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_picture_mode))) {
-            if (mPQSettingsManager.STATUS_GAME.equals(curPictureMode) && null != mPQSettingsManager.getVRRModeName()) {
-                mPicturemodesdrPref.setTitle(getActivity().getResources().getString(R.string.pq_picture_mode_sdr)
-                        + mPQSettingsManager.getVRRModeName());
+            List<CharSequence> newEntries = new ArrayList<>();
+            List<CharSequence> newEntryValues = new ArrayList<>();
+
+            for (int i = 0; i < originalEntryValues.length; i++) {
+                if (!invalidMode.contentEquals(originalEntryValues[i])) {
+                    newEntries.add(originalEntries[i]);
+                    newEntryValues.add(originalEntryValues[i]);
+                }
             }
-            mPicturemodesdrPref.setValue(curPictureMode);
-            mPicturemodesdrPref.setVisible(true);
-            mPicturemodesdrPref.setOnPreferenceChangeListener(this);
-        } else {
-            mPicturemodesdrPref.setVisible(false);
+            logDebug(TAG, true, "hdmi source remove game mode");
+            pictureModePref.setEntries(newEntries.toArray(new CharSequence[0]));
+            pictureModePref.setEntryValues(newEntryValues.toArray(new CharSequence[0]));
         }
+    }
 
-        if ((FLAG_PQ_PICTURE_MODE_HDR10 && isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_picture_mode)) ||
-                (FLAG_PQ_PICTURE_MODE_HDR10 && !isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_picture_mode))) {
-            if (mPQSettingsManager.STATUS_GAME.equals(curPictureMode) && null != mPQSettingsManager.getVRRModeName()) {
-                mPicturemodehdr10Pref.setTitle(getActivity().getResources().getString(R.string.pq_picture_mode_hdr10)
-                        + mPQSettingsManager.getVRRModeName());
-            }
-            mPicturemodehdr10Pref.setValue(curPictureMode);
-            mPicturemodehdr10Pref.setVisible(true);
-            mPicturemodehdr10Pref.setOnPreferenceChangeListener(this);
-        } else {
-            mPicturemodehdr10Pref.setVisible(false);
-        }
+    private void setPictureMode(boolean isTv, String curPictureMode) {
+        mPicturemodePref.setValue(curPictureMode);
+        mPicturemodePref.setOnPreferenceChangeListener(this);
+        mPicturemodePref.setVisible(FLAG_PQ_PICTURE_MODE
+                && mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE));
 
-        if ((FLAG_PQ_PICTURE_MODE_HDR10PLUS && isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_picture_mode)) ||
-                (FLAG_PQ_PICTURE_MODE_HDR10PLUS && !isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_picture_mode))) {
-            mPicturemodehdr10plusPref.setValue(curPictureMode);
-            mPicturemodehdr10plusPref.setVisible(true);
-            mPicturemodehdr10plusPref.setOnPreferenceChangeListener(this);
-        } else {
-            mPicturemodehdr10plusPref.setVisible(false);
+        if (PQSettingsManager.STATUS_GAME.equals(curPictureMode) && null != mPQSettingsManager.getVRRModeName()) {
+            mPicturemodesdrPref.setTitle(getActivity().getResources().getString(R.string.pq_picture_mode_sdr)
+                    + mPQSettingsManager.getVRRModeName());
         }
+        removeInvalidMode(mPicturemodesdrPref, PQSettingsManager.STATUS_GAME);
+        removeInvalidMode(mPicturemodesdrPref, PQSettingsManager.STATUS_MONITOR);
+        mPicturemodesdrPref.setValue(curPictureMode);
+        mPicturemodesdrPref.setOnPreferenceChangeListener(this);
+        mPicturemodesdrPref.setVisible(FLAG_PQ_PICTURE_MODE_SDR
+                && mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE));
 
-        if ((FLAG_PQ_PICTURE_MODE_HLG && isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_picture_mode)) ||
-                (FLAG_PQ_PICTURE_MODE_HLG && !isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_picture_mode))) {
-            mPicturemodehlgPref.setValue(curPictureMode);
-            mPicturemodehlgPref.setVisible(true);
-            mPicturemodehlgPref.setOnPreferenceChangeListener(this);
-        } else {
-            mPicturemodehlgPref.setVisible(false);
+        if (PQSettingsManager.STATUS_GAME.equals(curPictureMode) && null != mPQSettingsManager.getVRRModeName()) {
+            mPicturemodehdr10Pref.setTitle(getActivity().getResources().getString(R.string.pq_picture_mode_hdr10)
+                    + mPQSettingsManager.getVRRModeName());
         }
+        removeInvalidMode(mPicturemodehdr10Pref, PQSettingsManager.STATUS_GAME);
+        removeInvalidMode(mPicturemodehdr10Pref, PQSettingsManager.STATUS_MONITOR);
+        mPicturemodehdr10Pref.setValue(curPictureMode);
+        mPicturemodehdr10Pref.setOnPreferenceChangeListener(this);
+        mPicturemodehdr10Pref.setVisible(FLAG_PQ_PICTURE_MODE_HDR10
+                && mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE));
 
-        if ((FLAG_PQ_PICTURE_MODE_DOLBYVISION && isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_picture_mode)) ||
-                (FLAG_PQ_PICTURE_MODE_DOLBYVISION && !isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_picture_mode))) {
-            mPicturemodedolbyvisionPref.setValue(curPictureMode);
-            mPicturemodedolbyvisionPref.setVisible(true);
-            mPicturemodedolbyvisionPref.setOnPreferenceChangeListener(this);
-        } else {
-            mPicturemodedolbyvisionPref.setVisible(false);
-        }
+        removeInvalidMode(mPicturemodehdr10plusPref, PQSettingsManager.STATUS_MONITOR);
+        mPicturemodehdr10plusPref.setValue(curPictureMode);
+        mPicturemodehdr10plusPref.setOnPreferenceChangeListener(this);
+        mPicturemodehdr10plusPref.setVisible(FLAG_PQ_PICTURE_MODE_HDR10PLUS
+                && mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE));
 
-        if ((FLAG_PQ_PICTURE_MODE_CVUA && isTv && getActivity().getResources().getBoolean(R.bool.tv_pq_need_picture_mode)) ||
-                (FLAG_PQ_PICTURE_MODE_CVUA && !isTv && getActivity().getResources().getBoolean(R.bool.box_pq_need_picture_mode))) {
-            mPicturemodecvuaPref.setValue(curPictureMode);
-            mPicturemodecvuaPref.setVisible(true);
-            mPicturemodecvuaPref.setOnPreferenceChangeListener(this);
-        } else {
-            mPicturemodecvuaPref.setVisible(false);
-        }
+        mPicturemodehlgPref.setValue(curPictureMode);
+        mPicturemodehlgPref.setOnPreferenceChangeListener(this);
+        mPicturemodehlgPref.setVisible(FLAG_PQ_PICTURE_MODE_HLG
+                && mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE));
+
+        removeInvalidMode(mPicturemodedolbyvisionPref, PQSettingsManager.STATUS_GAME);
+        removeInvalidMode(mPicturemodesdrPref, PQSettingsManager.STATUS_MONITOR);
+        mPicturemodedolbyvisionPref.setValue(curPictureMode);
+        mPicturemodedolbyvisionPref.setOnPreferenceChangeListener(this);
+        mPicturemodedolbyvisionPref.setVisible(FLAG_PQ_PICTURE_MODE_DOLBYVISION
+                && mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE));
+
+        mPicturemodecvuaPref.setValue(curPictureMode);
+        mPicturemodecvuaPref.setOnPreferenceChangeListener(this);
+        mPicturemodecvuaPref.setVisible(FLAG_PQ_PICTURE_MODE_CVUA
+                && mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE));
     }
 
     private void getCurrentSource() {

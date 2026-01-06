@@ -84,6 +84,11 @@
         android:key="pq_custom"
         android:title="@string/pq_custom" />
 
+    <Preference
+        android:fragment="com.droidlogic.tv.extras.pqsettings.AdjustOsdValueFragment"
+        android:key="pq_osd_custom"
+        android:title="@string/pq_osd_custom" />
+
     <ListPreference
         android:key="pq_aspect_ratio"
         android:persistent="false"
