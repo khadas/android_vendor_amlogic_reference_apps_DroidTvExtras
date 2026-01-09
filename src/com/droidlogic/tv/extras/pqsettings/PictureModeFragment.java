@@ -402,7 +402,7 @@ public class PictureModeFragment extends SettingsPreferenceFragment
             mPicturemodesdrPref.setTitle(getActivity().getResources().getString(R.string.pq_picture_mode_sdr)
                     + mPQSettingsManager.getVRRModeName());
         }
-        removeInvalidMode(mPicturemodesdrPref, PQSettingsManager.STATUS_GAME);
+        //removeInvalidMode(mPicturemodesdrPref, PQSettingsManager.STATUS_GAME);
         removeInvalidMode(mPicturemodesdrPref, PQSettingsManager.STATUS_MONITOR);
         mPicturemodesdrPref.setValue(curPictureMode);
         mPicturemodesdrPref.setOnPreferenceChangeListener(this);
@@ -431,7 +431,7 @@ public class PictureModeFragment extends SettingsPreferenceFragment
         mPicturemodehlgPref.setVisible(FLAG_PQ_PICTURE_MODE_HLG
                 && mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_PICTURE_MODE));
 
-        removeInvalidMode(mPicturemodedolbyvisionPref, PQSettingsManager.STATUS_GAME);
+        //removeInvalidMode(mPicturemodedolbyvisionPref, PQSettingsManager.STATUS_GAME);
         removeInvalidMode(mPicturemodesdrPref, PQSettingsManager.STATUS_MONITOR);
         mPicturemodedolbyvisionPref.setValue(curPictureMode);
         mPicturemodedolbyvisionPref.setOnPreferenceChangeListener(this);
