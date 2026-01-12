@@ -1365,12 +1365,13 @@ public class PQSettingsManager {
     }
 
     public int getAdvancedColorSpaceStatus() {
-        // Leave blank first, add later
-        return 0;
+        int colorSpaceStatus = mDroidPqManager.getColorGamutMode();
+        logDebug(TAG, false, "colorSpaceStatus: " + colorSpaceStatus);
+        return colorSpaceStatus;
     }
 
     public void setAdvancedColorSpaceStatus (int value) {
-        // Leave blank first, add later
+        mDroidPqManager.setColorGamutMode(value, mSave);
     }
 
     public enum COLOR_TYPE {
