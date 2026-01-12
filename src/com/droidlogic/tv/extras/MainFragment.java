@@ -53,15 +53,12 @@ public class MainFragment extends SettingsPreferenceFragment implements
         final Preference powerAndEnergyPref = findPreference(KEY_POWER_AND_ENERGY);
 
         channelPref.setVisible(false);
-        if (SettingsConstant.isTvFeature()) {
-            final TwoStatePreference deviceDlgPref = (TwoStatePreference) findPreference(KEY_DLG);
-            deviceDlgPref.setOnPreferenceChangeListener(this);
-            deviceDlgPref.setVisible(mTvControlManager.IsSupportDLG());
-            int dlgState = mTvControlManager.GetDLGEnable();
-            logDebug(TAG, false, "GetDLGEnable: " + dlgState);
-
-            deviceDlgPref.setChecked(dlgState == 1 ? true : false);
-        }
+        final TwoStatePreference deviceDlgPref = (TwoStatePreference) findPreference(KEY_DLG);
+        deviceDlgPref.setOnPreferenceChangeListener(this);
+        deviceDlgPref.setEnabled(mTvControlManager.IsSupportDLG());
+        int dlgState = mTvControlManager.GetDLGEnable();
+        logDebug(TAG, false, "GetDLGEnable: " + dlgState);
+        deviceDlgPref.setChecked(dlgState == 1 ? true : false);
         if (!SettingsConstant.needGTVFeature(getContext())) {
             powerAndEnergyPref.setVisible(false);
         }
