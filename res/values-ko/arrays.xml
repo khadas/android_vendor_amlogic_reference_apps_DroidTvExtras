@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--  Copyright (C) 2014 The Android Open Source Project
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Copyright (C) 2014 The Android Open Source Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -12,81 +12,418 @@
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      See the License for the specific language governing permissions and
      limitations under the License.
- -->
-
-<resources xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string-array name="sleep_timeout_entries">
-    <item msgid="7643657925154052320">"5분"</item>
-    <item msgid="6144296358870917421">"15분"</item>
-    <item msgid="1532366273541603403">"30분"</item>
-    <item msgid="2085428169229240524">"1시간"</item>
-    <item msgid="1721833099003792021">"2시간"</item>
-  </string-array>
-  <string-array name="device_energy_saver_sleep_timeout_entries">
-    <item msgid="6307555102195450269">"15분"</item>
-    <item msgid="258357076819815564">"20분"</item>
-    <item msgid="5804127335928888034">"30분"</item>
-    <item msgid="925893486812178922">"1시간"</item>
-    <item msgid="5078514399046733929">"4시간"</item>
-    <item msgid="4734498910045400535">"8시간"</item>
-    <item msgid="5969796901648455583">"12시간"</item>
-    <item msgid="5034242362688847963">"24시간"</item>
-    <item msgid="940743686898651116">"사용 안함"</item>
-  </string-array>
-  <string-array name="device_energy_saver_attentive_timeout_entries">
-    <item msgid="3361047879614054539">"4시간"</item>
-    <item msgid="680279399507109560">"6시간"</item>
-    <item msgid="8718228763761076871">"8시간"</item>
-    <item msgid="4952174685842622512">"사용 안함"</item>
-  </string-array>
-  <string-array name="captioning_typeface_selector_titles">
-    <item msgid="890926483922346934">"기본값"</item>
-    <item msgid="3343022995357433227">"Sans-serif"</item>
-    <item msgid="5638318073828379963">"좁은 Sans-serif"</item>
-    <item msgid="7195810992054707804">"Sans Serif monospace"</item>
-    <item msgid="3746382747920668734">"Serif"</item>
-    <item msgid="5506326688955062027">"Serif monospace"</item>
-    <item msgid="8403464187584231231">"캐주얼"</item>
-    <item msgid="6220546425366299741">"필기체"</item>
-    <item msgid="1456504206632415023">"작은 대문자"</item>
-  </string-array>
-  <string-array name="captioning_font_size_selector_titles">
-    <item msgid="2544683044075498815">"아주 작게"</item>
-    <item msgid="4812733698855185131">"작게"</item>
-    <item msgid="628695363180883207">"보통"</item>
-    <item msgid="7397980392121949818">"크게"</item>
-    <item msgid="8774213681644780958">"아주 크게"</item>
-  </string-array>
-  <string-array name="captioning_edge_type_selector_titles">
-    <item msgid="4482240152068132930">"사용 안함"</item>
-    <item msgid="8734279541070888851">"윤곽선"</item>
-    <item msgid="4018027888850818563">"그림자"</item>
-    <item msgid="5156498342956725270">"높임"</item>
-    <item msgid="3944101071491815363">"낮춤"</item>
-  </string-array>
-  <string-array name="captioning_opacity_selector_titles">
-    <item msgid="5486561918584724312">"25%"</item>
-    <item msgid="6571958570070138850">"50%"</item>
-    <item msgid="8127599536762217559">"75%"</item>
-    <item msgid="4680121960387090302">"100%"</item>
-  </string-array>
-  <string-array name="font_scale_entries">
-    <item msgid="6953338104484431184">"작게"</item>
-    <item msgid="3988732129988118066">"기본"</item>
-    <item msgid="366536516474422757">"크게"</item>
-    <item msgid="2224819763437549790">"가장 크게"</item>
-  </string-array>
-  <string-array name="wifi_peap_phase2_entries">
-    <item msgid="5504589898033185752">"없음"</item>
-    <item msgid="7421097083214266845">"MSCHAPV2"</item>
-    <item msgid="1160776373339603784">"GTC"</item>
-  </string-array>
-  <string-array name="wifi_phase2_entries">
-    <item msgid="9208428577430898855">"없음"</item>
-    <item msgid="299855611943030840">"PAP"</item>
-    <item msgid="4168234302019013836">"MSCHAP"</item>
-    <item msgid="3665868694672130423">"MSCHAPV2"</item>
-    <item msgid="1778635393795831325">"GTC"</item>
-  </string-array>
+-->
+<resources>
+    <string-array name="pq_picture_mode_entries">
+        <item>기준</item>
+        <item>생생한</item>
+        <item>부드러운</item>
+        <item>스포츠</item>
+        <item>영화</item>
+        <item>사용자</item>
+    </string-array>
+    <string-array name="pq_picture_mode_entry_values" translatable="false">
+        <item>standard</item>
+        <item>vivid</item>
+        <item>soft</item>
+        <item>sport</item>
+        <item>movie</item>
+        <item>user</item>
+    </string-array>
+    <string-array name="pq_picture_mode_sdr_entries">
+        <item>생생한</item>
+        <item>기준</item>
+        <item>영화</item>
+        <item>스포츠</item>
+        <item>감시 장치</item>
+        <item>게임</item>
+        <item>영화제작자</item>
+    </string-array>
+    <string-array name="pq_picture_mode_sdr_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10_entries">
+        <item>hdr10 생생한</item>
+        <item>hdr10 표준</item>
+        <item>hdr10 시네마</item>
+        <item>hdr10 스포츠</item>
+        <item>hdr10 모니터</item>
+        <item>hdr10 게임</item>
+        <item>hdr10 영화 제작자</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10plus_entries">
+        <item>hdr10+ 선명</item>
+        <item>hdr10+ 표준</item>
+        <item>hdr10+ 시네마</item>
+        <item>hdr10+ 스포츠</item>
+        <item>hdr10+ 모니터</item>
+        <item>hdr10+ 무비 메이커</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hlg_entries">
+        <item>생생한</item>
+        <item>Hlg 표준</item>
+        <item>Hlg 시네마</item>
+        <item>Hlg 스포츠</item>
+        <item>Hlg 영화 제작자</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_dolbyvision_entries">
+        <item>돌비비전 브라이트</item>
+        <item>돌비비전 다크</item>
+        <item>돌비비전 게임</item>
+        <item>돌비비전 영화제작자</item>
+    </string-array>
+    <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
+        <item>bright</item>
+        <item>dark</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_cvua_entries">
+        <item>중국 hdr</item>
+    </string-array>
+    <string-array name="pq_picture_mode_cvua_entry_values" translatable="false">
+        <item>hdr</item>
+    </string-array>
+    <string-array name="pq_color_temperature_entries">
+        <item>시원한</item>
+        <item>기준</item>
+        <item>따뜻한</item>
+        <item>사용자</item>
+    </string-array>
+    <string-array name="pq_color_temperature_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entries">
+        <item>자동</item>
+        <item>4 : 3</item>
+        <item>파노라마</item>
+        <item>전체 화면</item>
+        <item>점으로 점</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_lcevc_entries">
+        <item>vd2</item>
+        <item>vd1+vd2</item>
+        <item>vd1</item>
+    </string-array>
+    <string-array name="pq_lcevc_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>중간</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>중간</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_color_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>중간</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_ai_color_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_dnr_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>중간</item>
+        <item>높은</item>
+        <item>자동</item>
+    </string-array>
+    <string-array name="pq_dnr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_hdmi_color_entries">
+        <item>자동</item>
+        <item>가득한</item>
+        <item>한계</item>
+    </string-array>
+    <string-array name="pq_hdmi_color_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entries">
+        <item>~에</item>
+        <item>끄다</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>가운데</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entries">
+        <item>자동</item>
+        <item>srgb/rec.709</item>
+        <item>DCI-P3</item>
+        <item>어도비 RGB</item>
+        <item>bt.2020</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_global_dimming_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_global_dimming_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_dimming_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>가운데</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_dimming_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>가운데</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>가운데</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_contrast_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>가운데</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_contrast_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entries">
+        <item>끄다</item>
+        <item>기준</item>
+        <item>향상시키다</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_deblock_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>가운데</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_deblock_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_demosquito_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>가운데</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_demosquito_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_decontour_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>가운데</item>
+        <item>높은</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_decontour_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="tv_menu_time_entries">
+        <item>끄다</item>
+        <item>15초</item>
+        <item>30대</item>
+        <item>60년대</item>
+        <item>120년대</item>
+        <item>240초</item>
+    </string-array>
+    <string-array name="tv_menu_time_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="tv_sleep_timer_entries">
+        <item>끄다</item>
+        <item>15분</item>
+        <item>30분</item>
+        <item>45분</item>
+        <item>60분</item>
+        <item>90분</item>
+        <item>120분</item>
+    </string-array>
+    <string-array name="tv_sleep_timer_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+    <string-array name="tv_startup_entries">
+        <item>발사통</item>
+        <item>TV</item>
+    </string-array>
+    <string-array name="tv_startup_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_daylight_saving_time_entries">
+        <item>자동</item>
+        <item>~에</item>
+        <item>끄다</item>
+    </string-array>
+    <string-array name="tv_daylight_saving_time_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="memc_entries">
+        <item>끄다</item>
+        <item>낮은</item>
+        <item>중간</item>
+        <item>향상시키다</item>
+        <item>관습</item>
+    </string-array>
+    <string-array name="memc_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_film_entries">
+        <item>끄다</item>
+        <item>~에</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_film_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="search_mode_array">
+        <item>안테나</item>
+        <item>케이블</item>
+    </string-array>
 </resources>

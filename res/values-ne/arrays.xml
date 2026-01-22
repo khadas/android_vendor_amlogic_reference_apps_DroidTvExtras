@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--  Copyright (C) 2014 The Android Open Source Project
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Copyright (C) 2014 The Android Open Source Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -12,81 +12,418 @@
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      See the License for the specific language governing permissions and
      limitations under the License.
- -->
-
-<resources xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string-array name="sleep_timeout_entries">
-    <item msgid="7643657925154052320">"5 मिनेट"</item>
-    <item msgid="6144296358870917421">"१५ मिनेट"</item>
-    <item msgid="1532366273541603403">"३० मिनेट"</item>
-    <item msgid="2085428169229240524">"१ घन्टा"</item>
-    <item msgid="1721833099003792021">"२ घन्टा"</item>
-  </string-array>
-  <string-array name="device_energy_saver_sleep_timeout_entries">
-    <item msgid="6307555102195450269">"१५ मिनेट"</item>
-    <item msgid="258357076819815564">"२० मिनेट"</item>
-    <item msgid="5804127335928888034">"३० मिनेट"</item>
-    <item msgid="925893486812178922">"१ घण्टा"</item>
-    <item msgid="5078514399046733929">"४ घण्टा"</item>
-    <item msgid="4734498910045400535">"८ घण्टा"</item>
-    <item msgid="5969796901648455583">"१२ घण्टा"</item>
-    <item msgid="5034242362688847963">"२४ घण्टा"</item>
-    <item msgid="940743686898651116">"कहिल्यै पनि होइन"</item>
-  </string-array>
-  <string-array name="device_energy_saver_attentive_timeout_entries">
-    <item msgid="3361047879614054539">"४ घण्टा"</item>
-    <item msgid="680279399507109560">"६ घण्टा"</item>
-    <item msgid="8718228763761076871">"८ घण्टा"</item>
-    <item msgid="4952174685842622512">"कहिल्यै पनि होइन"</item>
-  </string-array>
-  <string-array name="captioning_typeface_selector_titles">
-    <item msgid="890926483922346934">"डिफल्ट"</item>
-    <item msgid="3343022995357433227">"Sans-serif"</item>
-    <item msgid="5638318073828379963">"Sans-serif condensed"</item>
-    <item msgid="7195810992054707804">"सन्स-सेरिफ मोनोस्पेस"</item>
-    <item msgid="3746382747920668734">"सेरिफ"</item>
-    <item msgid="5506326688955062027">"सेरिफ मोनोस्पेस"</item>
-    <item msgid="8403464187584231231">"आरामदायक"</item>
-    <item msgid="6220546425366299741">"जोडिएको लेखाइ"</item>
-    <item msgid="1456504206632415023">"लघु दीर्घाक्षर"</item>
-  </string-array>
-  <string-array name="captioning_font_size_selector_titles">
-    <item msgid="2544683044075498815">"ज्यादै साना"</item>
-    <item msgid="4812733698855185131">"सानो"</item>
-    <item msgid="628695363180883207">"सामान्य"</item>
-    <item msgid="7397980392121949818">"ठुलो"</item>
-    <item msgid="8774213681644780958">"ज्यादै ठुलो"</item>
-  </string-array>
-  <string-array name="captioning_edge_type_selector_titles">
-    <item msgid="4482240152068132930">"कुनै पनि होइन"</item>
-    <item msgid="8734279541070888851">"रूपरेखा"</item>
-    <item msgid="4018027888850818563">"ड्रप छाया"</item>
-    <item msgid="5156498342956725270">"उठेको"</item>
-    <item msgid="3944101071491815363">"दबेको"</item>
-  </string-array>
-  <string-array name="captioning_opacity_selector_titles">
-    <item msgid="5486561918584724312">"२५%"</item>
-    <item msgid="6571958570070138850">"५०%"</item>
-    <item msgid="8127599536762217559">"७५%"</item>
-    <item msgid="4680121960387090302">"१००%"</item>
-  </string-array>
-  <string-array name="font_scale_entries">
-    <item msgid="6953338104484431184">"सानो"</item>
-    <item msgid="3988732129988118066">"डिफल्ट"</item>
-    <item msgid="366536516474422757">"ठुलो"</item>
-    <item msgid="2224819763437549790">"सबैभन्दा ठुलो"</item>
-  </string-array>
-  <string-array name="wifi_peap_phase2_entries">
-    <item msgid="5504589898033185752">"कुनै पनि होइन"</item>
-    <item msgid="7421097083214266845">"MSCHAPV2"</item>
-    <item msgid="1160776373339603784">"GTC"</item>
-  </string-array>
-  <string-array name="wifi_phase2_entries">
-    <item msgid="9208428577430898855">"कुनै पनि होइन"</item>
-    <item msgid="299855611943030840">"PAP"</item>
-    <item msgid="4168234302019013836">"MSCHAP"</item>
-    <item msgid="3665868694672130423">"MSCHAPV2"</item>
-    <item msgid="1778635393795831325">"GTC"</item>
-  </string-array>
+-->
+<resources>
+    <string-array name="pq_picture_mode_entries">
+        <item>मानक</item>
+        <item>जीवन्त</item>
+        <item>नरम</item>
+        <item>खेलकुद</item>
+        <item>चलचित्र</item>
+        <item>प्रयोगकर्ता</item>
+    </string-array>
+    <string-array name="pq_picture_mode_entry_values" translatable="false">
+        <item>standard</item>
+        <item>vivid</item>
+        <item>soft</item>
+        <item>sport</item>
+        <item>movie</item>
+        <item>user</item>
+    </string-array>
+    <string-array name="pq_picture_mode_sdr_entries">
+        <item>जीवन्त</item>
+        <item>मानक</item>
+        <item>सिनेमा</item>
+        <item>खेलकुद</item>
+        <item>निगरानी</item>
+        <item>खेल</item>
+        <item>चलचित्र निर्माता</item>
+    </string-array>
+    <string-array name="pq_picture_mode_sdr_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10_entries">
+        <item>hdr10 vivid</item>
+        <item>hdr10 मानक</item>
+        <item>hdr10 सिनेमा</item>
+        <item>hdr10 खेल</item>
+        <item>hdr10 मनिटर</item>
+        <item>hdr10 खेल</item>
+        <item>hdr10 चलचित्र निर्माता</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10plus_entries">
+        <item>hdr10+ vivid</item>
+        <item>hdr10+ मानक</item>
+        <item>hdr10+ सिनेमा</item>
+        <item>hdr10+ खेल</item>
+        <item>hdr10+ मोनिटर</item>
+        <item>hdr10+ चलचित्र निर्माता</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hlg_entries">
+        <item>hlg vivid</item>
+        <item>hlg मानक</item>
+        <item>hlg सिनेमा</item>
+        <item>hlg खेलकुद</item>
+        <item>hlg फिल्म निर्माता</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_dolbyvision_entries">
+        <item>dolbyvision उज्यालो</item>
+        <item>dolbyvision अँध्यारो</item>
+        <item>dolbyvision खेल</item>
+        <item>डल्बीभिजन फिल्म निर्माता</item>
+    </string-array>
+    <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
+        <item>bright</item>
+        <item>dark</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_cvua_entries">
+        <item>चीन hdr</item>
+    </string-array>
+    <string-array name="pq_picture_mode_cvua_entry_values" translatable="false">
+        <item>hdr</item>
+    </string-array>
+    <string-array name="pq_color_temperature_entries">
+        <item>चिसो</item>
+        <item>मानक</item>
+        <item>तातो</item>
+        <item>प्रयोगकर्ता</item>
+    </string-array>
+    <string-array name="pq_color_temperature_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entries">
+        <item>अटो</item>
+        <item>४ : ३</item>
+        <item>दृश्य</item>
+        <item>पूर्ण स्क्रिन</item>
+        <item>बिन्दु द्वारा बिन्दु</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_lcevc_entries">
+        <item>vd2</item>
+        <item>vd1+vd2</item>
+        <item>vd1</item>
+    </string-array>
+    <string-array name="pq_lcevc_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्यम</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्यम</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_color_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्यम</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_ai_color_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_dnr_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्यम</item>
+        <item>उच्च</item>
+        <item>अटो</item>
+    </string-array>
+    <string-array name="pq_dnr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_hdmi_color_entries">
+        <item>अटो</item>
+        <item>पूर्ण</item>
+        <item>सीमा</item>
+    </string-array>
+    <string-array name="pq_hdmi_color_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entries">
+        <item>मा</item>
+        <item>बन्द</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्य</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entries">
+        <item>अटो</item>
+        <item>srgb/rec.709</item>
+        <item>dci-p3</item>
+        <item>एडोब आरजीबी</item>
+        <item>bt.2020</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_global_dimming_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_global_dimming_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_dimming_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्य</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_dimming_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्य</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्य</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_contrast_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्य</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_contrast_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entries">
+        <item>बन्द</item>
+        <item>मानक</item>
+        <item>बढाउने</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_deblock_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्य</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_deblock_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_demosquito_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्य</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_demosquito_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_decontour_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्य</item>
+        <item>उच्च</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_decontour_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="tv_menu_time_entries">
+        <item>बन्द</item>
+        <item>१५ सेकेन्ड</item>
+        <item>३० सेकेन्ड</item>
+        <item>६० को दशक</item>
+        <item>120s</item>
+        <item>240</item>
+    </string-array>
+    <string-array name="tv_menu_time_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="tv_sleep_timer_entries">
+        <item>बन्द</item>
+        <item>१५ मिनेट</item>
+        <item>३० मिनेट</item>
+        <item>४५ मिनेट</item>
+        <item>६० मिनेट</item>
+        <item>९० मिनेट</item>
+        <item>१२० मिनेट</item>
+    </string-array>
+    <string-array name="tv_sleep_timer_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+    <string-array name="tv_startup_entries">
+        <item>लन्चर</item>
+        <item>TV</item>
+    </string-array>
+    <string-array name="tv_startup_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_daylight_saving_time_entries">
+        <item>अटो</item>
+        <item>मा</item>
+        <item>बन्द</item>
+    </string-array>
+    <string-array name="tv_daylight_saving_time_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="memc_entries">
+        <item>बन्द</item>
+        <item>कम</item>
+        <item>मध्यम</item>
+        <item>बढाउने</item>
+        <item>अनुकूलन</item>
+    </string-array>
+    <string-array name="memc_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_film_entries">
+        <item>बन्द</item>
+        <item>मा</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_film_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="search_mode_array">
+        <item>एन्टेना</item>
+        <item>केबल</item>
+    </string-array>
 </resources>

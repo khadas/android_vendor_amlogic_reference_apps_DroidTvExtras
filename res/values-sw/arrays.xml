@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--  Copyright (C) 2014 The Android Open Source Project
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Copyright (C) 2014 The Android Open Source Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -12,81 +12,418 @@
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      See the License for the specific language governing permissions and
      limitations under the License.
- -->
-
-<resources xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string-array name="sleep_timeout_entries">
-    <item msgid="7643657925154052320">"Dakika 5"</item>
-    <item msgid="6144296358870917421">"Dakika 15"</item>
-    <item msgid="1532366273541603403">"Dakika 30"</item>
-    <item msgid="2085428169229240524">"Saa 1"</item>
-    <item msgid="1721833099003792021">"Saa 2"</item>
-  </string-array>
-  <string-array name="device_energy_saver_sleep_timeout_entries">
-    <item msgid="6307555102195450269">"Dakika 15"</item>
-    <item msgid="258357076819815564">"Dakika 20"</item>
-    <item msgid="5804127335928888034">"Dakika 30"</item>
-    <item msgid="925893486812178922">"Saa 1"</item>
-    <item msgid="5078514399046733929">"Saa 4"</item>
-    <item msgid="4734498910045400535">"Saa 8"</item>
-    <item msgid="5969796901648455583">"Saa 12"</item>
-    <item msgid="5034242362688847963">"Saa 24"</item>
-    <item msgid="940743686898651116">"Kamwe"</item>
-  </string-array>
-  <string-array name="device_energy_saver_attentive_timeout_entries">
-    <item msgid="3361047879614054539">"Saa 4"</item>
-    <item msgid="680279399507109560">"Saa 6"</item>
-    <item msgid="8718228763761076871">"Saa 8"</item>
-    <item msgid="4952174685842622512">"Kamwe"</item>
-  </string-array>
-  <string-array name="captioning_typeface_selector_titles">
-    <item msgid="890926483922346934">"Chaguomsingi"</item>
-    <item msgid="3343022995357433227">"Sans-serif"</item>
-    <item msgid="5638318073828379963">"Sans-serif iliyofupishwa"</item>
-    <item msgid="7195810992054707804">"Sans-serif monospace"</item>
-    <item msgid="3746382747920668734">"Serif"</item>
-    <item msgid="5506326688955062027">"Serif monospace"</item>
-    <item msgid="8403464187584231231">"Ya kawaida"</item>
-    <item msgid="6220546425366299741">"Mwandiko ulioviringwa na kuunganishwa"</item>
-    <item msgid="1456504206632415023">"Herufi kubwa zenye umbo dogo"</item>
-  </string-array>
-  <string-array name="captioning_font_size_selector_titles">
-    <item msgid="2544683044075498815">"Madogo sana"</item>
-    <item msgid="4812733698855185131">"Madogo"</item>
-    <item msgid="628695363180883207">"Kawaida"</item>
-    <item msgid="7397980392121949818">"Makubwa"</item>
-    <item msgid="8774213681644780958">"Makubwa sana"</item>
-  </string-array>
-  <string-array name="captioning_edge_type_selector_titles">
-    <item msgid="4482240152068132930">"Hamna"</item>
-    <item msgid="8734279541070888851">"Muhtasari"</item>
-    <item msgid="4018027888850818563">"Angusha kivuli"</item>
-    <item msgid="5156498342956725270">"Iliyoinuliwa"</item>
-    <item msgid="3944101071491815363">"Iliyopunguzwa"</item>
-  </string-array>
-  <string-array name="captioning_opacity_selector_titles">
-    <item msgid="5486561918584724312">"25%"</item>
-    <item msgid="6571958570070138850">"50%"</item>
-    <item msgid="8127599536762217559">"75%"</item>
-    <item msgid="4680121960387090302">"100%"</item>
-  </string-array>
-  <string-array name="font_scale_entries">
-    <item msgid="6953338104484431184">"Madogo"</item>
-    <item msgid="3988732129988118066">"Chaguomsingi"</item>
-    <item msgid="366536516474422757">"Makubwa"</item>
-    <item msgid="2224819763437549790">"Makubwa zaidi"</item>
-  </string-array>
-  <string-array name="wifi_peap_phase2_entries">
-    <item msgid="5504589898033185752">"Hamna"</item>
-    <item msgid="7421097083214266845">"MSCHAPV2"</item>
-    <item msgid="1160776373339603784">"GTC"</item>
-  </string-array>
-  <string-array name="wifi_phase2_entries">
-    <item msgid="9208428577430898855">"Hamna"</item>
-    <item msgid="299855611943030840">"PAP"</item>
-    <item msgid="4168234302019013836">"MSCHAP"</item>
-    <item msgid="3665868694672130423">"MSCHAPV2"</item>
-    <item msgid="1778635393795831325">"GTC"</item>
-  </string-array>
+-->
+<resources>
+    <string-array name="pq_picture_mode_entries">
+        <item>kiwango</item>
+        <item>wazi</item>
+        <item>laini</item>
+        <item>mchezo</item>
+        <item>filamu</item>
+        <item>mtumiaji</item>
+    </string-array>
+    <string-array name="pq_picture_mode_entry_values" translatable="false">
+        <item>standard</item>
+        <item>vivid</item>
+        <item>soft</item>
+        <item>sport</item>
+        <item>movie</item>
+        <item>user</item>
+    </string-array>
+    <string-array name="pq_picture_mode_sdr_entries">
+        <item>wazi</item>
+        <item>kiwango</item>
+        <item>sinema</item>
+        <item>mchezo</item>
+        <item>kufuatilia</item>
+        <item>mchezo</item>
+        <item>mtayarishaji filamu</item>
+    </string-array>
+    <string-array name="pq_picture_mode_sdr_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10_entries">
+        <item>HDr10 wazi</item>
+        <item>HDr10 kiwango</item>
+        <item>sinema ya HDr10</item>
+        <item>HDr10 mchezo</item>
+        <item>HDr10 kufuatilia</item>
+        <item>mchezo HDr10</item>
+        <item>mtengenezaji wa sinema wa HDr10</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10plus_entries">
+        <item>HDr10+ wazi</item>
+        <item>HDr10+ ya kawaida</item>
+        <item>sinema ya HDr10+</item>
+        <item>HDr10+ mchezo</item>
+        <item>HDr10+ kufuatilia</item>
+        <item>mtengenezaji wa filamu wa HDr10+</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hlg_entries">
+        <item>hlg wazi</item>
+        <item>kiwango cha hlg</item>
+        <item>hlg sinema</item>
+        <item>hlg mchezo</item>
+        <item>hlg mtengenezaji wa filamu</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_dolbyvision_entries">
+        <item>dolbyvision mkali</item>
+        <item>dolbyvision giza</item>
+        <item>mchezo wa dolbyvision</item>
+        <item>mtayarishaji filamu wa dolbyvision</item>
+    </string-array>
+    <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
+        <item>bright</item>
+        <item>dark</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_cvua_entries">
+        <item>china HD</item>
+    </string-array>
+    <string-array name="pq_picture_mode_cvua_entry_values" translatable="false">
+        <item>hdr</item>
+    </string-array>
+    <string-array name="pq_color_temperature_entries">
+        <item>baridi</item>
+        <item>kiwango</item>
+        <item>joto</item>
+        <item>mtumiaji</item>
+    </string-array>
+    <string-array name="pq_color_temperature_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entries">
+        <item>kiotomatiki</item>
+        <item>4 :3</item>
+        <item>panorama</item>
+        <item>skrini nzima</item>
+        <item>nukta kwa nukta</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_lcevc_entries">
+        <item>vd2</item>
+        <item>vd1+vd2</item>
+        <item>vd1</item>
+    </string-array>
+    <string-array name="pq_lcevc_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>kati</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>kati</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_color_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>kati</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_ai_color_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_dnr_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>kati</item>
+        <item>juu</item>
+        <item>kiotomatiki</item>
+    </string-array>
+    <string-array name="pq_dnr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_hdmi_color_entries">
+        <item>kiotomatiki</item>
+        <item>kamili</item>
+        <item>kikomo</item>
+    </string-array>
+    <string-array name="pq_hdmi_color_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entries">
+        <item>juu</item>
+        <item>imezimwa</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>katikati</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entries">
+        <item>kiotomatiki</item>
+        <item>srgb/rec.709</item>
+        <item>dci-p3</item>
+        <item>adobe rgb</item>
+        <item>bt.2020</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_global_dimming_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_global_dimming_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_dimming_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>katikati</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_dimming_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>katikati</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>katikati</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_contrast_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>katikati</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_contrast_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entries">
+        <item>imezimwa</item>
+        <item>kiwango</item>
+        <item>kuimarisha</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_deblock_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>katikati</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_deblock_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_demosquito_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>katikati</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_demosquito_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_decontour_entries">
+        <item>imezimwa</item>
+        <item>chini</item>
+        <item>katikati</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_decontour_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="tv_menu_time_entries">
+        <item>imezimwa</item>
+        <item>15s</item>
+        <item>30s</item>
+        <item>60s</item>
+        <item>120s</item>
+        <item>240s</item>
+    </string-array>
+    <string-array name="tv_menu_time_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="tv_sleep_timer_entries">
+        <item>imezimwa</item>
+        <item>Dakika 15</item>
+        <item>Dakika 30</item>
+        <item>Dakika 45</item>
+        <item>Dakika 60</item>
+        <item>Dakika 90</item>
+        <item>Dakika 120</item>
+    </string-array>
+    <string-array name="tv_sleep_timer_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+    <string-array name="tv_startup_entries">
+        <item>Kizindua</item>
+        <item>TV</item>
+    </string-array>
+    <string-array name="tv_startup_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_daylight_saving_time_entries">
+        <item>kiotomatiki</item>
+        <item>juu</item>
+        <item>imezimwa</item>
+    </string-array>
+    <string-array name="tv_daylight_saving_time_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="memc_entries">
+        <item>Imezimwa</item>
+        <item>chini</item>
+        <item>kati</item>
+        <item>kuimarisha</item>
+        <item>desturi</item>
+    </string-array>
+    <string-array name="memc_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_film_entries">
+        <item>imezimwa</item>
+        <item>juu</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_film_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="search_mode_array">
+        <item>Antena</item>
+        <item>Kebo</item>
+    </string-array>
 </resources>

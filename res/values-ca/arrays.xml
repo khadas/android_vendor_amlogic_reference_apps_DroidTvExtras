@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--  Copyright (C) 2014 The Android Open Source Project
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Copyright (C) 2014 The Android Open Source Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -12,81 +12,418 @@
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      See the License for the specific language governing permissions and
      limitations under the License.
- -->
-
-<resources xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string-array name="sleep_timeout_entries">
-    <item msgid="7643657925154052320">"5 minuts"</item>
-    <item msgid="6144296358870917421">"15 minuts"</item>
-    <item msgid="1532366273541603403">"30 minuts"</item>
-    <item msgid="2085428169229240524">"1 hora"</item>
-    <item msgid="1721833099003792021">"2 hores"</item>
-  </string-array>
-  <string-array name="device_energy_saver_sleep_timeout_entries">
-    <item msgid="6307555102195450269">"15 minuts"</item>
-    <item msgid="258357076819815564">"20 minuts"</item>
-    <item msgid="5804127335928888034">"30 minuts"</item>
-    <item msgid="925893486812178922">"1 hora"</item>
-    <item msgid="5078514399046733929">"4 hores"</item>
-    <item msgid="4734498910045400535">"8 hores"</item>
-    <item msgid="5969796901648455583">"12 hores"</item>
-    <item msgid="5034242362688847963">"24 hores"</item>
-    <item msgid="940743686898651116">"Mai"</item>
-  </string-array>
-  <string-array name="device_energy_saver_attentive_timeout_entries">
-    <item msgid="3361047879614054539">"4 hores"</item>
-    <item msgid="680279399507109560">"6 hores"</item>
-    <item msgid="8718228763761076871">"8 hores"</item>
-    <item msgid="4952174685842622512">"Mai"</item>
-  </string-array>
-  <string-array name="captioning_typeface_selector_titles">
-    <item msgid="890926483922346934">"Predeterminada"</item>
-    <item msgid="3343022995357433227">"Sans Serif"</item>
-    <item msgid="5638318073828379963">"Sans Serif condensada"</item>
-    <item msgid="7195810992054707804">"Sans Serif monoespaiada"</item>
-    <item msgid="3746382747920668734">"Serif"</item>
-    <item msgid="5506326688955062027">"Serif monoespaiada"</item>
-    <item msgid="8403464187584231231">"Informal"</item>
-    <item msgid="6220546425366299741">"Cursiva"</item>
-    <item msgid="1456504206632415023">"Versaletes"</item>
-  </string-array>
-  <string-array name="captioning_font_size_selector_titles">
-    <item msgid="2544683044075498815">"Molt petita"</item>
-    <item msgid="4812733698855185131">"Petita"</item>
-    <item msgid="628695363180883207">"Normal"</item>
-    <item msgid="7397980392121949818">"Gran"</item>
-    <item msgid="8774213681644780958">"Molt gran"</item>
-  </string-array>
-  <string-array name="captioning_edge_type_selector_titles">
-    <item msgid="4482240152068132930">"Cap"</item>
-    <item msgid="8734279541070888851">"Contorn"</item>
-    <item msgid="4018027888850818563">"Ombra paral·lela"</item>
-    <item msgid="5156498342956725270">"Elevat"</item>
-    <item msgid="3944101071491815363">"Enfonsat"</item>
-  </string-array>
-  <string-array name="captioning_opacity_selector_titles">
-    <item msgid="5486561918584724312">"25%"</item>
-    <item msgid="6571958570070138850">"50%"</item>
-    <item msgid="8127599536762217559">"75%"</item>
-    <item msgid="4680121960387090302">"100%"</item>
-  </string-array>
-  <string-array name="font_scale_entries">
-    <item msgid="6953338104484431184">"Petita"</item>
-    <item msgid="3988732129988118066">"Predeterminada"</item>
-    <item msgid="366536516474422757">"Gran"</item>
-    <item msgid="2224819763437549790">"El més gran"</item>
-  </string-array>
-  <string-array name="wifi_peap_phase2_entries">
-    <item msgid="5504589898033185752">"Cap"</item>
-    <item msgid="7421097083214266845">"MSCHAPV2"</item>
-    <item msgid="1160776373339603784">"GTC"</item>
-  </string-array>
-  <string-array name="wifi_phase2_entries">
-    <item msgid="9208428577430898855">"Cap"</item>
-    <item msgid="299855611943030840">"PAP"</item>
-    <item msgid="4168234302019013836">"MSCHAP"</item>
-    <item msgid="3665868694672130423">"MSCHAPV2"</item>
-    <item msgid="1778635393795831325">"GTC"</item>
-  </string-array>
+-->
+<resources>
+    <string-array name="pq_picture_mode_entries">
+        <item>estàndard</item>
+        <item>viu</item>
+        <item>suau</item>
+        <item>esport</item>
+        <item>pel·lícula</item>
+        <item>usuari</item>
+    </string-array>
+    <string-array name="pq_picture_mode_entry_values" translatable="false">
+        <item>standard</item>
+        <item>vivid</item>
+        <item>soft</item>
+        <item>sport</item>
+        <item>movie</item>
+        <item>user</item>
+    </string-array>
+    <string-array name="pq_picture_mode_sdr_entries">
+        <item>viu</item>
+        <item>estàndard</item>
+        <item>cinema</item>
+        <item>esport</item>
+        <item>monitor</item>
+        <item>joc</item>
+        <item>cineasta</item>
+    </string-array>
+    <string-array name="pq_picture_mode_sdr_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10_entries">
+        <item>hdr10 viu</item>
+        <item>estàndard hdr10</item>
+        <item>cinema hdr10</item>
+        <item>esport hdr10</item>
+        <item>monitor hdr10</item>
+        <item>joc hdr10</item>
+        <item>Creador de pel·lícules hdr10</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10plus_entries">
+        <item>hdr10+ viu</item>
+        <item>estàndard hdr10+</item>
+        <item>cinema hdr10+</item>
+        <item>hdr10+ esport</item>
+        <item>monitor hdr10+</item>
+        <item>Creador de pel·lícules hdr10+</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hlg_entries">
+        <item>hlg viu</item>
+        <item>estàndard hlg</item>
+        <item>cinema hlg</item>
+        <item>hlg esport</item>
+        <item>cineasta hlg</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_dolbyvision_entries">
+        <item>dolbyvision brillant</item>
+        <item>dolbyvision fosc</item>
+        <item>joc dolbyvision</item>
+        <item>cineasta dolbyvision</item>
+    </string-array>
+    <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
+        <item>bright</item>
+        <item>dark</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_cvua_entries">
+        <item>xina hdr</item>
+    </string-array>
+    <string-array name="pq_picture_mode_cvua_entry_values" translatable="false">
+        <item>hdr</item>
+    </string-array>
+    <string-array name="pq_color_temperature_entries">
+        <item>fresc</item>
+        <item>estàndard</item>
+        <item>càlid</item>
+        <item>usuari</item>
+    </string-array>
+    <string-array name="pq_color_temperature_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entries">
+        <item>automàtic</item>
+        <item>4: 3</item>
+        <item>panoràmica</item>
+        <item>pantalla completa</item>
+        <item>punt per punt</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_lcevc_entries">
+        <item>vd2</item>
+        <item>vd1+vd2</item>
+        <item>vd1</item>
+    </string-array>
+    <string-array name="pq_lcevc_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mitjà</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mitjà</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_color_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mitjà</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_ai_color_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_dnr_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mitjà</item>
+        <item>alt</item>
+        <item>automàtic</item>
+    </string-array>
+    <string-array name="pq_dnr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_hdmi_color_entries">
+        <item>automàtic</item>
+        <item>ple</item>
+        <item>límit</item>
+    </string-array>
+    <string-array name="pq_hdmi_color_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entries">
+        <item>activat</item>
+        <item>apagat</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mig</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entries">
+        <item>automàtic</item>
+        <item>srgb/rec.709</item>
+        <item>dci-p3</item>
+        <item>adobe rgb</item>
+        <item>bt.2020</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_global_dimming_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_global_dimming_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_dimming_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mig</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_dimming_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mig</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mig</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_contrast_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mig</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_contrast_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entries">
+        <item>apagat</item>
+        <item>estàndard</item>
+        <item>millorar</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_deblock_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mig</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_deblock_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_demosquito_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mig</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_demosquito_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_decontour_entries">
+        <item>apagat</item>
+        <item>baix</item>
+        <item>mig</item>
+        <item>alt</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_decontour_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="tv_menu_time_entries">
+        <item>apagat</item>
+        <item>15 segons</item>
+        <item>anys 30</item>
+        <item>anys 60</item>
+        <item>120 anys</item>
+        <item>240 anys</item>
+    </string-array>
+    <string-array name="tv_menu_time_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="tv_sleep_timer_entries">
+        <item>apagat</item>
+        <item>15 min</item>
+        <item>30 min</item>
+        <item>45 min</item>
+        <item>60 min</item>
+        <item>90 min</item>
+        <item>120 min</item>
+    </string-array>
+    <string-array name="tv_sleep_timer_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+    <string-array name="tv_startup_entries">
+        <item>Llançador</item>
+        <item>TV</item>
+    </string-array>
+    <string-array name="tv_startup_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_daylight_saving_time_entries">
+        <item>automàtic</item>
+        <item>activat</item>
+        <item>apagat</item>
+    </string-array>
+    <string-array name="tv_daylight_saving_time_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="memc_entries">
+        <item>Apagat</item>
+        <item>baix</item>
+        <item>mitjà</item>
+        <item>millorar</item>
+        <item>costum</item>
+    </string-array>
+    <string-array name="memc_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_film_entries">
+        <item>apagat</item>
+        <item>activat</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_film_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="search_mode_array">
+        <item>Antena</item>
+        <item>Cable</item>
+    </string-array>
 </resources>

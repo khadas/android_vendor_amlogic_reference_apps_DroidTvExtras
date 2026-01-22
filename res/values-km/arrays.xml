@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!--  Copyright (C) 2014 The Android Open Source Project
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Copyright (C) 2014 The Android Open Source Project
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -12,81 +12,418 @@
      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
      See the License for the specific language governing permissions and
      limitations under the License.
- -->
-
-<resources xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string-array name="sleep_timeout_entries">
-    <item msgid="7643657925154052320">"5 នាទី"</item>
-    <item msgid="6144296358870917421">"15 នាទី"</item>
-    <item msgid="1532366273541603403">"30 នាទី"</item>
-    <item msgid="2085428169229240524">"1 ម៉ោង"</item>
-    <item msgid="1721833099003792021">"2 ម៉ោង"</item>
-  </string-array>
-  <string-array name="device_energy_saver_sleep_timeout_entries">
-    <item msgid="6307555102195450269">"15 នាទី"</item>
-    <item msgid="258357076819815564">"20 នាទី"</item>
-    <item msgid="5804127335928888034">"30 នាទី"</item>
-    <item msgid="925893486812178922">"1 ម៉ោង"</item>
-    <item msgid="5078514399046733929">"4 ម៉ោង"</item>
-    <item msgid="4734498910045400535">"8 ម៉ោង"</item>
-    <item msgid="5969796901648455583">"12 ម៉ោង"</item>
-    <item msgid="5034242362688847963">"24 ម៉ោង"</item>
-    <item msgid="940743686898651116">"កុំឱ្យសោះ"</item>
-  </string-array>
-  <string-array name="device_energy_saver_attentive_timeout_entries">
-    <item msgid="3361047879614054539">"4 ម៉ោង"</item>
-    <item msgid="680279399507109560">"6 ម៉ោង"</item>
-    <item msgid="8718228763761076871">"8 ម៉ោង"</item>
-    <item msgid="4952174685842622512">"កុំឱ្យសោះ"</item>
-  </string-array>
-  <string-array name="captioning_typeface_selector_titles">
-    <item msgid="890926483922346934">"លំនាំដើម"</item>
-    <item msgid="3343022995357433227">"Sans-serif"</item>
-    <item msgid="5638318073828379963">"Sans-serif condensed"</item>
-    <item msgid="7195810992054707804">"Sans-serif monospace"</item>
-    <item msgid="3746382747920668734">"Serif"</item>
-    <item msgid="5506326688955062027">"Serif monospace"</item>
-    <item msgid="8403464187584231231">"ធម្មតា"</item>
-    <item msgid="6220546425366299741">"សរសេរ​ជាប់​គ្នា"</item>
-    <item msgid="1456504206632415023">"អក្សរ​ពុម្ព​ធំ​ល្អិត"</item>
-  </string-array>
-  <string-array name="captioning_font_size_selector_titles">
-    <item msgid="2544683044075498815">"តូច​ណាស់"</item>
-    <item msgid="4812733698855185131">"តូច"</item>
-    <item msgid="628695363180883207">"ធម្មតា"</item>
-    <item msgid="7397980392121949818">"ធំ"</item>
-    <item msgid="8774213681644780958">"ធំ​ណាស់"</item>
-  </string-array>
-  <string-array name="captioning_edge_type_selector_titles">
-    <item msgid="4482240152068132930">"គ្មាន"</item>
-    <item msgid="8734279541070888851">"គ្រោង"</item>
-    <item msgid="4018027888850818563">"ដាក់​ស្រមោល"</item>
-    <item msgid="5156498342956725270">"បង្កើន"</item>
-    <item msgid="3944101071491815363">"បន្ថយ"</item>
-  </string-array>
-  <string-array name="captioning_opacity_selector_titles">
-    <item msgid="5486561918584724312">"២៥%"</item>
-    <item msgid="6571958570070138850">"៥០%"</item>
-    <item msgid="8127599536762217559">"៧៥%"</item>
-    <item msgid="4680121960387090302">"១០០%"</item>
-  </string-array>
-  <string-array name="font_scale_entries">
-    <item msgid="6953338104484431184">"តូច"</item>
-    <item msgid="3988732129988118066">"លំនាំដើម"</item>
-    <item msgid="366536516474422757">"ធំ"</item>
-    <item msgid="2224819763437549790">"ធំបំផុត"</item>
-  </string-array>
-  <string-array name="wifi_peap_phase2_entries">
-    <item msgid="5504589898033185752">"គ្មាន"</item>
-    <item msgid="7421097083214266845">"MSCHAPV2"</item>
-    <item msgid="1160776373339603784">"GTC"</item>
-  </string-array>
-  <string-array name="wifi_phase2_entries">
-    <item msgid="9208428577430898855">"គ្មាន"</item>
-    <item msgid="299855611943030840">"PAP"</item>
-    <item msgid="4168234302019013836">"MSCHAP"</item>
-    <item msgid="3665868694672130423">"MSCHAPV2"</item>
-    <item msgid="1778635393795831325">"GTC"</item>
-  </string-array>
+-->
+<resources>
+    <string-array name="pq_picture_mode_entries">
+        <item>ស្ដង់ដារ</item>
+        <item>រស់រវើក</item>
+        <item>ទន់</item>
+        <item>កីឡា</item>
+        <item>ភាពយន្ត</item>
+        <item>អ្នកប្រើប្រាស់</item>
+    </string-array>
+    <string-array name="pq_picture_mode_entry_values" translatable="false">
+        <item>standard</item>
+        <item>vivid</item>
+        <item>soft</item>
+        <item>sport</item>
+        <item>movie</item>
+        <item>user</item>
+    </string-array>
+    <string-array name="pq_picture_mode_sdr_entries">
+        <item>រស់រវើក</item>
+        <item>ស្ដង់ដារ</item>
+        <item>រោងកុន</item>
+        <item>កីឡា</item>
+        <item>ម៉ូនីទ័រ</item>
+        <item>ហ្គេម</item>
+        <item>អ្នកផលិតខ្សែភាពយន្ត</item>
+    </string-array>
+    <string-array name="pq_picture_mode_sdr_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10_entries">
+        <item>hdr10 រស់រវើក</item>
+        <item>ស្តង់ដារ hdr10</item>
+        <item>ភាពយន្ត hdr10</item>
+        <item>hdr10 កីឡា</item>
+        <item>ម៉ូនីទ័រ hdr10</item>
+        <item>ហ្គេម hdr10</item>
+        <item>អ្នកបង្កើតភាពយន្ត hdr10</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10plus_entries">
+        <item>hdr10+ រស់រវើក</item>
+        <item>ស្តង់ដារ hdr10+</item>
+        <item>hdr10+ រោងកុន</item>
+        <item>hdr10+ កីឡា</item>
+        <item>ម៉ូនីទ័រ hdr10+</item>
+        <item>អ្នកបង្កើតភាពយន្ត hdr10+</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>monitor</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hlg_entries">
+        <item>hlg រស់រវើក</item>
+        <item>ស្តង់ដារ hlg</item>
+        <item>រោងកុន hlg</item>
+        <item>កីឡា hlg</item>
+        <item>អ្នកផលិតខ្សែភាពយន្ត hlg</item>
+    </string-array>
+    <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
+        <item>vivid</item>
+        <item>standard</item>
+        <item>cinema</item>
+        <item>sport</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_dolbyvision_entries">
+        <item>Dolbyvision ភ្លឺ</item>
+        <item>Dolbyvision ងងឹត</item>
+        <item>ហ្គេម dolbyvision</item>
+        <item>ផលិតករភាពយន្ត dolbyvision</item>
+    </string-array>
+    <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
+        <item>bright</item>
+        <item>dark</item>
+        <item>game</item>
+        <item>filmmaker</item>
+    </string-array>
+    <string-array name="pq_picture_mode_cvua_entries">
+        <item>ប្រទេសចិន hdr</item>
+    </string-array>
+    <string-array name="pq_picture_mode_cvua_entry_values" translatable="false">
+        <item>hdr</item>
+    </string-array>
+    <string-array name="pq_color_temperature_entries">
+        <item>ត្រជាក់</item>
+        <item>ស្ដង់ដារ</item>
+        <item>ក្តៅ</item>
+        <item>អ្នកប្រើប្រាស់</item>
+    </string-array>
+    <string-array name="pq_color_temperature_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entries">
+        <item>ស្វ័យប្រវត្តិ</item>
+        <item>៤:៣</item>
+        <item>ទេសភាព</item>
+        <item>ពេញអេក្រង់</item>
+        <item>ចំនុចដោយចំនុច</item>
+    </string-array>
+    <string-array name="pq_aspect_ratio_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_lcevc_entries">
+        <item>vd2</item>
+        <item>vd1+vd2</item>
+        <item>vd1</item>
+    </string-array>
+    <string-array name="pq_lcevc_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>មធ្យម</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_ai_pq_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>មធ្យម</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_ai_sr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_ai_color_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>មធ្យម</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_ai_color_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_dnr_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>មធ្យម</item>
+        <item>ខ្ពស់។</item>
+        <item>ស្វ័យប្រវត្តិ</item>
+    </string-array>
+    <string-array name="pq_dnr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_hdmi_color_entries">
+        <item>ស្វ័យប្រវត្តិ</item>
+        <item>ពេញ</item>
+        <item>ដែនកំណត់</item>
+    </string-array>
+    <string-array name="pq_hdmi_color_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entries">
+        <item>នៅលើ</item>
+        <item>បិទ</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>កណ្តាល</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_management_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entries">
+        <item>ស្វ័យប្រវត្តិ</item>
+        <item>srgb/rec.709</item>
+        <item>dci-p3</item>
+        <item>អាដាប់ធ័រ rgb</item>
+        <item>bt.2020</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_color_space_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_global_dimming_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_global_dimming_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_dimming_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>កណ្តាល</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_dimming_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>កណ្តាល</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_black_stretch_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>កណ្តាល</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_dnlp_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_contrast_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>កណ្តាល</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_local_contrast_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entries">
+        <item>បិទ</item>
+        <item>ស្ដង់ដារ</item>
+        <item>លើកកំពស់</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_sr_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_deblock_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>កណ្តាល</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_deblock_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_demosquito_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>កណ្តាល</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_demosquito_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_decontour_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>កណ្តាល</item>
+        <item>ខ្ពស់។</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_decontour_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <string-array name="tv_menu_time_entries">
+        <item>បិទ</item>
+        <item>15 វិ</item>
+        <item>30s</item>
+        <item>60s</item>
+        <item>១២០ ស</item>
+        <item>២៤០ ស</item>
+    </string-array>
+    <string-array name="tv_menu_time_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+    <string-array name="tv_sleep_timer_entries">
+        <item>បិទ</item>
+        <item>15 នាទី</item>
+        <item>30 នាទី</item>
+        <item>45 នាទី</item>
+        <item>60 នាទី</item>
+        <item>90 នាទី</item>
+        <item>120 នាទី។</item>
+    </string-array>
+    <string-array name="tv_sleep_timer_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </string-array>
+    <string-array name="tv_startup_entries">
+        <item>កម្មវិធីបើកដំណើរការ</item>
+        <item>TV</item>
+    </string-array>
+    <string-array name="tv_startup_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="tv_daylight_saving_time_entries">
+        <item>ស្វ័យប្រវត្តិ</item>
+        <item>នៅលើ</item>
+        <item>បិទ</item>
+    </string-array>
+    <string-array name="tv_daylight_saving_time_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="memc_entries">
+        <item>បិទ</item>
+        <item>ទាប</item>
+        <item>មធ្យម</item>
+        <item>លើកកំពស់</item>
+        <item>ផ្ទាល់ខ្លួន</item>
+    </string-array>
+    <string-array name="memc_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_film_entries">
+        <item>បិទ</item>
+        <item>នៅលើ</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_film_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+    <string-array name="search_mode_array">
+        <item>អង់តែន</item>
+        <item>ខ្សែ</item>
+    </string-array>
 </resources>

@@ -28,7 +28,7 @@ public class DisplaySoundActivity extends Activity {
     private static final String DISPATCH_ACTIVITY_AUDIO = "com.android.tv.dashboardintegration.AudioActivity";
 
     private static final String SYSTEMUI_PACKAGE = "com.android.systemui";
-    private static final String DISPATCH_ACTIVITY_AUDIO_OUTPUT = "com.android.systemui.media.dialog.tv.TvMediaOutputDialogActivity";
+    private static final String DISPATCH_ACTIVITY_AUDIO_OUTPUT = "com.android.systemui.tv.media.TvMediaOutputDialogActivity";
 
     private static final String IntentFilter_PICTURE_DISPATCH = "com.android.tv.dashboard.action.PICTURE_DISPATCH";
     private static final String IntentFilter_SOUND_DISPATCH = "com.android.tv.dashboard.action.SOUND_DISPATCH";
