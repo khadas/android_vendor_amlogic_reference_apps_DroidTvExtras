@@ -22,14 +22,6 @@
         <item>فيلم</item>
         <item>مستخدم</item>
     </string-array>
-    <string-array name="pq_picture_mode_entry_values" translatable="false">
-        <item>standard</item>
-        <item>vivid</item>
-        <item>soft</item>
-        <item>sport</item>
-        <item>movie</item>
-        <item>user</item>
-    </string-array>
     <string-array name="pq_picture_mode_sdr_entries">
         <item>واضح</item>
         <item>معيار</item>
@@ -38,15 +30,6 @@
         <item>شاشة</item>
         <item>لعبة</item>
         <item>مخرج</item>
-    </string-array>
-    <string-array name="pq_picture_mode_sdr_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>game</item>
-        <item>filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10_entries">
         <item>HDR10 حية</item>
@@ -57,15 +40,6 @@
         <item>لعبة HDR10</item>
         <item>صانع أفلام HDR10</item>
     </string-array>
-    <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>game</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_hdr10plus_entries">
         <item>HDR10+ حية</item>
         <item>معيار HDR10+</item>
@@ -74,14 +48,6 @@
         <item>شاشة HDR10+</item>
         <item>HDR10+ صانع الأفلام</item>
     </string-array>
-    <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_hlg_entries">
         <item>hlg حية</item>
         <item>معيار هلج</item>
@@ -89,42 +55,20 @@
         <item>رياضة hlg</item>
         <item>هلج مخرج</item>
     </string-array>
-    <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
         <item>دولبي فيجن مشرق</item>
         <item>دولبي فيجن داكن</item>
         <item>لعبة دولبي فيجن</item>
         <item>صانع أفلام دولبي فيجن</item>
     </string-array>
-    <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
-        <item>bright</item>
-        <item>dark</item>
-        <item>game</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>الصين تقرير التنمية البشرية</item>
-    </string-array>
-    <string-array name="pq_picture_mode_cvua_entry_values" translatable="false">
-        <item>hdr</item>
     </string-array>
     <string-array name="pq_color_temperature_entries">
         <item>رائع</item>
         <item>معيار</item>
         <item>دافيء</item>
         <item>مستخدم</item>
-    </string-array>
-    <string-array name="pq_color_temperature_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_aspect_ratio_entries">
         <item>آلي</item>
@@ -133,22 +77,10 @@
         <item>ملء الشاشة</item>
         <item>نقطة بنقطة</item>
     </string-array>
-    <string-array name="pq_aspect_ratio_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_lcevc_entries">
         <item>vd2</item>
         <item>vd1+vd2</item>
         <item>vd1</item>
-    </string-array>
-    <string-array name="pq_lcevc_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_ai_pq_entries">
         <item>عن</item>
@@ -156,35 +88,17 @@
         <item>واسطة</item>
         <item>عالي</item>
     </string-array>
-    <string-array name="pq_ai_pq_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_ai_sr_entries">
         <item>عن</item>
         <item>قليل</item>
         <item>واسطة</item>
         <item>عالي</item>
     </string-array>
-    <string-array name="pq_ai_sr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_ai_color_entries">
         <item>عن</item>
         <item>قليل</item>
         <item>واسطة</item>
         <item>عالي</item>
-    </string-array>
-    <string-array name="pq_ai_color_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_dnr_entries">
         <item>عن</item>
@@ -193,30 +107,14 @@
         <item>عالي</item>
         <item>آلي</item>
     </string-array>
-    <string-array name="pq_dnr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_hdmi_color_entries">
         <item>آلي</item>
         <item>ممتلىء</item>
         <item>حد</item>
     </string-array>
-    <string-array name="pq_hdmi_color_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-    </string-array>
     <string-array name="pq_picture_advanced_dynamic_tone_mapping_entries">
         <item>على</item>
         <item>عن</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="pq_picture_advanced_color_management_entries">
         <item>عن</item>
@@ -224,35 +122,18 @@
         <item>وسط</item>
         <item>عالي</item>
     </string-array>
-    <string-array name="pq_picture_advanced_color_management_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_color_space_entries">
         <item>آلي</item>
+        <item>أصلي</item>
         <item>إس آر جي بي/ريك 709</item>
         <item>dci-p3</item>
         <item>أدوبي rgb</item>
         <item>bt.2020</item>
     </string-array>
-    <string-array name="pq_picture_advanced_color_space_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_picture_advanced_global_dimming_entries">
         <item>عن</item>
         <item>قليل</item>
         <item>عالي</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_global_dimming_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_picture_advanced_local_dimming_entries">
         <item>عن</item>
@@ -260,23 +141,11 @@
         <item>وسط</item>
         <item>عالي</item>
     </string-array>
-    <string-array name="pq_picture_advanced_local_dimming_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_black_stretch_entries">
         <item>عن</item>
         <item>قليل</item>
         <item>وسط</item>
         <item>عالي</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_black_stretch_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_picture_advanced_dnlp_entries">
         <item>عن</item>
@@ -284,33 +153,16 @@
         <item>وسط</item>
         <item>عالي</item>
     </string-array>
-    <string-array name="pq_picture_advanced_dnlp_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_local_contrast_entries">
         <item>عن</item>
         <item>قليل</item>
         <item>وسط</item>
         <item>عالي</item>
     </string-array>
-    <string-array name="pq_picture_advanced_local_contrast_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_sr_entries">
         <item>عن</item>
         <item>معيار</item>
         <item>يحسن</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_sr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_picture_advanced_deblock_entries">
         <item>عن</item>
@@ -318,35 +170,17 @@
         <item>وسط</item>
         <item>عالي</item>
     </string-array>
-    <string-array name="pq_picture_advanced_deblock_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_demosquito_entries">
         <item>عن</item>
         <item>قليل</item>
         <item>وسط</item>
         <item>عالي</item>
     </string-array>
-    <string-array name="pq_picture_advanced_demosquito_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_decontour_entries">
         <item>عن</item>
         <item>قليل</item>
         <item>وسط</item>
         <item>عالي</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_decontour_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="tv_menu_time_entries">
         <item>عن</item>
@@ -355,14 +189,6 @@
         <item>الستينيات</item>
         <item>120 ثانية</item>
         <item>240 ثانية</item>
-    </string-array>
-    <string-array name="tv_menu_time_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
     </string-array>
     <string-array name="tv_sleep_timer_entries">
         <item>عن</item>
@@ -373,32 +199,14 @@
         <item>90min</item>
         <item>120 دقيقة</item>
     </string-array>
-    <string-array name="tv_sleep_timer_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
-        <item>6</item>
-    </string-array>
     <string-array name="tv_startup_entries">
         <item>قاذفة</item>
         <item>TV</item>
-    </string-array>
-    <string-array name="tv_startup_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="tv_daylight_saving_time_entries">
         <item>آلي</item>
         <item>على</item>
         <item>عن</item>
-    </string-array>
-    <string-array name="tv_daylight_saving_time_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="memc_entries">
         <item>عن</item>
@@ -407,20 +215,9 @@
         <item>يحسن</item>
         <item>مخصص</item>
     </string-array>
-    <string-array name="memc_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_picture_advanced_film_entries">
         <item>عن</item>
         <item>على</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_film_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="search_mode_array">
         <item>هوائي</item>

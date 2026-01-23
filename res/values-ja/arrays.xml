@@ -22,14 +22,6 @@
         <item>映画</item>
         <item>ユーザー</item>
     </string-array>
-    <string-array name="pq_picture_mode_entry_values" translatable="false">
-        <item>standard</item>
-        <item>vivid</item>
-        <item>soft</item>
-        <item>sport</item>
-        <item>movie</item>
-        <item>user</item>
-    </string-array>
     <string-array name="pq_picture_mode_sdr_entries">
         <item>鮮やかな</item>
         <item>標準</item>
@@ -38,15 +30,6 @@
         <item>モニター</item>
         <item>ゲーム</item>
         <item>映画製作者</item>
-    </string-array>
-    <string-array name="pq_picture_mode_sdr_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>game</item>
-        <item>filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10_entries">
         <item>hdr10鮮やか</item>
@@ -57,15 +40,6 @@
         <item>HDR10ゲーム</item>
         <item>hdr10ムービーメーカー</item>
     </string-array>
-    <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>game</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_hdr10plus_entries">
         <item>HDR10+ 鮮やかな</item>
         <item>HDR10+標準</item>
@@ -74,14 +48,6 @@
         <item>HDR10+モニター</item>
         <item>HDR10+ ムービーメーカー</item>
     </string-array>
-    <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_hlg_entries">
         <item>鮮やかな</item>
         <item>HLG規格</item>
@@ -89,42 +55,20 @@
         <item>HLGスポーツ</item>
         <item>HLG映画製作者</item>
     </string-array>
-    <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
         <item>ドルビービジョンブライト</item>
         <item>ドルビービジョンダーク</item>
         <item>ドルビービジョンゲーム</item>
         <item>ドルビービジョン映画制作者</item>
     </string-array>
-    <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
-        <item>bright</item>
-        <item>dark</item>
-        <item>game</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>中国HDR</item>
-    </string-array>
-    <string-array name="pq_picture_mode_cvua_entry_values" translatable="false">
-        <item>hdr</item>
     </string-array>
     <string-array name="pq_color_temperature_entries">
         <item>いいね</item>
         <item>標準</item>
         <item>暖かい</item>
         <item>ユーザー</item>
-    </string-array>
-    <string-array name="pq_color_temperature_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_aspect_ratio_entries">
         <item>自動</item>
@@ -133,22 +77,10 @@
         <item>全画面表示</item>
         <item>点ごとに</item>
     </string-array>
-    <string-array name="pq_aspect_ratio_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_lcevc_entries">
         <item>vd2</item>
         <item>vd1+vd2</item>
         <item>vd1</item>
-    </string-array>
-    <string-array name="pq_lcevc_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_ai_pq_entries">
         <item>オフ</item>
@@ -156,35 +88,17 @@
         <item>中くらい</item>
         <item>高い</item>
     </string-array>
-    <string-array name="pq_ai_pq_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_ai_sr_entries">
         <item>オフ</item>
         <item>低い</item>
         <item>中くらい</item>
         <item>高い</item>
     </string-array>
-    <string-array name="pq_ai_sr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_ai_color_entries">
         <item>オフ</item>
         <item>低い</item>
         <item>中くらい</item>
         <item>高い</item>
-    </string-array>
-    <string-array name="pq_ai_color_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_dnr_entries">
         <item>オフ</item>
@@ -193,30 +107,14 @@
         <item>高い</item>
         <item>自動</item>
     </string-array>
-    <string-array name="pq_dnr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_hdmi_color_entries">
         <item>自動</item>
         <item>満杯</item>
         <item>限界</item>
     </string-array>
-    <string-array name="pq_hdmi_color_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-    </string-array>
     <string-array name="pq_picture_advanced_dynamic_tone_mapping_entries">
         <item>の上</item>
         <item>オフ</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="pq_picture_advanced_color_management_entries">
         <item>オフ</item>
@@ -224,35 +122,19 @@
         <item>真ん中</item>
         <item>高い</item>
     </string-array>
-    <string-array name="pq_picture_advanced_color_management_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_color_space_entries">
         <item>自動</item>
+        <item>ネイティブ</item>
+        <item>ネイティブ</item>
         <item>srgb/rec.709</item>
         <item>dci-p3</item>
         <item>アドビRGB</item>
         <item>2020年頃</item>
     </string-array>
-    <string-array name="pq_picture_advanced_color_space_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_picture_advanced_global_dimming_entries">
         <item>オフ</item>
         <item>低い</item>
         <item>高い</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_global_dimming_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_picture_advanced_local_dimming_entries">
         <item>オフ</item>
@@ -260,23 +142,11 @@
         <item>真ん中</item>
         <item>高い</item>
     </string-array>
-    <string-array name="pq_picture_advanced_local_dimming_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_black_stretch_entries">
         <item>オフ</item>
         <item>低い</item>
         <item>真ん中</item>
         <item>高い</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_black_stretch_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_picture_advanced_dnlp_entries">
         <item>オフ</item>
@@ -284,33 +154,16 @@
         <item>真ん中</item>
         <item>高い</item>
     </string-array>
-    <string-array name="pq_picture_advanced_dnlp_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_local_contrast_entries">
         <item>オフ</item>
         <item>低い</item>
         <item>真ん中</item>
         <item>高い</item>
     </string-array>
-    <string-array name="pq_picture_advanced_local_contrast_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_sr_entries">
         <item>オフ</item>
         <item>標準</item>
         <item>強化する</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_sr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_picture_advanced_deblock_entries">
         <item>オフ</item>
@@ -318,35 +171,17 @@
         <item>真ん中</item>
         <item>高い</item>
     </string-array>
-    <string-array name="pq_picture_advanced_deblock_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_demosquito_entries">
         <item>オフ</item>
         <item>低い</item>
         <item>真ん中</item>
         <item>高い</item>
     </string-array>
-    <string-array name="pq_picture_advanced_demosquito_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_decontour_entries">
         <item>オフ</item>
         <item>低い</item>
         <item>真ん中</item>
         <item>高い</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_decontour_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="tv_menu_time_entries">
         <item>オフ</item>
@@ -355,14 +190,6 @@
         <item>60年代</item>
         <item>120秒</item>
         <item>240秒</item>
-    </string-array>
-    <string-array name="tv_menu_time_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
     </string-array>
     <string-array name="tv_sleep_timer_entries">
         <item>オフ</item>
@@ -373,32 +200,14 @@
         <item>90分</item>
         <item>120分</item>
     </string-array>
-    <string-array name="tv_sleep_timer_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
-        <item>6</item>
-    </string-array>
     <string-array name="tv_startup_entries">
         <item>ランチャー</item>
         <item>TV</item>
-    </string-array>
-    <string-array name="tv_startup_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="tv_daylight_saving_time_entries">
         <item>自動</item>
         <item>の上</item>
         <item>オフ</item>
-    </string-array>
-    <string-array name="tv_daylight_saving_time_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="memc_entries">
         <item>オフ</item>
@@ -407,20 +216,9 @@
         <item>強化する</item>
         <item>カスタム</item>
     </string-array>
-    <string-array name="memc_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_picture_advanced_film_entries">
         <item>オフ</item>
         <item>の上</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_film_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="search_mode_array">
         <item>アンテナ</item>

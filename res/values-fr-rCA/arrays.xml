@@ -22,14 +22,6 @@
         <item>film</item>
         <item>utilisateur</item>
     </string-array>
-    <string-array name="pq_picture_mode_entry_values" translatable="false">
-        <item>standard</item>
-        <item>vivid</item>
-        <item>soft</item>
-        <item>sport</item>
-        <item>movie</item>
-        <item>user</item>
-    </string-array>
     <string-array name="pq_picture_mode_sdr_entries">
         <item>vif</item>
         <item>standard</item>
@@ -38,15 +30,6 @@
         <item>moniteur</item>
         <item>jeu</item>
         <item>réalisateur</item>
-    </string-array>
-    <string-array name="pq_picture_mode_sdr_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>game</item>
-        <item>filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10_entries">
         <item>hdr10 vif</item>
@@ -57,15 +40,6 @@
         <item>jeu hdr10</item>
         <item>créateur de films hdr10</item>
     </string-array>
-    <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>game</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_hdr10plus_entries">
         <item>hdr10+ vif</item>
         <item>norme hdr10+</item>
@@ -74,14 +48,6 @@
         <item>moniteur hdr10+</item>
         <item>créateur de films hdr10+</item>
     </string-array>
-    <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_hlg_entries">
         <item>hlg vif</item>
         <item>norme HLG</item>
@@ -89,42 +55,20 @@
         <item>sport de haut niveau</item>
         <item>cinéaste hlg</item>
     </string-array>
-    <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
         <item>Dolby Vision lumineux</item>
         <item>Dolby Vision sombre</item>
         <item>jeu Dolby Vision</item>
         <item>cinéaste Dolby Vision</item>
     </string-array>
-    <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
-        <item>bright</item>
-        <item>dark</item>
-        <item>game</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>Chine HDR</item>
-    </string-array>
-    <string-array name="pq_picture_mode_cvua_entry_values" translatable="false">
-        <item>hdr</item>
     </string-array>
     <string-array name="pq_color_temperature_entries">
         <item>cool</item>
         <item>standard</item>
         <item>chaud</item>
         <item>utilisateur</item>
-    </string-array>
-    <string-array name="pq_color_temperature_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_aspect_ratio_entries">
         <item>auto</item>
@@ -133,22 +77,10 @@
         <item>plein écran</item>
         <item>point par point</item>
     </string-array>
-    <string-array name="pq_aspect_ratio_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_lcevc_entries">
         <item>vd2</item>
         <item>vd1+vd2</item>
         <item>vd1</item>
-    </string-array>
-    <string-array name="pq_lcevc_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_ai_pq_entries">
         <item>désactivé</item>
@@ -156,35 +88,17 @@
         <item>moyen</item>
         <item>haut</item>
     </string-array>
-    <string-array name="pq_ai_pq_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_ai_sr_entries">
         <item>désactivé</item>
         <item>faible</item>
         <item>moyen</item>
         <item>haut</item>
     </string-array>
-    <string-array name="pq_ai_sr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_ai_color_entries">
         <item>désactivé</item>
         <item>faible</item>
         <item>moyen</item>
         <item>haut</item>
-    </string-array>
-    <string-array name="pq_ai_color_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_dnr_entries">
         <item>désactivé</item>
@@ -193,30 +107,14 @@
         <item>haut</item>
         <item>auto</item>
     </string-array>
-    <string-array name="pq_dnr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_hdmi_color_entries">
         <item>auto</item>
         <item>complet</item>
         <item>limite</item>
     </string-array>
-    <string-array name="pq_hdmi_color_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-    </string-array>
     <string-array name="pq_picture_advanced_dynamic_tone_mapping_entries">
         <item>sur</item>
         <item>désactivé</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="pq_picture_advanced_color_management_entries">
         <item>désactivé</item>
@@ -224,35 +122,19 @@
         <item>milieu</item>
         <item>haut</item>
     </string-array>
-    <string-array name="pq_picture_advanced_color_management_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_color_space_entries">
         <item>auto</item>
+        <item>Natif</item>
+        <item>Natif</item>
         <item>srgb/rec.709</item>
         <item>dci-p3</item>
         <item>adobe RVB</item>
         <item>bt.2020</item>
     </string-array>
-    <string-array name="pq_picture_advanced_color_space_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_picture_advanced_global_dimming_entries">
         <item>désactivé</item>
         <item>faible</item>
         <item>haut</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_global_dimming_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_picture_advanced_local_dimming_entries">
         <item>désactivé</item>
@@ -260,23 +142,11 @@
         <item>milieu</item>
         <item>haut</item>
     </string-array>
-    <string-array name="pq_picture_advanced_local_dimming_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_black_stretch_entries">
         <item>désactivé</item>
         <item>faible</item>
         <item>milieu</item>
         <item>haut</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_black_stretch_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_picture_advanced_dnlp_entries">
         <item>désactivé</item>
@@ -284,33 +154,16 @@
         <item>milieu</item>
         <item>haut</item>
     </string-array>
-    <string-array name="pq_picture_advanced_dnlp_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_local_contrast_entries">
         <item>désactivé</item>
         <item>faible</item>
         <item>milieu</item>
         <item>haut</item>
     </string-array>
-    <string-array name="pq_picture_advanced_local_contrast_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_sr_entries">
         <item>désactivé</item>
         <item>standard</item>
         <item>améliorer</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_sr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_picture_advanced_deblock_entries">
         <item>désactivé</item>
@@ -318,35 +171,17 @@
         <item>milieu</item>
         <item>haut</item>
     </string-array>
-    <string-array name="pq_picture_advanced_deblock_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_demosquito_entries">
         <item>désactivé</item>
         <item>faible</item>
         <item>milieu</item>
         <item>haut</item>
     </string-array>
-    <string-array name="pq_picture_advanced_demosquito_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_decontour_entries">
         <item>désactivé</item>
         <item>faible</item>
         <item>milieu</item>
         <item>haut</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_decontour_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="tv_menu_time_entries">
         <item>désactivé</item>
@@ -355,14 +190,6 @@
         <item>années 60</item>
         <item>120s</item>
         <item>240s</item>
-    </string-array>
-    <string-array name="tv_menu_time_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
     </string-array>
     <string-array name="tv_sleep_timer_entries">
         <item>désactivé</item>
@@ -373,32 +200,14 @@
         <item>90 minutes</item>
         <item>120 minutes</item>
     </string-array>
-    <string-array name="tv_sleep_timer_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
-        <item>6</item>
-    </string-array>
     <string-array name="tv_startup_entries">
         <item>Lanceur</item>
         <item>TV</item>
-    </string-array>
-    <string-array name="tv_startup_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="tv_daylight_saving_time_entries">
         <item>auto</item>
         <item>sur</item>
         <item>désactivé</item>
-    </string-array>
-    <string-array name="tv_daylight_saving_time_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="memc_entries">
         <item>Désactivé</item>
@@ -407,20 +216,9 @@
         <item>améliorer</item>
         <item>coutume</item>
     </string-array>
-    <string-array name="memc_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_picture_advanced_film_entries">
         <item>désactivé</item>
         <item>sur</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_film_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="search_mode_array">
         <item>Antenne</item>

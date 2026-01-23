@@ -22,14 +22,6 @@
         <item>电影</item>
         <item>用户</item>
     </string-array>
-    <string-array name="pq_picture_mode_entry_values" translatable="false">
-        <item>standard</item>
-        <item>vivid</item>
-        <item>soft</item>
-        <item>sport</item>
-        <item>movie</item>
-        <item>user</item>
-    </string-array>
     <string-array name="pq_picture_mode_sdr_entries">
         <item>生动</item>
         <item>标准</item>
@@ -38,15 +30,6 @@
         <item>监视器</item>
         <item>游戏</item>
         <item>电影制片人</item>
-    </string-array>
-    <string-array name="pq_picture_mode_sdr_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>game</item>
-        <item>filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10_entries">
         <item>hdr10 生动</item>
@@ -57,15 +40,6 @@
         <item>hdr10游戏</item>
         <item>hdr10 电影制作人</item>
     </string-array>
-    <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>game</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_hdr10plus_entries">
         <item>HDR10+ 生动</item>
         <item>HDR10+标准</item>
@@ -74,14 +48,6 @@
         <item>HDR10+显示器</item>
         <item>HDR10+ 电影制作者</item>
     </string-array>
-    <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_hlg_entries">
         <item>HLG生动</item>
         <item>HLG标准</item>
@@ -89,42 +55,20 @@
         <item>HLG体育</item>
         <item>HLG电影制片人</item>
     </string-array>
-    <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
         <item>杜比视界明亮</item>
         <item>杜比视界黑暗</item>
         <item>杜比视界游戏</item>
         <item>杜比视界电影制片人</item>
     </string-array>
-    <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
-        <item>bright</item>
-        <item>dark</item>
-        <item>game</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>中国人类发展报告</item>
-    </string-array>
-    <string-array name="pq_picture_mode_cvua_entry_values" translatable="false">
-        <item>hdr</item>
     </string-array>
     <string-array name="pq_color_temperature_entries">
         <item>凉爽的</item>
         <item>标准</item>
         <item>温暖的</item>
         <item>用户</item>
-    </string-array>
-    <string-array name="pq_color_temperature_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_aspect_ratio_entries">
         <item>汽车</item>
@@ -133,22 +77,10 @@
         <item>全屏</item>
         <item>点对点</item>
     </string-array>
-    <string-array name="pq_aspect_ratio_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_lcevc_entries">
         <item>维德2</item>
         <item>vd1+vd2</item>
         <item>维德1</item>
-    </string-array>
-    <string-array name="pq_lcevc_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_ai_pq_entries">
         <item>离开</item>
@@ -156,35 +88,17 @@
         <item>中等的</item>
         <item>高的</item>
     </string-array>
-    <string-array name="pq_ai_pq_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_ai_sr_entries">
         <item>离开</item>
         <item>低的</item>
         <item>中等的</item>
         <item>高的</item>
     </string-array>
-    <string-array name="pq_ai_sr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_ai_color_entries">
         <item>离开</item>
         <item>低的</item>
         <item>中等的</item>
         <item>高的</item>
-    </string-array>
-    <string-array name="pq_ai_color_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_dnr_entries">
         <item>离开</item>
@@ -193,30 +107,14 @@
         <item>高的</item>
         <item>汽车</item>
     </string-array>
-    <string-array name="pq_dnr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_hdmi_color_entries">
         <item>汽车</item>
         <item>满的</item>
         <item>限制</item>
     </string-array>
-    <string-array name="pq_hdmi_color_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-    </string-array>
     <string-array name="pq_picture_advanced_dynamic_tone_mapping_entries">
         <item>在</item>
         <item>离开</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="pq_picture_advanced_color_management_entries">
         <item>离开</item>
@@ -224,35 +122,19 @@
         <item>中间</item>
         <item>高的</item>
     </string-array>
-    <string-array name="pq_picture_advanced_color_management_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_color_space_entries">
         <item>汽车</item>
+        <item>原生</item>
+        <item>原生</item>
         <item>srgb/rec.709</item>
         <item>DCI-p3</item>
         <item>土坯RGB</item>
         <item>2020 年底前</item>
     </string-array>
-    <string-array name="pq_picture_advanced_color_space_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_picture_advanced_global_dimming_entries">
         <item>离开</item>
         <item>低的</item>
         <item>高的</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_global_dimming_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_picture_advanced_local_dimming_entries">
         <item>离开</item>
@@ -260,23 +142,11 @@
         <item>中间</item>
         <item>高的</item>
     </string-array>
-    <string-array name="pq_picture_advanced_local_dimming_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_black_stretch_entries">
         <item>离开</item>
         <item>低的</item>
         <item>中间</item>
         <item>高的</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_black_stretch_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_picture_advanced_dnlp_entries">
         <item>离开</item>
@@ -284,33 +154,16 @@
         <item>中间</item>
         <item>高的</item>
     </string-array>
-    <string-array name="pq_picture_advanced_dnlp_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_local_contrast_entries">
         <item>离开</item>
         <item>低的</item>
         <item>中间</item>
         <item>高的</item>
     </string-array>
-    <string-array name="pq_picture_advanced_local_contrast_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_sr_entries">
         <item>离开</item>
         <item>标准</item>
         <item>提高</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_sr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_picture_advanced_deblock_entries">
         <item>离开</item>
@@ -318,35 +171,17 @@
         <item>中间</item>
         <item>高的</item>
     </string-array>
-    <string-array name="pq_picture_advanced_deblock_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_demosquito_entries">
         <item>离开</item>
         <item>低的</item>
         <item>中间</item>
         <item>高的</item>
     </string-array>
-    <string-array name="pq_picture_advanced_demosquito_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_decontour_entries">
         <item>离开</item>
         <item>低的</item>
         <item>中间</item>
         <item>高的</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_decontour_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="tv_menu_time_entries">
         <item>离开</item>
@@ -355,14 +190,6 @@
         <item>60年代</item>
         <item>120秒</item>
         <item>240秒</item>
-    </string-array>
-    <string-array name="tv_menu_time_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
     </string-array>
     <string-array name="tv_sleep_timer_entries">
         <item>离开</item>
@@ -373,32 +200,14 @@
         <item>90分钟</item>
         <item>120分钟</item>
     </string-array>
-    <string-array name="tv_sleep_timer_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
-        <item>6</item>
-    </string-array>
     <string-array name="tv_startup_entries">
         <item>启动器</item>
         <item>TV</item>
-    </string-array>
-    <string-array name="tv_startup_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="tv_daylight_saving_time_entries">
         <item>汽车</item>
         <item>在</item>
         <item>离开</item>
-    </string-array>
-    <string-array name="tv_daylight_saving_time_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="memc_entries">
         <item>离开</item>
@@ -407,20 +216,9 @@
         <item>提高</item>
         <item>风俗</item>
     </string-array>
-    <string-array name="memc_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_picture_advanced_film_entries">
         <item>离开</item>
         <item>在</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_film_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="search_mode_array">
         <item>天线</item>

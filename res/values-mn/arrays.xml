@@ -22,14 +22,6 @@
         <item>кино</item>
         <item>хэрэглэгч</item>
     </string-array>
-    <string-array name="pq_picture_mode_entry_values" translatable="false">
-        <item>standard</item>
-        <item>vivid</item>
-        <item>soft</item>
-        <item>sport</item>
-        <item>movie</item>
-        <item>user</item>
-    </string-array>
     <string-array name="pq_picture_mode_sdr_entries">
         <item>тод</item>
         <item>стандарт</item>
@@ -38,15 +30,6 @@
         <item>хянах</item>
         <item>тоглоом</item>
         <item>кино найруулагч</item>
-    </string-array>
-    <string-array name="pq_picture_mode_sdr_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>game</item>
-        <item>filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10_entries">
         <item>hdr10 тод</item>
@@ -57,15 +40,6 @@
         <item>hdr10 тоглоом</item>
         <item>hdr10 кино бүтээгч</item>
     </string-array>
-    <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>game</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_hdr10plus_entries">
         <item>hdr10+ тод</item>
         <item>hdr10+ стандарт</item>
@@ -74,14 +48,6 @@
         <item>hdr10+ дэлгэц</item>
         <item>hdr10+ кино бүтээгч</item>
     </string-array>
-    <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>monitor</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_hlg_entries">
         <item>hlg тод</item>
         <item>hlg стандарт</item>
@@ -89,42 +55,20 @@
         <item>hlg спорт</item>
         <item>hlg кино найруулагч</item>
     </string-array>
-    <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
-        <item>vivid</item>
-        <item>standard</item>
-        <item>cinema</item>
-        <item>sport</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
         <item>dolbyvision тод</item>
         <item>dolbyvision харанхуй</item>
         <item>dolbyvision тоглоом</item>
         <item>dolbyvision кино найруулагч</item>
     </string-array>
-    <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
-        <item>bright</item>
-        <item>dark</item>
-        <item>game</item>
-        <item>filmmaker</item>
-    </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>хятад hdr</item>
-    </string-array>
-    <string-array name="pq_picture_mode_cvua_entry_values" translatable="false">
-        <item>hdr</item>
     </string-array>
     <string-array name="pq_color_temperature_entries">
         <item>сэрүүн</item>
         <item>стандарт</item>
         <item>дулаахан</item>
         <item>хэрэглэгч</item>
-    </string-array>
-    <string-array name="pq_color_temperature_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_aspect_ratio_entries">
         <item>авто</item>
@@ -133,22 +77,10 @@
         <item>бүтэн дэлгэц</item>
         <item>цэг цэгээр</item>
     </string-array>
-    <string-array name="pq_aspect_ratio_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_lcevc_entries">
         <item>vd2</item>
         <item>vd1+vd2</item>
         <item>vd1</item>
-    </string-array>
-    <string-array name="pq_lcevc_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_ai_pq_entries">
         <item>унтраах</item>
@@ -156,35 +88,17 @@
         <item>дунд</item>
         <item>өндөр</item>
     </string-array>
-    <string-array name="pq_ai_pq_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_ai_sr_entries">
         <item>унтраах</item>
         <item>бага</item>
         <item>дунд</item>
         <item>өндөр</item>
     </string-array>
-    <string-array name="pq_ai_sr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_ai_color_entries">
         <item>унтраах</item>
         <item>бага</item>
         <item>дунд</item>
         <item>өндөр</item>
-    </string-array>
-    <string-array name="pq_ai_color_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_dnr_entries">
         <item>унтраах</item>
@@ -193,30 +107,14 @@
         <item>өндөр</item>
         <item>авто</item>
     </string-array>
-    <string-array name="pq_dnr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_hdmi_color_entries">
         <item>авто</item>
         <item>дүүрэн</item>
         <item>хязгаар</item>
     </string-array>
-    <string-array name="pq_hdmi_color_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-    </string-array>
     <string-array name="pq_picture_advanced_dynamic_tone_mapping_entries">
         <item>дээр</item>
         <item>унтраах</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_dynamic_tone_mapping_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="pq_picture_advanced_color_management_entries">
         <item>унтраах</item>
@@ -224,35 +122,18 @@
         <item>дунд</item>
         <item>өндөр</item>
     </string-array>
-    <string-array name="pq_picture_advanced_color_management_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_color_space_entries">
         <item>авто</item>
+        <item>Натив</item>
         <item>srgb/rec.709</item>
         <item>dci-p3</item>
         <item>adobe rgb</item>
         <item>bt.2020</item>
     </string-array>
-    <string-array name="pq_picture_advanced_color_space_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_picture_advanced_global_dimming_entries">
         <item>унтраах</item>
         <item>бага</item>
         <item>өндөр</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_global_dimming_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_picture_advanced_local_dimming_entries">
         <item>унтраах</item>
@@ -260,23 +141,11 @@
         <item>дунд</item>
         <item>өндөр</item>
     </string-array>
-    <string-array name="pq_picture_advanced_local_dimming_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_black_stretch_entries">
         <item>унтраах</item>
         <item>бага</item>
         <item>дунд</item>
         <item>өндөр</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_black_stretch_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="pq_picture_advanced_dnlp_entries">
         <item>унтраах</item>
@@ -284,33 +153,16 @@
         <item>дунд</item>
         <item>өндөр</item>
     </string-array>
-    <string-array name="pq_picture_advanced_dnlp_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_local_contrast_entries">
         <item>унтраах</item>
         <item>бага</item>
         <item>дунд</item>
         <item>өндөр</item>
     </string-array>
-    <string-array name="pq_picture_advanced_local_contrast_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_sr_entries">
         <item>унтраах</item>
         <item>стандарт</item>
         <item>сайжруулах</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_sr_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_picture_advanced_deblock_entries">
         <item>унтраах</item>
@@ -318,35 +170,17 @@
         <item>дунд</item>
         <item>өндөр</item>
     </string-array>
-    <string-array name="pq_picture_advanced_deblock_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_demosquito_entries">
         <item>унтраах</item>
         <item>бага</item>
         <item>дунд</item>
         <item>өндөр</item>
     </string-array>
-    <string-array name="pq_picture_advanced_demosquito_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-    </string-array>
     <string-array name="pq_picture_advanced_decontour_entries">
         <item>унтраах</item>
         <item>бага</item>
         <item>дунд</item>
         <item>өндөр</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_decontour_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
     <string-array name="tv_menu_time_entries">
         <item>унтраах</item>
@@ -355,14 +189,6 @@
         <item>60-аад он</item>
         <item>120с</item>
         <item>240-өөд он</item>
-    </string-array>
-    <string-array name="tv_menu_time_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
     </string-array>
     <string-array name="tv_sleep_timer_entries">
         <item>унтраах</item>
@@ -373,32 +199,14 @@
         <item>90мин</item>
         <item>120мин</item>
     </string-array>
-    <string-array name="tv_sleep_timer_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-        <item>5</item>
-        <item>6</item>
-    </string-array>
     <string-array name="tv_startup_entries">
         <item>Эхлүүлэгч</item>
         <item>TV</item>
-    </string-array>
-    <string-array name="tv_startup_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="tv_daylight_saving_time_entries">
         <item>авто</item>
         <item>дээр</item>
         <item>унтраах</item>
-    </string-array>
-    <string-array name="tv_daylight_saving_time_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="memc_entries">
         <item>Унтраах</item>
@@ -407,20 +215,9 @@
         <item>сайжруулах</item>
         <item>заншил</item>
     </string-array>
-    <string-array name="memc_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
-        <item>2</item>
-        <item>3</item>
-        <item>4</item>
-    </string-array>
     <string-array name="pq_picture_advanced_film_entries">
         <item>унтраах</item>
         <item>дээр</item>
-    </string-array>
-    <string-array name="pq_picture_advanced_film_entry_values" translatable="false">
-        <item>0</item>
-        <item>1</item>
     </string-array>
     <string-array name="search_mode_array">
         <item>Антен</item>

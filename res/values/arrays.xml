@@ -236,6 +236,7 @@
     </string-array>
     <string-array name="pq_picture_advanced_color_space_entries">
         <item>auto</item>
+        <item>native</item>
         <item>srgb/rec.709</item>
         <item>dci-p3</item>
         <item>adobe rgb</item>
@@ -247,6 +248,7 @@
         <item>2</item>
         <item>3</item>
         <item>4</item>
+        <item>5</item>
     </string-array>
     <string-array name="pq_picture_advanced_global_dimming_entries">
         <item>off</item>
