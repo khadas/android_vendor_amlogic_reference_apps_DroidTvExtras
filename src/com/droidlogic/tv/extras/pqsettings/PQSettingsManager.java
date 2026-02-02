@@ -72,6 +72,7 @@ public class PQSettingsManager {
     public static final String STATUS_GAME                          = "game";
     public static final String STATUS_USER                          = "user";
     public static final String FILMMAKER                            = "filmmaker";
+    public static final String ENERGY_SAVING                         = "energy_saving";
     public static final String IQ                                   = "iq";
     public static final String STATUS_WARM                          = "warm";
     public static final String STATUS_MUSIC                         = "music";
@@ -205,6 +206,7 @@ public class PQSettingsManager {
     public static final int PIC_DV_BRIGHT = 13;
     public static final int PIC_IQ = 14;
     public static final int PIC_FILMMAKER = 16;
+    public static final int PIC_ENERGY_SAVING = 17;
 
     public static final int VRR_BASIC = 1;
     public static final int FreeSync = 2;
@@ -254,6 +256,8 @@ public class PQSettingsManager {
                 return IQ;
             case PIC_FILMMAKER:
                 return FILMMAKER;
+            case PIC_ENERGY_SAVING:
+                return ENERGY_SAVING;
             default:
                 return STATUS_STANDARD;
         }
@@ -289,6 +293,8 @@ public class PQSettingsManager {
             mDroidPqManager.setPictureMode(PIC_IQ, mSave, 0);
         }else if (mode.equals(FILMMAKER)) {
             mDroidPqManager.setPictureMode(PIC_FILMMAKER, mSave, 0);
+        }else if (mode.equals(ENERGY_SAVING)) {
+            mDroidPqManager.setPictureMode(PIC_ENERGY_SAVING, mSave, 0);
         }
     }
 

@@ -56,6 +56,7 @@
         <item>hdr10 monitor</item>
         <item>hdr10 game</item>
         <item>hdr10 movie maker</item>
+        <item>hdr10 energy saving</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10_entry_values" translatable="false">
         <item>vivid</item>
@@ -65,6 +66,7 @@
         <item>monitor</item>
         <item>game</item>
         <item>filmmaker</item>
+        <item>energy_saving</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10plus_entries">
         <item>hdr10+ vivid</item>
@@ -73,6 +75,7 @@
         <item>hdr10+ sport</item>
         <item>hdr10+ monitor</item>
         <item>hdr10+ movie maker</item>
+        <item>hdr10+ energy saving</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10plus_entry_values" translatable="false">
         <item>vivid</item>
@@ -81,6 +84,7 @@
         <item>sport</item>
         <item>monitor</item>
         <item>filmmaker</item>
+        <item>energy_saving</item>
     </string-array>
     <string-array name="pq_picture_mode_hlg_entries">
         <item>hlg vivid</item>
@@ -88,6 +92,7 @@
         <item>hlg cinema</item>
         <item>hlg sport</item>
         <item>hlg filmmaker</item>
+        <item>hlg energy saving</item>
     </string-array>
     <string-array name="pq_picture_mode_hlg_entry_values" translatable="false">
         <item>vivid</item>
@@ -95,18 +100,21 @@
         <item>cinema</item>
         <item>sport</item>
         <item>filmmaker</item>
+        <item>energy_saving</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
         <item>dolbyvision bright</item>
         <item>dolbyvision dark</item>
         <item>dolbyvision game</item>
         <item>dolbyvision filmmaker</item>
+        <item>dolbyvision energy saving</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
         <item>bright</item>
         <item>dark</item>
         <item>game</item>
         <item>filmmaker</item>
+        <item>energy_saving</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>china hdr</item>
