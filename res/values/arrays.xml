@@ -108,6 +108,7 @@
         <item>dolbyvision game</item>
         <item>dolbyvision filmmaker</item>
         <item>dolbyvision energy saving</item>
+        <item>dolbyvision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
         <item>bright</item>
@@ -115,6 +116,7 @@
         <item>game</item>
         <item>filmmaker</item>
         <item>energy_saving</item>
+        <item>iq</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>china hdr</item>

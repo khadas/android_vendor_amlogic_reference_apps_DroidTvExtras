@@ -60,6 +60,7 @@
         <item>dolbyvision tumma</item>
         <item>dolbyvision peli</item>
         <item>dolbyvision-elokuvantekijä</item>
+        <item>dolbyvision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>kiina hdr</item>

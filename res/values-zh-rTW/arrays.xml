@@ -60,6 +60,7 @@
         <item>杜比視界黑暗</item>
         <item>杜比視界遊戲</item>
         <item>杜比視界電影製片人</item>
+        <item>杜比視界IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>中國人類發展報告</item>

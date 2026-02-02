@@ -60,6 +60,7 @@
         <item>Dolby Vision sombre</item>
         <item>jeu Dolby Vision</item>
         <item>cinéaste Dolby Vision</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>Chine HDR</item>

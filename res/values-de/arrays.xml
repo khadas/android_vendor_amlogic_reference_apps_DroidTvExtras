@@ -60,6 +60,7 @@
         <item>Dolby Vision dunkel</item>
         <item>Dolbyvision-Spiel</item>
         <item>Dolbyvision-Filmemacher</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>China HDR</item>
