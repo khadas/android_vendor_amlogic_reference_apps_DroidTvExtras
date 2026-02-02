@@ -37,7 +37,8 @@ import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PictureModeFragment extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
+public class PictureModeFragment extends SettingsPreferenceFragment
+        implements Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "PictureModeFragment";
     private static final String PQ_PICTURE_MODE = "pq_picture_mode";
@@ -79,6 +80,7 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
     private ListPreference mPicturemodedolbyvisionPref;
     private ListPreference mPicturemodecvuaPref;
 
+    private ListPreference mAspectRatioPref;
     private Preference mBacklightPref;
 
     private PQSettingsManager mPQSettingsManager;
@@ -163,12 +165,11 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
             pictureOsdCustomerPref.setEnabled(false);
         }
 
-        final ListPreference aspectratioPref = (ListPreference) findPreference(PQ_ASPECT_RATIO);
-        aspectratioPref.setValueIndex(mPQSettingsManager.getAspectRatioStatus());
-        aspectratioPref.setOnPreferenceChangeListener(this);
-        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_ASPECT_RATIO)) {
-            aspectratioPref.setEnabled(false);
-        }
+        mAspectRatioPref = (ListPreference) findPreference(PQ_ASPECT_RATIO);
+        mAspectRatioPref.setValueIndex(mPQSettingsManager.getAspectRatioStatus());
+        mAspectRatioPref.setOnPreferenceChangeListener(this);
+        mAspectRatioPref.setEnabled(
+            mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_ASPECT_RATIO));
 
         final ListPreference lcevcPref = (ListPreference) findPreference(PQ_LCEVC);
         lcevcPref.setValueIndex(mPQSettingsManager.getLcevcStatus());
@@ -197,11 +198,13 @@ public class PictureModeFragment extends SettingsPreferenceFragment implements P
     @Override
     public void onResume() {
         super.onResume();
-        if (mBacklightPref != null) {
+        getCurrentSource();
+        boolean isTv = SettingsConstant.needDroidlogicTvFeature(getActivity());
+        String curPictureMode = mPQSettingsManager.getPictureModeStatus();
+        setPictureMode(isTv, curPictureMode);
+
         mBacklightPref.setSummary(mPQSettingsManager.getBacklightStatus() + "%");
-        } else {
-            logDebug(TAG, true, "mBacklightPref is null");
-        }
+        mAspectRatioPref.setValueIndex(mPQSettingsManager.getAspectRatioStatus());
     }
 
     @Override
