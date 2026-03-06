@@ -422,7 +422,7 @@ public abstract class TvSettingsActivity extends FragmentActivity {
         @Override
         public void onChange(boolean selfChange, Uri uri) {
             super.onChange(selfChange, uri);
-            if (Settings.Global.getUriFor(TvOptionSettingManager.KEY_MENU_TIME).equals(uri)) {
+            if (mStartMode == MODE_LIVE_TV && Settings.Global.getUriFor(TvOptionSettingManager.KEY_MENU_TIME).equals(uri)) {
                 startShowActivityTimer();
             }
         }
