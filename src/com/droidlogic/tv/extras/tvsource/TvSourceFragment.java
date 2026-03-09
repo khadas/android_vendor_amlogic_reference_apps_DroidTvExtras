@@ -335,6 +335,11 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                     continue;
                 }
 
+                if (input.getId().startsWith(PACKAGE_GOOGLE_VIDEOS)) {
+                    logDebug(TAG, false, "Skip input (Google Videos source): " + input.getId());
+                    continue;
+                }
+
                 int deviceId = DroidLogicTvUtils.getHardwareDeviceId(input);
                 if (!isSoundBarModeEnabled
                         && (deviceId == DroidLogicTvUtils.DEVICE_ID_SPDIF
