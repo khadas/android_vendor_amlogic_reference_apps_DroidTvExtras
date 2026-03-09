@@ -34,7 +34,6 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.os.SystemProperties;
-import android.os.Build;
 import android.provider.Settings;
 import android.provider.Settings.Global;
 import android.sysprop.HdmiProperties;
@@ -360,10 +359,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                 sourcePreference.setIcon(getIcon(input, isInputEnabled(input)));
                 sourcePreference.setTitle(getTitle(themedContext, input, audioSystem, hdmiList));
                 preferenceList.add(sourcePreference);
-
-                if (Build.VERSION.SDK_INT < 36) {
-                    addSpecificDtv(themedContext, input, preferenceList);
-                }
+                addSpecificDtv(themedContext, input, preferenceList);
             }
             if (isSoundBarModeEnabled) {
                 logDebug(TAG, true, "updatePreferenceFragment add BT input");
@@ -474,11 +470,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     private CharSequence getTitleForTuner(Context themedContext, String packageName, CharSequence label, TvInputInfo input) {
         CharSequence title = label;
         if (PACKAGE_DROIDLOGIC_TVINPUT.equals(packageName)) {
-            if (Build.VERSION.SDK_INT < 36) {
-                title = themedContext.getString(DroidLogicTvUtils.isChina(themedContext) ? R.string.input_atv : R.string.input_long_label_for_tuner);
-            } else {
-                title = themedContext.getString(R.string.input_atv);
-            }
+            title = themedContext.getString(DroidLogicTvUtils.isChina(themedContext) ? R.string.input_atv : R.string.input_long_label_for_tuner);
         } else if (TextUtils.isEmpty(label)) {
             if (PACKAGE_DROIDLOGIC_DTVKIT.equals(packageName)) {
                 title = themedContext.getString(R.string.input_dtv_kit);
