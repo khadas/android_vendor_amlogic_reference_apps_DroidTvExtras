@@ -56,11 +56,12 @@
         <item>hlg kino ijodkori</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision yorqin</item>
-        <item>dolbyvision qorong\'i</item>
-        <item>dolbyvision o\'yini</item>
-        <item>dolbyvision rejissyori</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision jonli</item>
+        <item>Dolby Vision Qorong\'u tafsilot</item>
+        <item>Dolby Vision o\'yin</item>
+        <item>Dolby Vision kino ijodkori</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>Xitoy hdr</item>

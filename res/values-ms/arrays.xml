@@ -56,11 +56,12 @@
         <item>pembuat filem hlg</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision terang</item>
-        <item>dolbyvision gelap</item>
-        <item>permainan dolbyvision</item>
-        <item>pembuat filem dolbyvision</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision terang</item>
+        <item>Dolby Vision Butiran Gelap</item>
+        <item>Dolby Vision permainan</item>
+        <item>Dolby Vision pembuat filem</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>china hdr</item>

@@ -56,11 +56,12 @@
         <item>hlg filmu veidotājs</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbivīzija gaiša</item>
-        <item>dolbyvision tumšs</item>
-        <item>dolbyvision spēle</item>
-        <item>dolbyvision filmu veidotājs</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision spilgts</item>
+        <item>Dolby Vision Tumša detaļa</item>
+        <item>Dolby Vision spēle</item>
+        <item>Dolby Vision filmu veidotājs</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>Ķīna hdr</item>

@@ -56,11 +56,12 @@
         <item>فیلمساز hlg</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>دالبی ویژن روشن</item>
-        <item>دالبی ویژن تاریک</item>
-        <item>بازی دالبی ویژن</item>
-        <item>فیلمساز دالبی ویژن</item>
-        <item>دالبی ویژن IQ</item>
+        <item>Dolby Vision زنده</item>
+        <item>Dolby Vision جزئیات تاریک</item>
+        <item>Dolby Vision بازی</item>
+        <item>Dolby Vision فیلمساز</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>hdr چین</item>

@@ -56,11 +56,12 @@
         <item>എച്ച്എൽജി ഫിലിം മേക്കർ</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>ഡോൾബിവിഷൻ ബ്രൈറ്റ്</item>
-        <item>ഡോൾബിവിഷൻ ഇരുണ്ട്</item>
-        <item>ഡോൾബിവിഷൻ ഗെയിം</item>
-        <item>ഡോൾബിവിഷൻ ഫിലിം മേക്കർ</item>
-        <item>ഡോൾബിവിഷൻ IQ</item>
+        <item>Dolby Vision ഉജ്ജ്വലമായ</item>
+        <item>Dolby Vision ഇരുണ്ട വിശദാംശങ്ങൾ</item>
+        <item>Dolby Vision കളി</item>
+        <item>Dolby Vision ചലച്ചിത്രകാരൻ</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>ചൈന എച്ച്ഡിആർ</item>

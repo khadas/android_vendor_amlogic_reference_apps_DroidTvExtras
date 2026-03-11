@@ -56,11 +56,12 @@
         <item>ಎಚ್ಎಲ್ಜಿ ಚಲನಚಿತ್ರ ನಿರ್ಮಾಪಕ</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>ಡಾಲ್ಬಿವಿಷನ್ ಪ್ರಕಾಶಮಾನವಾಗಿದೆ</item>
-        <item>ಡಾಲ್ಬಿವಿಷನ್ ಡಾರ್ಕ್</item>
-        <item>ಡಾಲ್ಬಿವಿಷನ್ ಆಟ</item>
-        <item>ಡಾಲ್ಬಿವಿಷನ್ ಚಲನಚಿತ್ರ ನಿರ್ಮಾಪಕ</item>
-        <item>ಡಾಲ್ಬಿವಿಷನ್ IQ</item>
+        <item>Dolby Vision ಎದ್ದುಕಾಣುವ</item>
+        <item>Dolby Vision ಡಾರ್ಕ್ ವಿವರ</item>
+        <item>Dolby Vision ಆಟ</item>
+        <item>Dolby Vision ಚಲನಚಿತ್ರ ನಿರ್ಮಾಪಕ</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>ಚೀನಾ ಎಚ್ಡಿಆರ್</item>

@@ -56,11 +56,12 @@
         <item>hlg კინორეჟისორი</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>დოლბივიზიის ნათელი</item>
-        <item>დოლბივიზიის ბნელი</item>
-        <item>დოლბივიზიის თამაში</item>
-        <item>დოლბივიზიის კინორეჟისორი</item>
-        <item>დოლბივიზიის IQ</item>
+        <item>Dolby Vision ცოცხალი</item>
+        <item>Dolby Vision მუქი დეტალი</item>
+        <item>Dolby Vision თამაში</item>
+        <item>Dolby Vision კინორეჟისორი</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>ჩინეთის ჰდრ</item>

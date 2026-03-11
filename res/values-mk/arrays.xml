@@ -56,11 +56,12 @@
         <item>hlg филмаџија</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision светла</item>
-        <item>dolbyvision темно</item>
-        <item>игра dolbyvision</item>
-        <item>филмски режисер на Долбивизион</item>
-        <item>Долбивизион IQ</item>
+        <item>Dolby Vision живописни</item>
+        <item>Dolby Vision Темни детали</item>
+        <item>Dolby Vision игра</item>
+        <item>Dolby Vision филмаџија</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>Кина Hdr</item>

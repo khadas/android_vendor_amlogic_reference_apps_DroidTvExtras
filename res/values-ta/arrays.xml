@@ -56,11 +56,12 @@
         <item>hlg திரைப்பட தயாரிப்பாளர்</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>டால்பிவிஷன் பிரகாசமான</item>
-        <item>dolbyvision இருண்ட</item>
-        <item>டால்பிவிஷன் விளையாட்டு</item>
-        <item>டால்பிவிஷன் திரைப்பட தயாரிப்பாளர்</item>
-        <item>டால்பிவிஷன் IQ</item>
+        <item>Dolby Vision தெளிவான</item>
+        <item>Dolby Vision இருண்ட விவரம்</item>
+        <item>Dolby Vision விளையாட்டு</item>
+        <item>Dolby Vision திரைப்பட தயாரிப்பாளர்</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>சீனா எச்டிஆர்</item>

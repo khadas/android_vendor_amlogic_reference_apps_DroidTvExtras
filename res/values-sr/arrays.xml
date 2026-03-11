@@ -56,11 +56,12 @@
         <item>хлг филммакер</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>долбивисион бригхт</item>
-        <item>долбивисион дарк</item>
-        <item>долбивисион игра</item>
-        <item>долбивисион филммакер</item>
-        <item>долбивисион IQ</item>
+        <item>Dolby Vision живописно</item>
+        <item>Dolby Vision Дарк Детаил</item>
+        <item>Dolby Vision игра</item>
+        <item>Dolby Vision филмски стваралац</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>цхина хдр</item>

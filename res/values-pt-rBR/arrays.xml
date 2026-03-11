@@ -56,11 +56,12 @@
         <item>cineasta de alta qualidade</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision brilhante</item>
-        <item>dolbyvision escuro</item>
-        <item>jogo dolbyvision</item>
-        <item>cineasta dolbyvision</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision vívido</item>
+        <item>Dolby Vision Detalhe escuro</item>
+        <item>Dolby Vision jogo</item>
+        <item>Dolby Vision cineasta</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>china hdr</item>

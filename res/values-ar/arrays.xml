@@ -56,11 +56,12 @@
         <item>هلج مخرج</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>دولبي فيجن مشرق</item>
-        <item>دولبي فيجن داكن</item>
-        <item>لعبة دولبي فيجن</item>
-        <item>صانع أفلام دولبي فيجن</item>
-        <item>دولبي فيجن IQ</item>
+        <item>Dolby Vision واضح</item>
+        <item>Dolby Vision التفاصيل المظلمة</item>
+        <item>Dolby Vision لعبة</item>
+        <item>Dolby Vision مخرج</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>الصين تقرير التنمية البشرية</item>

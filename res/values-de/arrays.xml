@@ -56,10 +56,11 @@
         <item>hlg Filmemacher</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>Dolby Vision hell</item>
-        <item>Dolby Vision dunkel</item>
-        <item>Dolbyvision-Spiel</item>
-        <item>Dolbyvision-Filmemacher</item>
+        <item>Dolby Vision lebendig</item>
+        <item>Dolby Vision Dunkles</item>
+        <item>Dolby Vision Spiel</item>
+        <item>Dolby Vision Filmemacher</item>
+        <item>Dolby Vision energy saving</item>
         <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">

@@ -56,11 +56,12 @@
         <item>HLG Filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>DolbyVision</item>
-        <item>DolbyVision Dark</item>
-        <item>DolbyVision খেলা</item>
-        <item>DolbyVision</item>
-        <item>DolbyVision IQ</item>
+        <item>Dolby Vision জিলিকি থকা</item>
+        <item>Dolby Vision ডাৰ্ক</item>
+        <item>Dolby Vision খেল</item>
+        <item>Dolby Vision ফিল্মমেকাৰ</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>চীন HDR</item>

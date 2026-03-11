@@ -16,32 +16,32 @@
 <resources>
     <string-array name="pq_picture_mode_entries">
         <item>标准</item>
-        <item>生动</item>
+        <item>明亮</item>
         <item>柔软的</item>
         <item>运动</item>
-        <item>电影</item>
+        <item>影院</item>
         <item>用户</item>
     </string-array>
     <string-array name="pq_picture_mode_sdr_entries">
-        <item>生动</item>
+        <item>明亮</item>
         <item>标准</item>
-        <item>电影</item>
+        <item>影院</item>
         <item>运动</item>
         <item>监视器</item>
         <item>游戏</item>
         <item>电影制片人</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10_entries">
-        <item>hdr10 生动</item>
+        <item>hdr10 明亮</item>
         <item>HDR10标准</item>
-        <item>HDR10 电影院</item>
+        <item>HDR10 影院</item>
         <item>hdr10 运动</item>
         <item>hdr10显示器</item>
         <item>hdr10游戏</item>
         <item>hdr10 电影制作人</item>
     </string-array>
     <string-array name="pq_picture_mode_hdr10plus_entries">
-        <item>HDR10+ 生动</item>
+        <item>HDR10+ 明亮</item>
         <item>HDR10+标准</item>
         <item>HDR10+ 影院</item>
         <item>HDR10+ 运动</item>
@@ -49,39 +49,37 @@
         <item>HDR10+ 电影制作者</item>
     </string-array>
     <string-array name="pq_picture_mode_hlg_entries">
-        <item>HLG生动</item>
+        <item>HLG明亮</item>
         <item>HLG标准</item>
-        <item>HLG电影院</item>
+        <item>HLG影院</item>
         <item>HLG体育</item>
         <item>HLG电影制片人</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>杜比视界明亮</item>
-        <item>杜比视界黑暗</item>
-        <item>杜比视界游戏</item>
-        <item>杜比视界电影制片人</item>
-        <item>杜比视界IQ</item>
-    </string-array>
-    <string-array name="pq_picture_mode_cvua_entries">
-        <item>中国人类发展报告</item>
+        <item>Dolby Vision 明亮</item>
+        <item>Dolby Vision 黑暗</item>
+        <item>Dolby Vision 游戏</item>
+        <item>Dolby Vision 电影制片人</item>
+        <item>Dolby Vision 节能</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_color_temperature_entries">
-        <item>凉爽的</item>
+        <item>冷色</item>
         <item>标准</item>
-        <item>温暖的</item>
+        <item>暖色</item>
         <item>用户</item>
     </string-array>
     <string-array name="pq_aspect_ratio_entries">
-        <item>汽车</item>
-        <item>4：3</item>
+        <item>自动</item>
+        <item>4:3</item>
         <item>全景</item>
         <item>全屏</item>
         <item>点对点</item>
     </string-array>
     <string-array name="pq_lcevc_entries">
-        <item>维德2</item>
+        <item>vd2</item>
         <item>vd1+vd2</item>
-        <item>维德1</item>
+        <item>vd1</item>
     </string-array>
     <string-array name="pq_ai_pq_entries">
         <item>离开</item>

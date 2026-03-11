@@ -56,11 +56,12 @@
         <item>hlg filmų kūrėjas</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision šviesus</item>
-        <item>dolbyvision tamsus</item>
-        <item>dolbyvision žaidimas</item>
-        <item>dolbyvision filmų kūrėjas</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision ryškus</item>
+        <item>Dolby Vision Tamsi detalė</item>
+        <item>Dolby Vision žaidimas</item>
+        <item>Dolby Vision filmų kūrėjas</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>Kinijos hdr</item>

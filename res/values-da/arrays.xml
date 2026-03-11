@@ -56,11 +56,12 @@
         <item>hlg filmskaber</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision lys</item>
-        <item>dolbyvision mørk</item>
-        <item>dolbyvision spil</item>
-        <item>dolbyvision filmskaber</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision levende</item>
+        <item>Dolby Vision Mørk detalje</item>
+        <item>Dolby Vision spil</item>
+        <item>Dolby Vision filmskaber</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>kina hdr</item>

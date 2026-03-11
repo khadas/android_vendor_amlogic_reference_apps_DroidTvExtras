@@ -56,11 +56,12 @@
         <item>ຜູ້ສ້າງຮູບເງົາ hlg</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>Dolbyvision ສົດໃສ</item>
-        <item>dolbyvision ຊ້ໍາ</item>
-        <item>ເກມ dolbyvision</item>
-        <item>ຜູ້ສ້າງຮູບເງົາ dolbyvision</item>
-        <item>Dolbyvision IQ</item>
+        <item>Dolby Vision ສົດໃສ</item>
+        <item>Dolby Vision ລາຍລະອຽດຊ້ໍາ</item>
+        <item>Dolby Vision ເກມ</item>
+        <item>Dolby Vision ຜູ້ສ້າງຮູບເງົາ</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>ຈີນ hdr</item>

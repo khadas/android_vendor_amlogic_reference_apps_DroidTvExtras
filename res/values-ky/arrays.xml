@@ -56,11 +56,12 @@
         <item>hlg кинорежиссер</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision жаркыраган</item>
-        <item>dolbyvision караңгы</item>
-        <item>dolbyvision оюну</item>
-        <item>dolbyvision кинорежиссеру</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision жандуу</item>
+        <item>Dolby Vision Кара детал</item>
+        <item>Dolby Vision оюн</item>
+        <item>Dolby Vision кинорежиссер</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>кытай hdr</item>

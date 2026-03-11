@@ -56,11 +56,12 @@
         <item>hlg elokuvantekijä</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision kirkas</item>
-        <item>dolbyvision tumma</item>
-        <item>dolbyvision peli</item>
-        <item>dolbyvision-elokuvantekijä</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision eloisa</item>
+        <item>Dolby Vision Tumma Yksityiskohta</item>
+        <item>Dolby Vision peli</item>
+        <item>Dolby Vision elokuvantekijä</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>kiina hdr</item>

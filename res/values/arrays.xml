@@ -103,12 +103,12 @@
         <item>energy_saving</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision bright</item>
-        <item>dolbyvision dark</item>
-        <item>dolbyvision game</item>
-        <item>dolbyvision filmmaker</item>
-        <item>dolbyvision energy saving</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision bright</item>
+        <item>Dolby Vision dark</item>
+        <item>Dolby Vision game</item>
+        <item>Dolby Vision filmmaker</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entry_values" translatable="false">
         <item>bright</item>

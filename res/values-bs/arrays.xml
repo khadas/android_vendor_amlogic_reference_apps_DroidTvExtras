@@ -56,11 +56,12 @@
         <item>hlg filmmaker</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision bright</item>
-        <item>dolbyvision dark</item>
-        <item>dolbyvision igra</item>
-        <item>dolbyvision filmmaker</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision živopisno</item>
+        <item>Dolby Vision Dark</item>
+        <item>Dolby Vision igra</item>
+        <item>Dolby Vision filmski stvaralac</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>china hdr</item>

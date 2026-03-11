@@ -56,11 +56,12 @@
         <item>Hlg 영화 제작자</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>돌비비전 브라이트</item>
-        <item>돌비비전 다크</item>
-        <item>돌비비전 게임</item>
-        <item>돌비비전 영화제작자</item>
-        <item>돌비비전 IQ</item>
+        <item>Dolby Vision 생생한</item>
+        <item>Dolby Vision 다크 디테일</item>
+        <item>Dolby Vision 게임</item>
+        <item>Dolby Vision 영화제작자</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>중국 hdr</item>

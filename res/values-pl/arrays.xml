@@ -56,11 +56,12 @@
         <item>reżyser filmowy hlg</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision jasny</item>
-        <item>dolbyvision ciemny</item>
-        <item>gra dolbyvision</item>
-        <item>twórca filmów z Dolbyvision</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision żywy</item>
+        <item>Dolby Vision Ciemny szczegół</item>
+        <item>Dolby Vision gra</item>
+        <item>Dolby Vision filmowiec</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>chiny hdr</item>

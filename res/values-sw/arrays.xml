@@ -56,11 +56,12 @@
         <item>hlg mtengenezaji wa filamu</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision mkali</item>
-        <item>dolbyvision giza</item>
-        <item>mchezo wa dolbyvision</item>
-        <item>mtayarishaji filamu wa dolbyvision</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision wazi</item>
+        <item>Dolby Vision Maelezo ya Giza</item>
+        <item>Dolby Vision mchezo</item>
+        <item>Dolby Vision mtayarishaji filamu</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>china HD</item>

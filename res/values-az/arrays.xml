@@ -56,11 +56,12 @@
         <item>hlg kinorejissoru</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision parlaq</item>
-        <item>dolbyvision qaranlıq</item>
-        <item>dolbyvision oyunu</item>
-        <item>dolbyvision kinorejissoru</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision canlı</item>
+        <item>Dolby Vision Qaranlıq detal</item>
+        <item>Dolby Vision oyun</item>
+        <item>Dolby Vision kinorejissor</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>çin hdr</item>

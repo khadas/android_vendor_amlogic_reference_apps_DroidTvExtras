@@ -56,11 +56,12 @@
         <item>អ្នកផលិតខ្សែភាពយន្ត hlg</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>Dolbyvision ភ្លឺ</item>
-        <item>Dolbyvision ងងឹត</item>
-        <item>ហ្គេម dolbyvision</item>
-        <item>ផលិតករភាពយន្ត dolbyvision</item>
-        <item>Dolbyvision IQ</item>
+        <item>Dolby Vision រស់រវើក</item>
+        <item>Dolby Vision ព័ត៌មានលម្អិតងងឹត</item>
+        <item>Dolby Vision ហ្គេម</item>
+        <item>Dolby Vision អ្នកផលិតខ្សែភាពយន្ត</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>ប្រទេសចិន hdr</item>

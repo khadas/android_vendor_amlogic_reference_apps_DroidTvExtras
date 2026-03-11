@@ -56,11 +56,12 @@
         <item>hlg ရုပ်ရှင်ရိုက်ကူးသူ</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision တောက်ပ</item>
-        <item>dolbyvision အမှောင်</item>
-        <item>Error 504 (Server Error)!!1504.That’s an error.There was an error. Please try again later.That’s all we know.</item>
-        <item>dolbyvision ရုပ်ရှင်ရိုက်ကူးသူ</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision ကွက်ကွက်ကွင်းကွင်း</item>
+        <item>Dolby Vision အမှောင်အသေးစိတ်</item>
+        <item>Dolby Vision ဂိမ်း</item>
+        <item>Dolby Vision ရုပ်ရှင်ရိုက်ကူးသူ</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>တရုတ် hdr</item>

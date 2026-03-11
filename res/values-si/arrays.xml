@@ -56,11 +56,12 @@
         <item>hlg සිනමාකරු</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision දීප්තිමත්</item>
-        <item>dolbyvision අඳුරු</item>
-        <item>dolbyvision ක්රීඩාව</item>
-        <item>dolbyvision සිනමාකරු</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision විචිත්රවත්</item>
+        <item>Dolby Vision අඳුරු විස්තර</item>
+        <item>Dolby Vision ක්රීඩාව</item>
+        <item>Dolby Vision සිනමාකරු</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>චීනය hdr</item>

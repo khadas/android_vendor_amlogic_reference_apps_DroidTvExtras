@@ -56,11 +56,12 @@
         <item>hlg кино найруулагч</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision тод</item>
-        <item>dolbyvision харанхуй</item>
-        <item>dolbyvision тоглоом</item>
-        <item>dolbyvision кино найруулагч</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision тод</item>
+        <item>Dolby Vision Харанхуй дэлгэрэнгүй</item>
+        <item>Dolby Vision тоглоом</item>
+        <item>Dolby Vision кино найруулагч</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>хятад hdr</item>

@@ -56,11 +56,12 @@
         <item>hlg फिल्म निर्माता</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision उज्यालो</item>
-        <item>dolbyvision अँध्यारो</item>
-        <item>dolbyvision खेल</item>
-        <item>डल्बीभिजन फिल्म निर्माता</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision जीवन्त</item>
+        <item>Dolby Vision गाढा विवरण</item>
+        <item>Dolby Vision खेल</item>
+        <item>Dolby Vision चलचित्र निर्माता</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>चीन hdr</item>

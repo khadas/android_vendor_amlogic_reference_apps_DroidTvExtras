@@ -56,11 +56,12 @@
         <item>hlg film yapımcısı</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>Dolbyvision parlak</item>
-        <item>Dolbyvision karanlık</item>
-        <item>Dolbyvision oyunu</item>
-        <item>Dolbyvision film yapımcısı</item>
-        <item>Dolbyvision IQ</item>
+        <item>Dolby Vision canlı</item>
+        <item>Dolby Vision Koyu Detay</item>
+        <item>Dolby Vision oyun</item>
+        <item>Dolby Vision film yapımcısı</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>çin hdr</item>

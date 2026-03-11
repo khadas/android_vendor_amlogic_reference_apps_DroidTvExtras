@@ -56,11 +56,12 @@
         <item>HLG فلمساز</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>ڈولبیویژن روشن</item>
-        <item>ڈولبیویژن تاریک</item>
-        <item>ڈولبیویژن گیم</item>
-        <item>ڈولبیویژن فلمساز</item>
-        <item>ڈولبیویژن IQ</item>
+        <item>Dolby Vision وشد</item>
+        <item>Dolby Vision سیاہ تفصیل</item>
+        <item>Dolby Vision کھیل</item>
+        <item>Dolby Vision فلمساز</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>چین ایچ ڈی آر</item>

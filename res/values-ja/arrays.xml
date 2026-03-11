@@ -56,11 +56,12 @@
         <item>HLG映画製作者</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>ドルビービジョンブライト</item>
-        <item>ドルビービジョンダーク</item>
-        <item>ドルビービジョンゲーム</item>
-        <item>ドルビービジョン映画制作者</item>
-        <item>ドルビービジョンIQ</item>
+        <item>Dolby Vision 鮮やかな</item>
+        <item>Dolby Vision ダークディテール</item>
+        <item>Dolby Vision ゲーム</item>
+        <item>Dolby Vision 映画製作者</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>中国HDR</item>

@@ -56,11 +56,12 @@
         <item>cineasta hlg</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision brillant</item>
-        <item>dolbyvision fosc</item>
-        <item>joc dolbyvision</item>
-        <item>cineasta dolbyvision</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision viu</item>
+        <item>Dolby Vision Detall fosc</item>
+        <item>Dolby Vision joc</item>
+        <item>Dolby Vision cineasta</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>xina hdr</item>

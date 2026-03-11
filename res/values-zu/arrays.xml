@@ -56,11 +56,12 @@
         <item>hlg umenzi wefilimu</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>i-dolbyvision ekhanyayo</item>
-        <item>i-dolbyvision emnyama</item>
-        <item>umdlalo we-dolbyvision</item>
-        <item>umenzi wefilimu we-dolbyvision</item>
-        <item>i-dolbyvision IQ</item>
+        <item>Dolby Vision cacile</item>
+        <item>Dolby Vision Imininingwane Emnyama</item>
+        <item>Dolby Vision umdlalo</item>
+        <item>Dolby Vision umenzi wefilimu</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>china hdr</item>

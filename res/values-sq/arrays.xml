@@ -56,11 +56,12 @@
         <item>hlg regjisor</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision i ndritshëm</item>
-        <item>dolbyvision errët</item>
-        <item>lojë dolbyvision</item>
-        <item>regjisor dolbyvision</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision të gjalla</item>
+        <item>Dolby Vision Detaj i errët</item>
+        <item>Dolby Vision lojë</item>
+        <item>Dolby Vision kineast</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>kine hdr</item>

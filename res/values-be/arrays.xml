@@ -56,11 +56,12 @@
         <item>рэжысёр hlg</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision яркая</item>
-        <item>dolbyvision цёмны</item>
-        <item>Гульня dolbyvision</item>
-        <item>рэжысёр Dolbyvision</item>
-        <item>Dolbyvision IQ</item>
+        <item>Dolby Vision яркі</item>
+        <item>Dolby Vision Цёмная дэталь</item>
+        <item>Dolby Vision гульня</item>
+        <item>Dolby Vision рэжысёр</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>Кітай HDR</item>

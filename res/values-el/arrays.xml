@@ -56,11 +56,12 @@
         <item>hlg κινηματογραφιστής</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>dolbyvision φωτεινό</item>
-        <item>dolbyvision σκοτεινό</item>
-        <item>παιχνίδι dolbyvision</item>
-        <item>σκηνοθέτης dolbyvision</item>
-        <item>dolbyvision IQ</item>
+        <item>Dolby Vision ζωηρός</item>
+        <item>Dolby Vision Σκοτεινή λεπτομέρεια</item>
+        <item>Dolby Vision παιχνίδι</item>
+        <item>Dolby Vision κινηματογραφιστής</item>
+        <item>Dolby Vision energy saving</item>
+        <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
         <item>Κίνα hdr</item>

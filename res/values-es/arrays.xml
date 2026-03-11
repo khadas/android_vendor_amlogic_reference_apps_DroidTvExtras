@@ -56,10 +56,11 @@
         <item>cineasta hlg</item>
     </string-array>
     <string-array name="pq_picture_mode_dolbyvision_entries">
-        <item>Dolby Vision brillante</item>
-        <item>Dolby Vision oscuro</item>
-        <item>juego dolbyvision</item>
-        <item>cineasta dolbyvision</item>
+        <item>Dolby Vision vívido</item>
+        <item>Dolby Vision Detalle oscuro</item>
+        <item>Dolby Vision juego</item>
+        <item>Dolby Vision cineasta</item>
+        <item>Dolby Vision energy saving</item>
         <item>Dolby Vision IQ</item>
     </string-array>
     <string-array name="pq_picture_mode_cvua_entries">
