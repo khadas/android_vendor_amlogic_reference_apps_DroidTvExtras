@@ -10,11 +10,7 @@
 
 package com.droidlogic.tv.extras.pqsettings.advanced;
 
-import android.content.Context;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.RemoteException;
-import android.provider.Settings;
 import androidx.preference.SwitchPreference;
 import androidx.preference.SeekBarPreference;
 import androidx.preference.ListPreference;
@@ -22,7 +18,6 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.TwoStatePreference;
 import androidx.preference.PreferenceCategory;
-import android.util.ArrayMap;
 import android.text.TextUtils;
 
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
@@ -31,10 +26,7 @@ import com.droidlogic.tv.extras.pqsettings.PQSettingsManager;
 
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
 
-import java.util.List;
-import java.util.Map;
-import java.util.ArrayList;
-
+import com.droidlogic.app.DroidPqManager;
 
 public class PQAdvancedMEMCFragment extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
     private static final String TAG = "PQAdvancedMEMCFragment";
@@ -43,10 +35,13 @@ public class PQAdvancedMEMCFragment extends SettingsPreferenceFragment implement
     private static final String PQ_PICTURE_ADVANCED_MEMC_CUSTOMIZE_DEJUDDER  = "pq_picture_advanced_memc_customize_dejudder";
     private static final String PQ_PICTURE_ADVANCED_MEMC_CUSTOMIZE_DEBLUR    = "pq_picture_advanced_memc_customize_deblur";
     private static final String PQ_PICTURE_ADVANCED_MEMC_DEMO_SWITCH         = "pq_picture_advanced_memc_demo_switch";
+    private static final String PQ_PICTURE_ADVANCED_MEMC_GAME_LOW_LATENCY_SWITCH         = "pq_picture_advanced_memc_frc_game_mode_switch";
 
+    private ListPreference pictureAdvancedMemcSwitchPref;
+    private TwoStatePreference mMemcDemoSwitchPref;
+    private TwoStatePreference mMemcFrcGameLowLatencySwitchPref;
     private SeekBarPreference PQPictureAdvancedMemcCustomizeDejudderPref;
     private SeekBarPreference PQPictureAdvancedMemcCustomizeDeblurPref;
-    private TwoStatePreference mMemcDemoSwitchPref;
 
     private static final int PQ_PICTURE_ADVANCED_MEMC_CUSTOMIZE_STEP = 1;
 
@@ -71,7 +66,7 @@ public class PQAdvancedMEMCFragment extends SettingsPreferenceFragment implement
             mPQSettingsManager = new PQSettingsManager(getActivity());
         }
 
-        final ListPreference pictureAdvancedMemcSwitchPref = (ListPreference) findPreference(PQ_PICTURE_ADVANCED_MEMC_SWITCH);
+        pictureAdvancedMemcSwitchPref = (ListPreference) findPreference(PQ_PICTURE_ADVANCED_MEMC_SWITCH);
         PQPictureAdvancedMemcCustomizeDejudderPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_MEMC_CUSTOMIZE_DEJUDDER);
         PQPictureAdvancedMemcCustomizeDeblurPref = (SeekBarPreference) findPreference(PQ_PICTURE_ADVANCED_MEMC_CUSTOMIZE_DEBLUR);
 
@@ -96,7 +91,32 @@ public class PQAdvancedMEMCFragment extends SettingsPreferenceFragment implement
         mMemcDemoSwitchPref = (TwoStatePreference) findPreference(PQ_PICTURE_ADVANCED_MEMC_DEMO_SWITCH);
         mMemcDemoSwitchPref.setOnPreferenceChangeListener(this);
         mMemcDemoSwitchPref.setChecked(mPQSettingsManager.getMemcDemoEnabled() >= 1 ? true : false);
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_MEMC_DEMO)) {
+            mMemcDemoSwitchPref.setEnabled(false);
+        }
         updateMemcCustomizeDisplay(mPQSettingsManager.getAdvancedMemcSwitchStatus());
+
+        mMemcFrcGameLowLatencySwitchPref = (TwoStatePreference) findPreference(PQ_PICTURE_ADVANCED_MEMC_GAME_LOW_LATENCY_SWITCH);
+        mMemcFrcGameLowLatencySwitchPref.setOnPreferenceChangeListener(this);
+        mMemcFrcGameLowLatencySwitchPref.setChecked(mPQSettingsManager.getMemcFrcGameEnabled());
+        mMemcFrcGameLowLatencySwitchPref.setEnabled(
+                PQSettingsManager.STATUS_GAME.equals(mPQSettingsManager.getPictureModeStatus()));
+        updatePreferFormMemcFrcGameLowLatency();
+
+        if (!PQSettingsManager.STATUS_GAME.equals(mPQSettingsManager.getPictureModeStatus())
+                && mPQSettingsManager.getMemcFrcGameEnabled()
+                && mPQSettingsManager.getVrr()) {
+            mPQSettingsManager.setVrr(false);
+        }
+    }
+
+    private void updatePreferFormMemcFrcGameLowLatency() {
+        boolean enabledPref = !PQSettingsManager.STATUS_GAME.equals(mPQSettingsManager.getPictureModeStatus())
+                || mPQSettingsManager.getMemcFrcGameEnabled();
+
+            pictureAdvancedMemcSwitchPref.setEnabled(enabledPref);
+            PQPictureAdvancedMemcCustomizeDejudderPref.setEnabled(enabledPref);
+            PQPictureAdvancedMemcCustomizeDeblurPref.setEnabled(enabledPref);
     }
 
     @Override
@@ -108,6 +128,15 @@ public class PQAdvancedMEMCFragment extends SettingsPreferenceFragment implement
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (TextUtils.equals(preference.getKey(), PQ_PICTURE_ADVANCED_MEMC_DEMO_SWITCH)) {
             mPQSettingsManager.setMemcDemoEnabled((boolean) newValue);
+            return true;
+        }
+        if (TextUtils.equals(preference.getKey(), PQ_PICTURE_ADVANCED_MEMC_GAME_LOW_LATENCY_SWITCH)) {
+            logDebug(TAG, false, "game low latency, new value:" + newValue);
+            if (mPQSettingsManager.getVrr()) {
+                mPQSettingsManager.setVrr(false);
+            }
+            mPQSettingsManager.setMemcFrcGameEnabled((boolean) newValue);
+            updatePreferFormMemcFrcGameLowLatency();
             return true;
         }
 

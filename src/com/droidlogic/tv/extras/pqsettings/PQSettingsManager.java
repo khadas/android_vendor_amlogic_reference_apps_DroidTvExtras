@@ -1319,6 +1319,26 @@ public class PQSettingsManager {
         mDroidPqManager.setMemcDeBlurLevel(value, mSave);
     }
 
+    public boolean getMemcFrcGameEnabled() {
+        int FrcGameEnabled = mDroidPqManager.getFrcGameMode();
+        logDebug(TAG, false, "getMemcFrcGameEnabled: " + FrcGameEnabled);
+        return  FrcGameEnabled >= 1;
+    }
+
+    public int setMemcFrcGameEnabled(boolean enable) {
+        int stateValue = enable? 1: 0;
+
+        int ret = mDroidPqManager.setFrcGameMode(stateValue);
+        if (mTvControlManager == null) {
+            mTvControlManager = TvControlManager.getInstance();
+        }
+        if (mTvControlManager != null) {
+            logDebug(TAG, true, "SetHdmiGameMemcMode mTvSourceInput: " + mTvSourceInput);
+            ret = mTvControlManager.SetHdmiGameMemcMode(mTvSourceInput, stateValue);
+        }
+        return ret;
+    }
+
     public int getFilmMakerMode() {
         int filmMaker = mDroidPqManager.getFilmMakerMode();
         logDebug(TAG, false, "getFilmMakerMode: " + filmMaker);
