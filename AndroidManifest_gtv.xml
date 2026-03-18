@@ -231,6 +231,19 @@
             </intent-filter>
         </receiver>
 
+        <provider
+            android:authorities="com.google.android.tv.settings.vendor.sliceprovider"
+            android:name=".tvsource.sliceprovider.TvInputSliceProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.settings.SLICE_SETTINGS"/>
+                <category android:name="android.app.slice.category.SLICE"/>
+            </intent-filter>
+        </provider>
+        <receiver
+            android:name=".tvsource.sliceprovider.broadcastreceiver.TvInputSliceBroadcastReceiver"
+            android:exported="false">
+        </receiver>
     </application>
 
 </manifest>

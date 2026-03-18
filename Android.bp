@@ -102,11 +102,9 @@ android_app {
 
 }
 
-android_app {
-    name: "DroidTvExtrasTwoPanel",
-    enabled: true, // OTT-only products have this tag set to false
-    manifest: "AndroidManifest_gtv.xml",
-	defaults: ["droid_tvextra_go_defaults"],
+java_defaults {
+    name: "DroidTvExtrasTwoPanel_defaults",
+    defaults: ["droid_tvextra_go_defaults"],
     srcs: [
         "src/**/*.java",
         "src/**/I*.aidl",
@@ -148,8 +146,20 @@ android_app {
         "com.droidlogic.tv.extras",
         "droidlogic.tv.software.core",
     ],
-
 }
+
+android_app {
+    name: "DroidTvExtrasTwoPanel",
+    defaults: ["DroidTvExtrasTwoPanel_defaults"],
+    manifest: "AndroidManifest_gtv.xml",
+}
+
+android_app {
+    name: "DroidTvExtrasTwoPanelRef",
+    defaults: ["DroidTvExtrasTwoPanel_defaults"],
+    manifest: "AndroidManifest_gtv_tv_ref.xml",
+}
+
 prebuilt_etc {
     name: "com.droidlogic.tv.extras",
     system_ext_specific: true,
