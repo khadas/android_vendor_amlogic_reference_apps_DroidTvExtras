@@ -168,6 +168,9 @@ public class PictureModeFragment extends SettingsPreferenceFragment
         mAspectRatioPref = (ListPreference) findPreference(PQ_ASPECT_RATIO);
         mAspectRatioPref.setValueIndex(mPQSettingsManager.getAspectRatioStatus());
         mAspectRatioPref.setOnPreferenceChangeListener(this);
+        if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_ASPECT_RATIO)) {
+            mAspectRatioPref.setEnabled(false);
+        }
 
         final ListPreference lcevcPref = (ListPreference) findPreference(PQ_LCEVC);
         lcevcPref.setValueIndex(mPQSettingsManager.getLcevcStatus());
