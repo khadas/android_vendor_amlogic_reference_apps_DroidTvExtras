@@ -29,7 +29,6 @@ import java.lang.reflect.Method;
 public class TimerSuspendReceiver extends BroadcastReceiver {
     private static final String TAG = "TimerSuspendReceiver";
     private static final int INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH = 2;
-    private static final String TV_SEARCHING_STATUS = "vendor.tv.dtv.search.status";
 
     private Context mContext = null;
 
@@ -51,8 +50,8 @@ public class TimerSuspendReceiver extends BroadcastReceiver {
             if (intent.getBooleanExtra(DroidLogicTvUtils.KEY_COMMAND_REQUEST_SUSPEND, false)) {
                 pressPowerKey();
             } else {
-                if (intent.getBooleanExtra(DroidLogicTvUtils.KEY_ENABLE_SUSPEND_TIMEOUT, false)
-                    && SystemProperties.getInt(TV_SEARCHING_STATUS, 0) != 0) {
+                int isSearching = DataProviderManager.getIntValue(mContext, DroidLogicTvUtils.TV_SEARCHING_STATE, 0);
+                if (isSearching != 0) {
                     logDebug(TAG, true, "sleep timeout, but searching is going on");
                     startSleepTimer(1, intent);
                     return;
