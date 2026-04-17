@@ -293,4 +293,8 @@
     <string name="title_lock_input">"PIN lock"</string>
     <string name="summary_lock_input">When enabled, changing to this input requires your device PIN.\n\nTo reset or locate your PIN, go to Settings > Privacy > Device PIN.</string>
 
+    <string name="tv_extra_hdmi1">extraHDMI1</string>
+    <string name="tv_extra_hdmi2">extraHDMI2</string>
+    <string name="tv_dp">DP</string>
+    <string name="tv_type_c">TypeC</string>
 </resources>

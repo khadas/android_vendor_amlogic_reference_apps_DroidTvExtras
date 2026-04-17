@@ -52,6 +52,12 @@ java_import {
    sdk_version: "system_current",
 }
 
+java_import {
+   name: "vendor.amlogic.hardware.hdmi.inputswitch-client-jar",
+   jars: ["fake_libs/vendor.amlogic.hardware.hdmi.inputswitch-client.jar"],
+   sdk_version: "system_current",
+}
+
 android_app {
     name: "DroidTvExtras",
     enabled: true,   // OTT-only products have this tag set to false
@@ -83,6 +89,7 @@ android_app {
         "guava",
         "statslog-tvsettings",
         "TwoPanelSettingsLib",
+		"vendor.amlogic.hardware.hdmi.inputswitch-client-jar",
     ],
 
     libs: [
@@ -130,6 +137,7 @@ java_defaults {
         "guava",
         "statslog-tvsettings",
         "TwoPanelSettingsLib",
+		"vendor.amlogic.hardware.hdmi.inputswitch-client-jar",
     ],
 
     libs: [

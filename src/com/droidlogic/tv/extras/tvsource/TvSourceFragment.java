@@ -32,6 +32,7 @@ import android.media.tv.TvInputInfo;
 import android.media.tv.TvInputManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.RemoteException;
 import android.os.SystemClock;
 import android.os.SystemProperties;
 import android.provider.Settings;
@@ -68,6 +69,7 @@ import android.hardware.hdmi.HdmiSwitchClient;
 import android.hardware.hdmi.HdmiTvClient;
 import android.media.tv.TvInputHardwareInfo;
 
+import vendor.amlogic.hardware.hdmi.inputswitch.HdmiInputSwitchClient;
 
 import com.droidlogic.app.SystemControlManager;
 import static com.droidlogic.tv.extras.util.DroidUtils.logDebug;
@@ -97,6 +99,10 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     private static final String INPUT_HDMI_LOWER = "Hdmi";
     private static final String INPUT_SOURCE_AIRPLAY_KEY = "airplay";
     private static final String INPUT_SOURCE_BT = "BT";
+    private static final String PROP_SWITCH_DEBUG_ENABLE = "persist.vendor.tv.debug.hdmi_switch.enable";
+    private static final String INPUT_SOURCE_SWITCH_HDMI_PREFIX = "switch_hdmi_";
+    private static final int SWITCH_HDMI_PORT_COUNT = 4;
+    private static final String EXTRA_SWITCH_VIRTUAL_SOURCE_KEY = "switch_virtual_source_key";
 
     private static final String KEY_AIRPLAY_PACKAGE_NAME = "com.amlogic.airplay";
 
@@ -237,8 +243,11 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
 
         calculatePreSrcToCurSrc(preference);
         List<TvInputInfo> inputList = mTvInputManager.getTvInputList();
+        String selectedPreferenceKey = sourcePreference.getKey();
+        String selectedInputId = getMappedInputIdForSwitchMode(selectedPreferenceKey, inputList);
+        boolean isSwitchVirtualSource = isSwitchVirtualSource(selectedPreferenceKey);
         for (TvInputInfo input : inputList) {
-            if (sourcePreference.getKey().equals(input.getId())) {
+            if (selectedInputId.equals(input.getId())) {
                 if (isSoundBarModeEnabled) {
                     sendAvrcpPassThroughCmd(mContext, false);
                 }
@@ -272,11 +281,17 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                     intent.setAction(COMMANDACTION);
                     intent.putExtra("from_tv_source", true);
                     intent.putExtra(TvInputInfo.EXTRA_INPUT_ID, input.getId());
+                    if (isSwitchVirtualSource) {
+                        intent.putExtra(EXTRA_SWITCH_VIRTUAL_SOURCE_KEY, selectedPreferenceKey);
+                    }
                     getActivity().sendBroadcast(intent);
                 } else {
                     Intent intent = new Intent(TvInputManager.ACTION_SETUP_INPUTS);
                     intent.putExtra("from_tv_source", true);
                     intent.putExtra(TvInputInfo.EXTRA_INPUT_ID, input.getId());
+                    if (isSwitchVirtualSource) {
+                        intent.putExtra(EXTRA_SWITCH_VIRTUAL_SOURCE_KEY, selectedPreferenceKey);
+                    }
                     if (mStartPackage != null && mStartPackage.equals("com.droidlogic.mboxlauncher")) {
                         getActivity().setResult(RESULT_OK, intent);
                     } else {
@@ -303,6 +318,8 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
             List<Preference> preferenceList = new ArrayList<Preference>();
             List<HdmiDeviceInfo> hdmiList = getHdmiList();
             HdmiDeviceInfo audioSystem = getOrigHdmiDevice(LOGICAL_ADDRESS_AUDIO_SYSTEM, hdmiList);
+            boolean hasAddedSwitchHdmiSources = false;
+            boolean useVirtualSwitchSources = shouldUseVirtualSwitchSources();
 
             boolean isGTV = themedContext.getPackageManager().hasSystemFeature(AMATI_FEATURE);
             if (isGTV) {
@@ -325,6 +342,15 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                 airPlayinputPre.setIcon(R.drawable.air_play);
                 airPlayinputPre.setTitle("AirPlay");
                 preferenceList.add(airPlayinputPre);
+            }
+
+            int hdmiPassthroughCount = 0;
+            for (TvInputInfo input : inputList) {
+                if (input != null
+                        && input.getType() == TvInputInfo.TYPE_HDMI
+                        && input.isPassthroughInput()) {
+                    hdmiPassthroughCount++;
+                }
             }
 
             for (TvInputInfo input : inputList) {
@@ -352,6 +378,15 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                     // there are no devices connected, so we should only care about the parent
                     // sources.
                     continue;
+                }
+                if (needMapSwitchHdmiInput(input, useVirtualSwitchSources)) {
+                    if (!hasAddedSwitchHdmiSources) {
+                        addSwitchHdmiPreferences(themedContext, input, preferenceList);
+                        hasAddedSwitchHdmiSources = true;
+                    }
+                    if (hdmiPassthroughCount <= 1) {
+                        continue;
+                    }
                 }
                 Preference sourcePreference = new Preference(themedContext);
                 sourcePreference.setKey(input.getId());
@@ -426,6 +461,89 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                 sourcePreferenceDtv.setEnabled(isInputEnabled(input));
             }
             preferenceList.add(sourcePreferenceDtv);
+        }
+    }
+
+    private boolean isVirtualSwitchSourceSupported() {
+        // Debug gate: set persist.vendor.tv.debug.hdmi_switch.enable=false to hide virtual switch sources.
+        boolean enabledByDebugProp = SystemProperties.getBoolean(PROP_SWITCH_DEBUG_ENABLE, true);
+        if (enabledByDebugProp) {
+            return true;
+        }
+        return HdmiInputSwitchClient.isSupported();
+    }
+
+    private boolean hasAnySwitchPortConnected() {
+        for (int portIndex = 1; portIndex <= SWITCH_HDMI_PORT_COUNT; portIndex++) {
+            if (isSwitchPortConnected(portIndex)) {
+                return true;
+            }
+        }
+        return SystemProperties.getBoolean(PROP_SWITCH_DEBUG_ENABLE, true);
+    }
+
+    private boolean shouldUseVirtualSwitchSources() {
+        return isVirtualSwitchSourceSupported() && hasAnySwitchPortConnected();
+    }
+
+    private boolean needMapSwitchHdmiInput(TvInputInfo input, boolean useVirtualSwitchSources) {
+        if (!useVirtualSwitchSources || input == null) {
+            return false;
+        }
+        return input.getType() == TvInputInfo.TYPE_HDMI && input.isPassthroughInput();
+    }
+
+    private String getMappedInputIdForSwitchMode(String preferenceKey, List<TvInputInfo> inputList) {
+        boolean useVirtualSwitchSources = shouldUseVirtualSwitchSources();
+        if (!useVirtualSwitchSources || !isSwitchVirtualSource(preferenceKey)) {
+            return preferenceKey;
+        }
+        for (TvInputInfo input : inputList) {
+            if (needMapSwitchHdmiInput(input, true)) {
+                return input.getId();
+            }
+        }
+        return preferenceKey;
+    }
+
+    private boolean isSwitchVirtualSource(String key) {
+        return key != null && key.startsWith(INPUT_SOURCE_SWITCH_HDMI_PREFIX);
+    }
+
+    private void addSwitchHdmiPreferences(Context themedContext, TvInputInfo input, List<Preference> preferenceList) {
+        int[] titleResIds = {
+                R.string.tv_extra_hdmi1,
+                R.string.tv_extra_hdmi2,
+                R.string.tv_dp,
+                R.string.tv_type_c
+        };
+        for (int i = 0; i < SWITCH_HDMI_PORT_COUNT; i++) {
+            int portIndex = i + 1;
+            Preference sourcePreference = new Preference(themedContext);
+            sourcePreference.setKey(INPUT_SOURCE_SWITCH_HDMI_PREFIX + portIndex);
+            sourcePreference.setPersistent(false);
+            sourcePreference.setIcon(getSwitchPortIconRes(portIndex));
+            sourcePreference.setTitle(titleResIds[i]);
+            preferenceList.add(sourcePreference);
+        }
+    }
+
+    private int getSwitchPortIconRes(int portIndex) {
+        return isSwitchPortConnected(portIndex)
+                ? R.drawable.ic_hdmi_connected
+                : R.drawable.ic_hdmi_disconnected;
+    }
+
+    private boolean isSwitchPortConnected(int portIndex) {
+        if (portIndex <= 0 || portIndex > SWITCH_HDMI_PORT_COUNT) {
+            return false;
+        }
+        try {
+            return HdmiInputSwitchClient.getInstance().getPortStatus(portIndex);
+        } catch (RemoteException | RuntimeException e) {
+            logDebug(TAG, true, "getPortStatus failed for port " + portIndex
+                    + ", reason=" + e.getClass().getSimpleName() + ": " + e.getMessage());
+            return false;
         }
     }
 
