@@ -345,6 +345,7 @@ public class TvOptionSettingManager {
     public void setStartupSetting(int type) {
         logDebug(TAG, false, "setStartupSetting = " + type);
         DataProviderManager.putIntValue(mContext, DroidLogicTvUtils.TV_START_UP_ENTER_APP, type);
+        SystemProperties.set("persist.sys.tv.start_up_enter_app", String.valueOf(type));
     }
 
     public void setMenuTime(int type) {
