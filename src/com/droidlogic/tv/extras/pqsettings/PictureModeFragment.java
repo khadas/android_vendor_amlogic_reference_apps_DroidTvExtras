@@ -134,12 +134,9 @@ public class PictureModeFragment extends SettingsPreferenceFragment
         }
 
         final TwoStatePreference pqSdr2HdrPref = (TwoStatePreference) findPreference(PQ_SDR_2_HDR);
-        if (FLAG_PQ_PICTURE_MODE_SDR) {
-            pqSdr2HdrPref.setOnPreferenceChangeListener(this);
-            pqSdr2HdrPref.setChecked(mPQSettingsManager.getSDR2HDR());
-        } else {
-            pqSdr2HdrPref.setEnabled(false);
-        }
+        pqSdr2HdrPref.setOnPreferenceChangeListener(this);
+        pqSdr2HdrPref.setChecked(mPQSettingsManager.getSDR2HDR());
+        pqSdr2HdrPref.setEnabled(mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_SDR2HDR));
 
         logDebug(TAG, true, "curPictureMode:" + curPictureMode
                 + " isTv:" + isTv + " isLiveTv:" + is_from_live_tv);
