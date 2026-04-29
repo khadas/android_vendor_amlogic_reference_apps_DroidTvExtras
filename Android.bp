@@ -137,10 +137,7 @@ java_defaults {
         "droidlogic.tv.software.core",
     ],
 
-    uses_libs: [
-        "droidlogic.software.core",
-        "droidlogic.tv.software.core",
-    ],
+
 
     required: [
         "com.droidlogic.tv.extras",
@@ -152,12 +149,20 @@ android_app {
     name: "DroidTvExtrasTwoPanel",
     defaults: ["DroidTvExtrasTwoPanel_defaults"],
     manifest: "AndroidManifest_gtv.xml",
+    uses_libs: [
+        "droidlogic.software.core",
+        "droidlogic.tv.software.core",
+    ],
 }
 
 android_app {
     name: "DroidTvExtrasTwoPanelRef",
     defaults: ["DroidTvExtrasTwoPanel_defaults"],
     manifest: "AndroidManifest_gtv_tv_ref.xml",
+    uses_libs: [
+        "droidlogic.software.core",
+        "droidlogic.tv.software.core",
+    ],
 }
 
 prebuilt_etc {
