@@ -94,29 +94,19 @@ public class PQAdvancedMEMCFragment extends SettingsPreferenceFragment implement
         if (!mPQSettingsManager.hasPqCaseFunc(DroidPqManager.PqFuncCase.PQ_CASE_FUNC_MEMC_DEMO)) {
             mMemcDemoSwitchPref.setEnabled(false);
         }
-        updateMemcCustomizeDisplay(mPQSettingsManager.getAdvancedMemcSwitchStatus());
 
         mMemcFrcGameLowLatencySwitchPref = (TwoStatePreference) findPreference(PQ_PICTURE_ADVANCED_MEMC_GAME_LOW_LATENCY_SWITCH);
         mMemcFrcGameLowLatencySwitchPref.setOnPreferenceChangeListener(this);
         mMemcFrcGameLowLatencySwitchPref.setChecked(mPQSettingsManager.getMemcFrcGameEnabled());
         mMemcFrcGameLowLatencySwitchPref.setEnabled(
                 PQSettingsManager.STATUS_GAME.equals(mPQSettingsManager.getPictureModeStatus()));
-        updatePreferFormMemcFrcGameLowLatency();
+        update_MEMC_Statue_Customize_Pref();
 
         if (!PQSettingsManager.STATUS_GAME.equals(mPQSettingsManager.getPictureModeStatus())
                 && mPQSettingsManager.getMemcFrcGameEnabled()
                 && mPQSettingsManager.getVrr()) {
             mPQSettingsManager.setVrr(false);
         }
-    }
-
-    private void updatePreferFormMemcFrcGameLowLatency() {
-        boolean enabledPref = !PQSettingsManager.STATUS_GAME.equals(mPQSettingsManager.getPictureModeStatus())
-                || mPQSettingsManager.getMemcFrcGameEnabled();
-
-            pictureAdvancedMemcSwitchPref.setEnabled(enabledPref);
-            PQPictureAdvancedMemcCustomizeDejudderPref.setEnabled(enabledPref);
-            PQPictureAdvancedMemcCustomizeDeblurPref.setEnabled(enabledPref);
     }
 
     @Override
@@ -136,7 +126,7 @@ public class PQAdvancedMEMCFragment extends SettingsPreferenceFragment implement
                 mPQSettingsManager.setVrr(false);
             }
             mPQSettingsManager.setMemcFrcGameEnabled((boolean) newValue);
-            updatePreferFormMemcFrcGameLowLatency();
+            update_MEMC_Statue_Customize_Pref();
             return true;
         }
 
@@ -145,7 +135,7 @@ public class PQAdvancedMEMCFragment extends SettingsPreferenceFragment implement
             case PQ_PICTURE_ADVANCED_MEMC_SWITCH:
                 final int selection = Integer.parseInt((String) newValue);
                 mPQSettingsManager.setAdvancedMemcSwitchStatus(selection);
-                updateMemcCustomizeDisplay(selection);
+                update_MEMC_Statue_Customize_Pref();
                 break;
             case PQ_PICTURE_ADVANCED_MEMC_CUSTOMIZE_DEJUDDER:
                 mPQSettingsManager.setAdvancedMemcCustomizeDejudderStatus((int) newValue);
@@ -164,14 +154,16 @@ public class PQAdvancedMEMCFragment extends SettingsPreferenceFragment implement
         return 0;
     }
 
-    private void updateMemcCustomizeDisplay(int value) {
-        if (4 == value) {
-            PQPictureAdvancedMemcCustomizeDeblurPref.setEnabled(true);
-            PQPictureAdvancedMemcCustomizeDejudderPref.setEnabled(true);
-        } else {
-            PQPictureAdvancedMemcCustomizeDeblurPref.setEnabled(false);
-            PQPictureAdvancedMemcCustomizeDejudderPref.setEnabled(false);
-        }
-    }
+    private void update_MEMC_Statue_Customize_Pref() {
+        boolean isMemcFrcGameLowLatencyEnabled =
+                !PQSettingsManager.STATUS_GAME.equals(mPQSettingsManager.getPictureModeStatus())
+                || mPQSettingsManager.getMemcFrcGameEnabled();
+        boolean isCustomState = mPQSettingsManager.getAdvancedMemcSwitchStatus() == 4;
 
+        pictureAdvancedMemcSwitchPref.setEnabled(isMemcFrcGameLowLatencyEnabled);
+        PQPictureAdvancedMemcCustomizeDejudderPref.setEnabled(
+                isMemcFrcGameLowLatencyEnabled && isCustomState);
+        PQPictureAdvancedMemcCustomizeDeblurPref.setEnabled(
+                isMemcFrcGameLowLatencyEnabled && isCustomState);
+    }
 }
