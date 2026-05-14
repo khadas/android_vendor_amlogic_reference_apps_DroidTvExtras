@@ -29,6 +29,7 @@ public class DisplaySoundActivity extends Activity {
 
     private static final String SYSTEMUI_PACKAGE = "com.android.systemui";
     private static final String DISPATCH_ACTIVITY_AUDIO_OUTPUT = "com.android.systemui.tv.media.TvMediaOutputDialogActivity";
+    private static final String DISPATCH_TV_MEDIA_OUTPUT_DIALOG_ACTION = "com.android.systemui.TV_MEDIA_OUTPUT_DIALOG";
 
     private static final String IntentFilter_PICTURE_DISPATCH = "com.android.tv.dashboard.action.PICTURE_DISPATCH";
     private static final String IntentFilter_SOUND_DISPATCH = "com.android.tv.dashboard.action.SOUND_DISPATCH";
@@ -92,9 +93,15 @@ public class DisplaySoundActivity extends Activity {
         } else if (FOCUS_PREF_SOUND.equals(focusPreferences)) {
             intent.setComponent(new ComponentName(DISPATCH_PACKAGE, DISPATCH_ACTIVITY_AUDIO));
         } else if (FOCUS_PREF_AUDIO_OUTPUT.equals(focusPreferences)) {
-            intent.setComponent(new ComponentName(SYSTEMUI_PACKAGE, DISPATCH_ACTIVITY_AUDIO_OUTPUT));
+            intent.setAction(DISPATCH_TV_MEDIA_OUTPUT_DIALOG_ACTION);
+            intent.addCategory(Intent.CATEGORY_DEFAULT);
         }
-        startActivity(intent);
+
+        try {
+            startActivity(intent);
+        } catch (Exception e) {
+            Log.e(TAG, "startActivityDispatcher error: " + e);
+        }
     }
 
     @Override
