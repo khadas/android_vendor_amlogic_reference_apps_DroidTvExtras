@@ -956,334 +956,334 @@ public class PQSettingsManager {
 
     public int getAdvancedColorCustomizeCyanSaturationStatus() {
         int cyanSaturationStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_SATURATION);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_SATURATION);
         logDebug(TAG, false, "cyanSaturationStatus : " + cyanSaturationStatus);
         return cyanSaturationStatus;
     }
 
     public int getAdvancedColorCustomizeCyanLumaStatus() {
         int cyanLumaStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_LUMA);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_LUMA);
         logDebug(TAG, false, "cyanLumaStatus : " + cyanLumaStatus);
         return cyanLumaStatus;
     }
 
     public int getAdvancedColorCustomizeCyanHueStatus() {
         int cyanHueStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_HUE);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_HUE);
         logDebug(TAG, false, "cyanHueStatus : " + cyanHueStatus);
         return cyanHueStatus;
     }
 
     public int getAdvancedColorCustomizeBlueSaturationStatus() {
         int blueSaturationStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_SATURATION);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_SATURATION);
         logDebug(TAG, false, "blueSaturationStatus : " + blueSaturationStatus);
         return blueSaturationStatus;
     }
 
     public int getAdvancedColorCustomizeBlueLumaStatus() {
         int blueLumStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_LUMA);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_LUMA);
         logDebug(TAG, false, "blueLumStatus : " + blueLumStatus);
         return blueLumStatus;
     }
 
     public int getAdvancedColorCustomizeBlueHueStatus() {
         int blueHueStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_HUE);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_HUE);
         logDebug(TAG, false, "blueHueStatus : " + blueHueStatus);
         return blueHueStatus;
     }
 
     public int getAdvancedColorCustomizeBlueGreenSaturationStatus() {
         int blueGreenSaturationStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION);
         logDebug(TAG, false, "blueGreenSaturationStatus : " + blueGreenSaturationStatus);
         return blueGreenSaturationStatus;
     }
 
     public int getAdvancedColorCustomizeBlueGreenLumaStatus() {
         int blueGreenLumaStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA);
         logDebug(TAG, false, "blueGreenLumaStatus : " + blueGreenLumaStatus);
         return blueGreenLumaStatus;
     }
 
     public int getAdvancedColorCustomizeBlueGreenHueStatus() {
         int blueGreenHueStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_HUE);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_HUE);
         logDebug(TAG, false, "blueGreenHueStatus : " + blueGreenHueStatus);
         return blueGreenHueStatus;
     }
 
     public int getAdvancedColorCustomizeGreenSaturationStatus() {
         int greenSaturationStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION);
         logDebug(TAG, false, "greenSaturationStatus : " + greenSaturationStatus);
         return greenSaturationStatus;
     }
 
     public int getAdvancedColorCustomizeGreenLumaStatus() {
         int greenLumaStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA);
         logDebug(TAG, false, "greenLumaStatus : " + greenLumaStatus);
         return greenLumaStatus;
     }
 
     public int getAdvancedColorCustomizeGreenHueStatus() {
         int greenHueStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_HUE);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_HUE);
         logDebug(TAG, false, "greenHueStatus : " + greenHueStatus);
         return greenHueStatus;
     }
 
     public int getAdvancedColorCustomizeMagentaSaturationStatus() {
         int magentaSaturationStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_SATURATION);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_SATURATION);
         logDebug(TAG, false, "magentaSaturationStatus : " + magentaSaturationStatus);
         return magentaSaturationStatus;
     }
 
     public int getAdvancedColorCustomizeMagentaLumaStatus() {
         int magentaLumaStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_LUMA);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_LUMA);
         logDebug(TAG, false, "magentaLumaStatus : " + magentaLumaStatus);
         return magentaLumaStatus;
     }
 
     public int getAdvancedColorCustomizeMagentaHueStatus() {
         int magentaHueStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_HUE);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_HUE);
         logDebug(TAG, false, "magentaHueStatus : " + magentaHueStatus);
         return magentaHueStatus;
     }
 
     public int getAdvancedColorCustomizeRedSaturationStatus() {
         int redSaturationStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_SATURATION);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_SATURATION);
         logDebug(TAG, false, "redSaturationStatus : " + redSaturationStatus);
         return redSaturationStatus;
     }
 
     public int getAdvancedColorCustomizeRedLumaStatus() {
         int redLumaStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_LUMA);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_LUMA);
         logDebug(TAG, false, "redLumaStatus : " + redLumaStatus);
         return redLumaStatus;
     }
 
     public int getAdvancedColorCustomizeRedHueStatus() {
         int redHueStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_HUE);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_HUE);
         logDebug(TAG, false, "redHueStatus : " + redHueStatus);
         return redHueStatus;
     }
 
     public int getAdvancedColorCustomizeSkinSaturationStatus() {
         int skinSaturationStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_SATURATION);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_SATURATION);
         logDebug(TAG, false, "skinSaturationStatus : " + skinSaturationStatus);
         return skinSaturationStatus;
     }
 
     public int getAdvancedColorCustomizeSkinLumaStatus() {
         int skinLumaStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_LUMA);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_LUMA);
         logDebug(TAG, false, "skinLumaStatus : " + skinLumaStatus);
         return skinLumaStatus;
     }
 
     public int getAdvancedColorCustomizeSkinHueStatus() {
         int skinHueStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_HUE);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_HUE);
         logDebug(TAG, false, "skinHueStatus : " + skinHueStatus);
         return skinHueStatus;
     }
 
     public int getAdvancedColorCustomizeYellowSaturationStatus() {
         int yellowSaturationStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_SATURATION);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_SATURATION);
         logDebug(TAG, false, "yellowSaturationStatus : " + yellowSaturationStatus);
         return yellowSaturationStatus;
     }
 
     public int getAdvancedColorCustomizeYellowLumaStatus() {
         int yellowLumaStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_LUMA);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_LUMA);
         logDebug(TAG, false, "yellowLumaStatus : " + yellowLumaStatus);
         return yellowLumaStatus;
     }
 
     public int getAdvancedColorCustomizeYellowHueStatus() {
         int yellowHueStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_HUE);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_HUE);
         logDebug(TAG, false, "yellowHueStatus : " + yellowHueStatus);
         return yellowHueStatus;
     }
 
     public int getAdvancedColorCustomizeYellowGreenSaturationStatus() {
         int yellowGreenSaturationStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION);
         logDebug(TAG, false, "yellowGreenSaturationStatus : " + yellowGreenSaturationStatus);
         return yellowGreenSaturationStatus;
     }
 
     public int getAdvancedColorCustomizeYellowGreenLumaStatus() {
         int yellowGreenLumaStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA);
         logDebug(TAG, false, "yellowGreenLumaStatus : " + yellowGreenLumaStatus);
         return yellowGreenLumaStatus;
     }
 
     public int getAdvancedColorCustomizeYellowGreenHueStatus() {
         int yellowGreenHueStatus =
-                0;//mDroidPqManager.GetColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_HUE);
+                mDroidPqManager.getColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_HUE);
         logDebug(TAG, false, "yellowGreenHueStatus : " + yellowGreenHueStatus);
         return yellowGreenHueStatus;
     }
 
     public void setAdvancedColorCustomizeBlueSaturationStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeBlueSaturationStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
     }
 
     public void setAdvancedColorCustomizeBlueLumaStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeBlueLumaStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
     }
 
     public void setAdvancedColorCustomizeBlueHueStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeBlueHueStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_BLUE, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
     }
 
     public void setAdvancedColorCustomizeBlueGreenSaturationStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeBlueGreenSaturationStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
     }
 
     public void setAdvancedColorCustomizeBlueGreenLumaStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeBlueGreenLumaStatus: " + step);
-       // mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
     }
 
     public void setAdvancedColorCustomizeBlueGreenHueStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeBlueGreenHueStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_BLUE_GREEN, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
     }
 
     public void setAdvancedColorCustomizeCyanSaturationStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeCyanSaturationStatus: " + step);
-       // mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
+       mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
     }
 
     public void setAdvancedColorCustomizeCyanLumaStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeCyanLumaStatus: " + step);
-       // mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
+       mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
     }
 
     public void setAdvancedColorCustomizeCyanHueStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeCyanHueStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_CYAN, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
     }
 
     public void setAdvancedColorCustomizeGreenSaturationStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeGreenSaturationStatus: " + step);
-       // mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
+       mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
     }
 
     public void setAdvancedColorCustomizeGreenLumaStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeGreenLumaStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
     }
 
     public void setAdvancedColorCustomizeGreenHueStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeGreenHueStatus: " + step);
-       // mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
+       mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_GREEN, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
     }
 
     public void setAdvancedColorCustomizeMagentaSaturationStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeMagentaSaturationStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
     }
 
     public void setAdvancedColorCustomizeMagentaLumaStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeMagentaLumaStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
     }
 
     public void setAdvancedColorCustomizeMagentaHueStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeMagentaHueStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_MAGENTA, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
     }
 
     public void setAdvancedColorCustomizeRedSaturationStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeRedSaturationStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
     }
 
     public void setAdvancedColorCustomizeRedLumaStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeRedLumaStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
     }
 
     public void setAdvancedColorCustomizeRedHueStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeRedHueStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_RED, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
     }
 
     public void setAdvancedColorCustomizeSkinSaturationStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeSkinSaturationStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
     }
 
     public void setAdvancedColorCustomizeSkinLumaStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeSkinLumaStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
     }
 
     public void setAdvancedColorCustomizeSkinHueStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeSkinHueStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_SKIN, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
     }
 
     public void setAdvancedColorCustomizeYellowSaturationStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeYellowSaturationStatus: " + step);
-       // mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
     }
 
     public void setAdvancedColorCustomizeYellowLumaStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeYellowLumaStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
     }
 
     public void setAdvancedColorCustomizeYellowHueStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeYellowHueStatus: " + step);
-        //mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_YELLOW, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
     }
 
     public void setAdvancedColorCustomizeYellowGreenSaturationStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeYellowGreenSaturationStatus: " + step);
-       // mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_SATURATION, step, mSave);
     }
 
     public void setAdvancedColorCustomizeYellowGreenLumaStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeYellowGreenLumaStatus: " + step);
-       // mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
+        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_LUMA, step, mSave);
     }
 
     public void setAdvancedColorCustomizeYellowGreenHueStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeYellowGreenHueStatus: " + step);
-       // mDroidPqManager.SetColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
+       mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
     }
 
     public void ResetAllWhiteBalanceGamma() {
-       // mDroidPqManager.ResetAllWhiteBalanceGamma();
+       mDroidPqManager.resetAllWhiteBalanceGamma();
     }
 
     public void resetAllColorCustomize() {
-        //mDroidPqManager.ResetAllColorCustomize();
+        mDroidPqManager.resetAllColorCustomize();
     }
 
     public int getAdvancedMemcSwitchStatus() {
