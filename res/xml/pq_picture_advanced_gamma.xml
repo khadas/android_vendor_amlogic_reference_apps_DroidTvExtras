@@ -18,11 +18,11 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
         android:title="@string/pq_picture_advanced_gamma">
 
-    <SeekBarPreference
+    <ListPreference
         android:key="pq_picture_advanced_gamma"
         android:persistent="false"
-        android:min="-5"
-        android:max="5"
-        android:title="@string/pq_picture_advanced_gamma" />
-
+        android:entries="@array/pq_picture_advanced_gamma_entries_title"
+        android:entryValues="@array/pq_picture_advanced_gamma_entry_values"
+        android:title="@string/pq_picture_advanced_gamma"
+        android:summary="%s" />
 </PreferenceScreen>

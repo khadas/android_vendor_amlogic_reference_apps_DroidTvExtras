@@ -224,6 +224,20 @@
         <item>1</item>
         <item>2</item>
     </string-array>
+    <string-array name="pq_picture_advanced_gamma_entries_title">
+        <item>1.8</item>
+        <item>2.0</item>
+        <item>2.2</item>
+        <item>2.4</item>
+        <item>BT.1886</item>
+    </string-array>
+    <string-array name="pq_picture_advanced_gamma_entry_values" translatable="false">
+        <item>2</item>
+        <item>4</item>
+        <item>6</item>
+        <item>8</item>
+        <item>12</item>
+    </string-array>
     <string-array name="pq_picture_advanced_dynamic_tone_mapping_entries">
         <item>on</item>
         <item>off</item>

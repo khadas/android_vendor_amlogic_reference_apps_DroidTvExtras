@@ -115,7 +115,6 @@ public class PQSettingsManager {
 
     public static final int PERCENT_INCREASE                        = 1;
     public static final int PERCENT_DECREASE                        = -1;
-    public static final int ADVANCED_GAMMA_FIXED_DIFFERENCE         = -6;
 
     public static final int COLOR_CUSTOMIZE_MAGENTA      = 0;
     public static final int COLOR_CUSTOMIZE_RED          = 1;
@@ -223,6 +222,26 @@ public class PQSettingsManager {
     /******************************
      * Picture UI Func
      *****************************/
+
+    public enum Current_Source_Type {
+        PQ_PICTURE_MODE(0),
+        PQ_PICTURE_MODE_HDR10(1),
+        PQ_PICTURE_MODE_HDR10PLUS(2),
+        PQ_PICTURE_MODE_DOLBYVISION(3),
+        PQ_PICTURE_MODE_HLG(5),
+        PQ_PICTURE_MODE_SDR(6),
+        PQ_PICTURE_MODE_CVUA(10);
+
+        private int val;
+
+        Current_Source_Type(int val) {
+            this.val = val;
+        }
+
+        public int toInt() {
+            return this.val;
+        }
+    }
 
     public String getPictureModeStatus () {
         int pictureModeIndex = mDroidPqManager.getPictureMode();
@@ -618,12 +637,27 @@ public class PQSettingsManager {
     public int getAdvancedGammaStatus() {
         int gamma = mDroidPqManager.getGamma();
         logDebug(TAG, false, "getAdvancedGammaStatus: " + gamma);
-        return gamma + ADVANCED_GAMMA_FIXED_DIFFERENCE;
+        if (gamma == DroidPqManager.gamma_curve.GAMMA_CURVE_DEFAULT.toInt()) {
+            return  DroidPqManager.gamma_curve.GAMMA_CURVE_6.toInt();
+        }
+        return gamma;
     }
 
     public void setAdvancedGammaStatus(int value) {
-        logDebug(TAG, false, "setAdvancedGammaStatus: " + value);
-        mDroidPqManager.setGamma(DroidPqManager.gamma_curve.valueOf(value - ADVANCED_GAMMA_FIXED_DIFFERENCE), 1);
+        mDroidPqManager.setGamma(DroidPqManager.gamma_curve.valueOf(value), mSave);
+    }
+
+    public boolean isGammaInvisible() {
+        return isGammaInvisibleForHdrSourceType() &&
+                mDroidPqManager.getPictureMode() == PQSettingsManager.PIC_FILMMAKER;
+    }
+
+    public boolean isGammaInvisibleForHdrSourceType() {
+        int hdrType = mDroidPqManager.getSourceHdrType();
+        return hdrType == Current_Source_Type.PQ_PICTURE_MODE_SDR.toInt()
+                || hdrType == Current_Source_Type.PQ_PICTURE_MODE_HDR10.toInt()
+                || hdrType == Current_Source_Type.PQ_PICTURE_MODE_HDR10PLUS.toInt()
+                || hdrType == Current_Source_Type.PQ_PICTURE_MODE_HLG.toInt();
     }
 
     public enum RGB_CHANNEL_TYPE {
