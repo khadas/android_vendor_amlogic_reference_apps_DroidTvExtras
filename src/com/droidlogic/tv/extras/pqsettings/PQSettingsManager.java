@@ -705,26 +705,36 @@ public class PQSettingsManager {
         return rGain;
     }
 
+    /**
+     * Set color temperature user parameters (supports any rgb_type)
+     * @param paramType parameter type: R/G/B Gain or R/G/B Post Offset
+     * @param value parameter value
+     */
+    private void applyColorTemperatureUserParam(DroidPqManager.rgb_type paramType, int value) {
+        DroidPqManager.color_temp_mode mode = getColorTempModeByValue(getColorTemperatureStatus());
+        mDroidPqManager.setColorTemperatureUserParam(
+                mode,
+                mSave,
+                paramType,
+                value
+        );
+        logDebug(TAG, true, String.format("Applied %s=%d with mode=%s", paramType.name(), value, mode.name()));
+    }
+
+    private DroidPqManager.color_temp_mode getColorTempModeByValue(int value) {
+        for (DroidPqManager.color_temp_mode mode : DroidPqManager.color_temp_mode.values()) {
+            if (mode.toInt() == value) {
+                return mode;
+            }
+        }
+        logDebug(TAG, true,
+                "Unknown color temp value: " + value + ", fallback to COLOR_TEMP_STANDARD");
+        return DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD;
+    }
+
     public void setAdvancedColorTemperatureRGainStatus(int value) {
         logDebug(TAG, false, "setAdvancedColorTemperatureRGainStatus: " + value);
-        int colorTemp = getColorTemperatureStatus();
-        switch (colorTemp) {
-                case 0:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.R_GAIN, value);
-                    break;
-                case 1:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.R_GAIN, value);
-                    break;
-                case 2:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.R_GAIN, value);
-                    break;
-                case 3:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.R_GAIN, value);
-                    break;
-                default:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.R_GAIN, value);
-                    break;
-        }
+        applyColorTemperatureUserParam(DroidPqManager.rgb_type.R_GAIN, value);
     }
 
     public int getAdvancedColorTemperatureGGainStatus() {
@@ -735,24 +745,7 @@ public class PQSettingsManager {
 
     public void setAdvancedColorTemperatureGGainStatus(int value) {
         logDebug(TAG, false, "setAdvancedColorTemperatureGGainStatus: " + value);
-        int colorTemp = getColorTemperatureStatus();
-        switch (colorTemp) {
-                case 0:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.G_GAIN, value);
-                    break;
-                case 1:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.G_GAIN, value);
-                    break;
-                case 2:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.G_GAIN, value);
-                    break;
-                case 3:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.G_GAIN, value);
-                    break;
-                default:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.G_GAIN, value);
-                    break;
-        }
+        applyColorTemperatureUserParam(DroidPqManager.rgb_type.G_GAIN, value);
     }
 
     public int getAdvancedColorTemperatureBGainStatus() {
@@ -763,24 +756,7 @@ public class PQSettingsManager {
 
     public void setAdvancedColorTemperatureBGainStatus(int value) {
         logDebug(TAG, false, "setAdvancedColorTemperatureBGainStatus: " + value);
-        int colorTemp = getColorTemperatureStatus();
-        switch (colorTemp) {
-                case 0:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.B_GAIN, value);
-                    break;
-                case 1:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.B_GAIN, value);
-                    break;
-                case 2:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.B_GAIN, value);
-                    break;
-                case 3:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.B_GAIN, value);
-                    break;
-                default:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.B_GAIN, value);
-                    break;
-        }
+        applyColorTemperatureUserParam(DroidPqManager.rgb_type.B_GAIN, value);
     }
 
     public int getAdvancedColorTemperatureROffsetStatus() {
@@ -791,24 +767,7 @@ public class PQSettingsManager {
 
     public void setAdvancedColorTemperatureROffsetStatus(int value) {
         logDebug(TAG, false, "setAdvancedColorTemperatureROffsetStatus: " + value);
-        int colorTemp = getColorTemperatureStatus();
-        switch (colorTemp) {
-                case 0:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.R_POST_OFFSET, value);
-                    break;
-                case 1:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.R_POST_OFFSET, value);
-                    break;
-                case 2:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.R_POST_OFFSET, value);
-                    break;
-                case 3:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.R_POST_OFFSET, value);
-                    break;
-                default:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.R_POST_OFFSET, value);
-                    break;
-        }
+        applyColorTemperatureUserParam(DroidPqManager.rgb_type.R_POST_OFFSET, value);
     }
 
     public int getAdvancedColorTemperatureGOffsetStatus() {
@@ -819,24 +778,7 @@ public class PQSettingsManager {
 
     public void setAdvancedColorTemperatureGOffsetStatus(int value) {
         logDebug(TAG, false, "setAdvancedColorTemperatureGOffsetStatus: " + value);
-        int colorTemp = getColorTemperatureStatus();
-        switch (colorTemp) {
-                case 0:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.G_POST_OFFSET, value);
-                    break;
-                case 1:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.G_POST_OFFSET, value);
-                    break;
-                case 2:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.G_POST_OFFSET, value);
-                    break;
-                case 3:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.G_POST_OFFSET, value);
-                    break;
-                default:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.G_POST_OFFSET, value);
-                    break;
-        }
+        applyColorTemperatureUserParam(DroidPqManager.rgb_type.G_POST_OFFSET, value);
     }
 
     public int getAdvancedColorTemperatureBOffsetStatus() {
@@ -847,24 +789,7 @@ public class PQSettingsManager {
 
     public void setAdvancedColorTemperatureBOffsetStatus(int value) {
         logDebug(TAG, false, "setAdvancedColorTemperatureBOffsetStatus: " + value);
-        int colorTemp = getColorTemperatureStatus();
-        switch (colorTemp) {
-                case 0:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.B_POST_OFFSET, value);
-                    break;
-                case 1:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_WARM, 1, DroidPqManager.rgb_type.B_POST_OFFSET, value);
-                    break;
-                case 2:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode. COLOR_TEMP_COLD, 1, DroidPqManager.rgb_type.B_POST_OFFSET, value);
-                    break;
-                case 3:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_USER, 1, DroidPqManager.rgb_type.B_POST_OFFSET, value);
-                    break;
-                default:
-                    mDroidPqManager.setColorTemperatureUserParam(DroidPqManager.color_temp_mode.COLOR_TEMP_STANDARD, 1, DroidPqManager.rgb_type.B_POST_OFFSET, value);
-                    break;
-        }
+        applyColorTemperatureUserParam(DroidPqManager.rgb_type.B_POST_OFFSET, value);
     }
 
     public int getAdvancedDynamicToneMappingStatus() {
@@ -1310,6 +1235,10 @@ public class PQSettingsManager {
     public void setAdvancedColorCustomizeYellowGreenHueStatus(int step) {
         logDebug(TAG, false, "setAdvancedColorCustomizeYellowGreenHueStatus: " + step);
        mDroidPqManager.setColorCustomize(COLOR_CUSTOMIZE_YELLOW_GREEN, COLOR_CUSTOMIZE_TYPE_HUE, step, mSave);
+    }
+
+    public void resetAllRGBOffset() {
+        mDroidPqManager.resetAllRGBOffset();
     }
 
     public void ResetAllWhiteBalanceGamma() {

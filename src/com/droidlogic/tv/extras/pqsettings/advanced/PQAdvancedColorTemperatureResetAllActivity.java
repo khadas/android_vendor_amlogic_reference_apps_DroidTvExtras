@@ -159,12 +159,7 @@ public class PQAdvancedColorTemperatureResetAllActivity extends Activity {
 
         private void performFactoryReset() {
             Log.d(TAG,"performFactoryReset");
-            mPQSettingsManager.setAdvancedColorTemperatureRGainStatus (0);
-            mPQSettingsManager.setAdvancedColorTemperatureGGainStatus (0);
-            mPQSettingsManager.setAdvancedColorTemperatureBGainStatus (0);
-            mPQSettingsManager.setAdvancedColorTemperatureROffsetStatus (0);
-            mPQSettingsManager.setAdvancedColorTemperatureGOffsetStatus (0);
-            mPQSettingsManager.setAdvancedColorTemperatureBOffsetStatus (0);
+            mPQSettingsManager.resetAllRGBOffset();
             getActivity().finish();
         }
     }
