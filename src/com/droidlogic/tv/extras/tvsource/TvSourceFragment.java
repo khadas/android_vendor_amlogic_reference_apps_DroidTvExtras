@@ -103,6 +103,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     private static final String INPUT_SOURCE_SWITCH_HDMI_PREFIX = "switch_hdmi_";
     private static final int SWITCH_HDMI_PORT_COUNT = 4;
     private static final String EXTRA_SWITCH_VIRTUAL_SOURCE_KEY = "switch_virtual_source_key";
+    private static final String INPUT_SOURCE_FREELY_KEY = "freely";
 
     private static final String KEY_AIRPLAY_PACKAGE_NAME = "com.amlogic.airplay";
 
@@ -241,6 +242,22 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
             return true;
         }
 
+        if (sourcePreference.getKey().equals(INPUT_SOURCE_FREELY_KEY)) {
+            if (mFromTvApp) {
+                Intent intent = new Intent();
+                intent.setAction(COMMANDACTION);
+                intent.putExtra("freely", true);
+                intent.putExtra ("launchLocation", "source");
+                getActivity().sendBroadcast(intent);
+            } else {
+                Intent intent = new Intent(TvInputManager.ACTION_SETUP_INPUTS);
+                intent.putExtra("freely", true);
+                intent.putExtra ("launchLocation", "source");
+                getPreferenceManager().getContext().startActivity(intent);
+            }
+            ((Activity)mContext).finish();
+            return true;
+        }
         calculatePreSrcToCurSrc(preference);
         List<TvInputInfo> inputList = mTvInputManager.getTvInputList();
         String selectedPreferenceKey = sourcePreference.getKey();
@@ -351,6 +368,14 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                         && input.isPassthroughInput()) {
                     hdmiPassthroughCount++;
                 }
+            }
+            if (getFreelyInstallStatus()) {
+                Preference freelyPre = new Preference(themedContext);
+                freelyPre.setKey(INPUT_SOURCE_FREELY_KEY);
+                freelyPre.setPersistent(false);
+                freelyPre.setIcon(R.drawable.freely);
+                freelyPre.setTitle("Freely");
+                preferenceList.add(freelyPre);
             }
 
             for (TvInputInfo input : inputList) {
@@ -854,6 +879,14 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
         }, BluetoothProfile.AVRCP_CONTROLLER);
     }
 
+    private boolean getFreelyInstallStatus() {
+        boolean result = false;
+        if (null != mContext) {
+            result = DataProviderManager.getBooleanValue(mContext, "opapp_installed", false);
+        }
+        logDebug(TAG, true, "getFreelyInstallStatus : " + result);
+        return result;
+    }
 
     interface BluetoothCheckCallback {
         void onResult(boolean connected);

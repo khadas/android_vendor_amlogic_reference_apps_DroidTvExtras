@@ -17,8 +17,15 @@
 package com.droidlogic.tv.extras.tvoption;
 
 import android.os.Bundle;
-import android.content.Intent;
+import android.content.ComponentName;
+import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.RemoteException;
 import androidx.preference.Preference;
 import androidx.preference.ListPreference;
 import androidx.preference.PreferenceCategory;
@@ -26,14 +33,17 @@ import androidx.preference.TwoStatePreference;
 import android.os.SystemProperties;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
-import android.content.Context;
 import android.view.View;
 import android.app.AlertDialog;
 import android.widget.TextView;
+import android.widget.Toast;
 import android.view.View.OnClickListener;
 import android.os.PowerManager;
 import android.media.tv.TvInputManager;
 import android.provider.Settings;
+
+import com.android.tv.opapp.IOpAppCallbackListener;
+import com.android.tv.opapp.IOpAppCommandService;
 
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
 import com.droidlogic.tv.extras.SettingsConstant;
@@ -67,6 +77,17 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
     private static final String KEY_HDMI_CEC_CONTROL = "hdmicec";
     private static final String KEY_HDMI_AUDIO_LATENCY = "box_hdmi_audio_latency";
     private static final String KEY_VAD_SWITCH = "key_tv_vad_switch";
+    private static final String KEY_OPAPP_INSTALL = "tv_opapp_install";
+    private static final String KEY_OPAPP_UNINSTALL = "tv_opapp_uninstall";
+    private static final String KEY_OPAPP_SETTING = "tv_opapp_setting";
+
+    private static final String OPAPP_SERVICE_ACTION = "com.android.tv.action.OPAPP_COMMAND_BIND";
+    private static final String OPAPP_SERVICE_PACKAGE = "com.droidlogic.android.tv";
+    private static final String OPAPP_ACTION_INSTALL = "install";
+    private static final String OPAPP_ACTION_UNINSTALL = "uninstall";
+    private static final String OPAPP_ACTION_LAUNCH_SETTING = "opapp_setting_launch";
+    private static final String OPAPP_ACTION_NOTIFY_INSTALL = "start install";
+    private static final String KEY_OPAPP_INSTALLED = "opapp_installed";
 
     private static final String AV_PARENTAL_CONTROLS_ON = "On";
     private static final String AV_PARENTAL_CONTROLS_OFF = "Off";
@@ -81,6 +102,12 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
     private TvOptionSettingManager mTvOptionSettingManager;
     private TvInputManager mTvInputManager;
     private DroidAudioManager mDroidAudioManager = null;
+    private IOpAppCommandService mOpAppService;
+    private ServiceConnection mOpAppServiceConnection;
+    private boolean mOpAppServiceBound;
+    private Preference mOpAppInstallPref;
+    private Preference mOpAppUninstallPref;
+    private Preference mOpAppSettingPref;
 
     public static DroidSettingsModeFragment newInstance() {
         return new DroidSettingsModeFragment();
@@ -97,6 +124,18 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
         if (mTvOptionSettingManager == null) {
             mTvOptionSettingManager = new TvOptionSettingManager(getActivity(), false);
         }
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        bindOpAppService();
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        unbindOpAppService();
     }
 
     @Override
@@ -185,6 +224,12 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
 
         mVadSwitchPref = (TwoStatePreference) findPreference(KEY_VAD_SWITCH);
         mVadSwitchPref.setChecked(mDroidAudioManager.isVadEnabled());
+
+        mOpAppInstallPref = findPreference(KEY_OPAPP_INSTALL);
+        mOpAppUninstallPref = findPreference(KEY_OPAPP_UNINSTALL);
+        mOpAppSettingPref = findPreference(KEY_OPAPP_SETTING);
+        boolean is_from_live_tv = getActivity().getIntent().getIntExtra("from_live_tv", 0) == 1;
+        updateOpAppEnabledState(is_from_live_tv);
     }
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
@@ -203,6 +248,12 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
             startHdmiCec();
         } else if (TextUtils.equals(preference.getKey(), KEY_VAD_SWITCH)) {
             mDroidAudioManager.setVadEnabled(mVadSwitchPref.isChecked());
+        } else if (TextUtils.equals(preference.getKey(), KEY_OPAPP_INSTALL)) {
+            executeOpAppCommand(OPAPP_ACTION_INSTALL);
+        } else if (TextUtils.equals(preference.getKey(), KEY_OPAPP_UNINSTALL)) {
+            executeOpAppCommand(OPAPP_ACTION_UNINSTALL);
+        } else if (TextUtils.equals(preference.getKey(), KEY_OPAPP_SETTING)) {
+             executeOpAppCommand(OPAPP_ACTION_LAUNCH_SETTING);
         }
         return super.onPreferenceTreeClick(preference);
     }
@@ -350,4 +401,121 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
             }
         });
     }*/
+
+    private IOpAppCallbackListener.Stub mOpAppCallback = new IOpAppCallbackListener.Stub() {
+        @Override
+        public void onOpAppCommandResult(String action, boolean success) {
+            new Handler(Looper.getMainLooper()).post(() -> {
+                if (OPAPP_ACTION_INSTALL.equals(action)) {
+                    Toast.makeText(getActivity(),
+                        success ? R.string.tv_opapp_install_success : R.string.tv_opapp_install_failed,
+                        Toast.LENGTH_SHORT).show();
+                    if (success) {
+                        DataProviderManager.putStringValue(getContext(), KEY_OPAPP_INSTALLED, "true");
+                    }
+                } else if (OPAPP_ACTION_UNINSTALL.equals(action)) {
+                    Toast.makeText(getActivity(),
+                        success ? R.string.tv_opapp_uninstall_success : R.string.tv_opapp_uninstall_failed,
+                        Toast.LENGTH_SHORT).show();
+                    if (success) {
+                        DataProviderManager.putStringValue(getContext(), KEY_OPAPP_INSTALLED, "false");
+                    }
+                } else if (OPAPP_ACTION_NOTIFY_INSTALL.equals(action)) {
+                   Toast.makeText(getActivity(), R.string.tv_opapp_install_notify_wait, Toast.LENGTH_SHORT).show();
+                }
+                updateOpAppEnabledState(false);
+            });
+        }
+    };
+
+    private void bindOpAppService() {
+        if (mOpAppServiceBound || mOpAppServiceConnection != null) {
+            return;
+        }
+        mOpAppServiceConnection = new ServiceConnection() {
+            @Override
+            public void onServiceConnected(ComponentName name, IBinder service) {
+                mOpAppService = IOpAppCommandService.Stub.asInterface(service);
+                mOpAppServiceBound = true;
+            }
+
+            @Override
+            public void onServiceDisconnected(ComponentName name) {
+                mOpAppService = null;
+                mOpAppServiceBound = false;
+            }
+        };
+        Intent intent = new Intent(OPAPP_SERVICE_ACTION);
+        intent.setPackage(OPAPP_SERVICE_PACKAGE);
+        boolean bound = getActivity().bindService(intent, mOpAppServiceConnection,
+            Context.BIND_AUTO_CREATE);
+        if (!bound) {
+            logDebug(TAG, false, "Failed to bind OpApp service");
+            mOpAppServiceConnection = null;
+        }
+    }
+
+    private void executeOpAppCommand(String action) {
+        if (!mOpAppServiceBound || mOpAppService == null) {
+            logDebug(TAG, false, "OpApp service not bound");
+            Toast.makeText(getActivity(), R.string.tv_opapp_install_failed,
+                Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            if (OPAPP_ACTION_INSTALL.equals(action)) {
+                mOpAppService.onOpAppInstall(mOpAppCallback);
+            } else if (OPAPP_ACTION_UNINSTALL.equals(action)) {
+                mOpAppService.onOpAppUninstall(mOpAppCallback);
+            } else if (OPAPP_ACTION_LAUNCH_SETTING.equals(action)) {
+                boolean is_from_live_tv = getActivity().getIntent().getIntExtra("from_live_tv", 0) == 1;
+                if (!is_from_live_tv) {
+                    Intent intent = new Intent(TvInputManager.ACTION_SETUP_INPUTS);
+                    intent.putExtra("freely", true);
+                    intent.putExtra ("launchLocation", "setting");
+                    getActivity().startActivity(intent);
+                    getActivity().finish();
+                }
+            }
+        } catch (RemoteException e) {
+            logDebug(TAG, false, "OpApp command failed: " + e.getMessage());
+            Toast.makeText(getActivity(), R.string.tv_opapp_install_failed,
+                Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void updateOpAppEnabledState(boolean isFromLiveTv) {
+        if (mOpAppInstallPref == null || mOpAppUninstallPref == null) {
+            return;
+        }
+        if (isFromLiveTv) {
+            mOpAppInstallPref.setVisible(false);
+            mOpAppUninstallPref.setVisible(false);
+            mOpAppSettingPref.setVisible(false);
+            return;
+        }
+        boolean installed = "true".equals(
+            DataProviderManager.getStringValue(getContext(), KEY_OPAPP_INSTALLED, "false"));
+        mOpAppInstallPref.setEnabled(!installed);
+        mOpAppUninstallPref.setEnabled(installed);
+        mOpAppSettingPref.setVisible(installed);
+    }
+
+    private void unbindOpAppService() {
+        if (mOpAppServiceBound) {
+            try {
+                getActivity().unbindService(mOpAppServiceConnection);
+            } catch (IllegalArgumentException e) {
+                logDebug(TAG, false, "unbindOpAppService: " + e.getMessage());
+            }
+            mOpAppServiceBound = false;
+        }
+        mOpAppService = null;
+        mOpAppServiceConnection = null;
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+    }
 }

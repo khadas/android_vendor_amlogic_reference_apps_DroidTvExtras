@@ -297,4 +297,13 @@
     <string name="tv_extra_hdmi2">extraHDMI2</string>
     <string name="tv_dp">DP</string>
     <string name="tv_type_c">TypeC</string>
+
+    <string name="tv_opapp_install_title">Install OpApp</string>
+    <string name="tv_opapp_uninstall_title">Uninstall OpApp</string>
+    <string name="tv_opapp_setting_title">OpApp Setting</string>
+    <string name="tv_opapp_install_notify_wait">Start OpApp Install, please not press remote</string>
+    <string name="tv_opapp_install_success">OpApp installed successfully</string>
+    <string name="tv_opapp_install_failed">OpApp install failed</string>
+    <string name="tv_opapp_uninstall_success">OpApp uninstalled successfully</string>
+    <string name="tv_opapp_uninstall_failed">OpApp uninstall failed</string>
 </resources>

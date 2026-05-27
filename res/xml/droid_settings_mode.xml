@@ -89,6 +89,18 @@
         android:key="tv_fbc_upgrade"
         android:persistent="false"
         android:title="@string/tv_fbc_upgrade" />
+    <Preference
+        android:key="tv_opapp_install"
+        android:persistent="false"
+        android:title="@string/tv_opapp_install_title" />
+    <Preference
+        android:key="tv_opapp_uninstall"
+        android:persistent="false"
+        android:title="@string/tv_opapp_uninstall_title" />
+    <Preference
+        android:key="tv_opapp_setting"
+        android:persistent="false"
+        android:title="@string/tv_opapp_setting_title" />
     <SwitchPreference
         android:key="key_tv_vad_switch"
         android:persistent="false"
