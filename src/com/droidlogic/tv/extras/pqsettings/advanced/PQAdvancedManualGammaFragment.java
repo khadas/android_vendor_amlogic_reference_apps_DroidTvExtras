@@ -18,20 +18,8 @@ package com.droidlogic.tv.extras.pqsettings.advanced;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
 import androidx.preference.Preference;
 import androidx.preference.SeekBarPreference;
-import androidx.preference.PreferenceCategory;
-import androidx.preference.ListPreference;
-import android.os.SystemProperties;
-import android.text.TextUtils;
-import android.widget.SeekBar;
-import android.widget.SeekBar.OnSeekBarChangeListener;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import android.provider.Settings;
 
 import com.droidlogic.tv.extras.SettingsPreferenceFragment;
 import com.droidlogic.tv.extras.R;
@@ -53,7 +41,7 @@ public class PQAdvancedManualGammaFragment extends SettingsPreferenceFragment im
     private static SeekBarPreference PQPictureAdvancedManualGammaBGainPref;
 
     private static final int PQ_PICTURE_ADVANCED_MANUAL_STEP = 1;
-    private static int PQ_PICTURE_ManualGamma_LEVEL = 0;
+    private static int PQ_PICTURE_MANUAL_GAMMA_LEVEL = 0;
 
     private PQSettingsManager mPQSettingsManager;
 
@@ -66,12 +54,9 @@ public class PQAdvancedManualGammaFragment extends SettingsPreferenceFragment im
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (mPQSettingsManager == null) {
-            mPQSettingsManager = new PQSettingsManager(getActivity());
-        }
-        updateManualGamma(0);
+    public void onResume() {
+        super.onResume();
+        updateManualGamma(PQ_PICTURE_MANUAL_GAMMA_LEVEL);
     }
 
     @Override
@@ -111,7 +96,7 @@ public class PQAdvancedManualGammaFragment extends SettingsPreferenceFragment im
         PQPictureAdvancedManualGammaBGainPref.setMin(-50);
         PQPictureAdvancedManualGammaBGainPref.setMax(50);
 
-        updateManualGamma(0);
+        updateManualGamma(PQ_PICTURE_MANUAL_GAMMA_LEVEL);
         PQPictureAdvancedManualGammaRGainPref.setVisible(true);
         PQPictureAdvancedManualGammaGGainPref.setVisible(true);
         PQPictureAdvancedManualGammaBGainPref.setVisible(true);
@@ -136,27 +121,27 @@ public class PQAdvancedManualGammaFragment extends SettingsPreferenceFragment im
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         switch (preference.getKey()) {
             case PQ_PICTURE_ADVANCED_MANUAL_GAMMA_LEVEL:
-                PQ_PICTURE_ManualGamma_LEVEL = (int)newValue;
-                updateManualGamma(PQ_PICTURE_ManualGamma_LEVEL);
+                PQ_PICTURE_MANUAL_GAMMA_LEVEL = (int)newValue;
+                updateManualGamma(PQ_PICTURE_MANUAL_GAMMA_LEVEL);
                 break;
             case PQ_PICTURE_ADVANCED_MANUAL_GAMMA_RGAIN:
                 mPQSettingsManager.setWhiteBalanceGamma(
                         PQSettingsManager.RGB_CHANNEL_TYPE.RED_CH.getVal(),
-                        PQ_PICTURE_ManualGamma_LEVEL,
+                        PQ_PICTURE_MANUAL_GAMMA_LEVEL,
                         (int)newValue
                         );
                 break;
             case PQ_PICTURE_ADVANCED_MANUAL_GAMMA_GGAIN:
                 mPQSettingsManager.setWhiteBalanceGamma(
                         PQSettingsManager.RGB_CHANNEL_TYPE.GREEN_CH.getVal(),
-                        PQ_PICTURE_ManualGamma_LEVEL,
+                        PQ_PICTURE_MANUAL_GAMMA_LEVEL,
                         (int)newValue
                 );
                 break;
             case PQ_PICTURE_ADVANCED_MANUAL_GAMMA_BGAIN:
                 mPQSettingsManager.setWhiteBalanceGamma(
                         PQSettingsManager.RGB_CHANNEL_TYPE.BLUE_CH.getVal(),
-                        PQ_PICTURE_ManualGamma_LEVEL,
+                        PQ_PICTURE_MANUAL_GAMMA_LEVEL,
                         (int)newValue
                 );
                 break;
