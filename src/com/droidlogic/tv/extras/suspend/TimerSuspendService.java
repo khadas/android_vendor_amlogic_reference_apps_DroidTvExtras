@@ -308,7 +308,7 @@ public class TimerSuspendService extends Service {
         NotificationChannel channel = new NotificationChannel(
                 SUSPEND_NOTIFICATION_CHANNEL_ID,
                 SUSPEND_PROMPT,
-                NotificationManager.IMPORTANCE_DEFAULT
+                NotificationManager.IMPORTANCE_MIN
         );
         NotificationManager manager = getSystemService(NotificationManager.class);
         manager.createNotificationChannel(channel);
