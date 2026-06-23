@@ -466,7 +466,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
 
     private boolean isVirtualSwitchSourceSupported() {
         // Debug gate: set persist.vendor.tv.debug.hdmi_switch.enable=false to hide virtual switch sources.
-        boolean enabledByDebugProp = SystemProperties.getBoolean(PROP_SWITCH_DEBUG_ENABLE, true);
+        boolean enabledByDebugProp = SystemProperties.getBoolean(PROP_SWITCH_DEBUG_ENABLE, false);
         if (enabledByDebugProp) {
             return true;
         }
