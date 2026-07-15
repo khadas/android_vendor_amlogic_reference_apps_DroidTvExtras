@@ -129,6 +129,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     private HdmiTvClient mTvClient;
     private HdmiSwitchClient mSwitchClient;
     private boolean isSoundBarModeEnabled = false;
+    private boolean mIsSwitchBoardConnected = false;
 
     // if Fragment has no nullary constructor, it might throw InstantiationException, so add this constructor.
     // For more details, you can visit http://blog.csdn.net/xplee0576/article/details/43057633 .
@@ -263,8 +264,18 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
         String selectedPreferenceKey = sourcePreference.getKey();
         String selectedInputId = getMappedInputIdForSwitchMode(selectedPreferenceKey, inputList);
         boolean isSwitchVirtualSource = isSwitchVirtualSource(selectedPreferenceKey);
+
         for (TvInputInfo input : inputList) {
             if (selectedInputId.equals(input.getId())) {
+                if (mIsSwitchBoardConnected && input.getType() == TvInputInfo.TYPE_HDMI) {
+                    if (!isSwitchVirtualSource) {
+                        int portId = DroidLogicTvUtils.getPortId(input);
+                        selectedPreferenceKey = INPUT_SOURCE_SWITCH_HDMI_PREFIX + portId;
+                        isSwitchVirtualSource = true;
+                        logDebug(TAG, true, "map physical to virtual: portId=" + portId
+                            + ", key=" + selectedPreferenceKey);
+                    }
+                }
                 if (isSoundBarModeEnabled) {
                     sendAvrcpPassThroughCmd(mContext, false);
                 }
@@ -330,13 +341,13 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
         setPreferenceScreen(screen);
 
         try {
+            mIsSwitchBoardConnected = isSwitchBoardConnected();
             List<TvInputInfo> inputList = mTvInputManager.getTvInputList();
             Collections.sort(inputList, mComparator);
             List<Preference> preferenceList = new ArrayList<Preference>();
             List<HdmiDeviceInfo> hdmiList = getHdmiList();
             HdmiDeviceInfo audioSystem = getOrigHdmiDevice(LOGICAL_ADDRESS_AUDIO_SYSTEM, hdmiList);
             boolean hasAddedSwitchHdmiSources = false;
-            boolean useVirtualSwitchSources = shouldUseVirtualSwitchSources();
 
             boolean isGTV = themedContext.getPackageManager().hasSystemFeature(AMATI_FEATURE);
             if (isGTV) {
@@ -380,6 +391,13 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
 
             for (TvInputInfo input : inputList) {
                 logDebug(TAG, false, "updatePreferenceFragment input " + input + "-->" + input.getType());
+                if (isVirtualSwitchSourceSupported() && input.getType() == TvInputInfo.TYPE_HDMI && input.isPassthroughInput()) {
+                    int portId = DroidLogicTvUtils.getPortId(input);
+                    if (!mIsSwitchBoardConnected && portId > 1) {
+                        logDebug(TAG, false, "Skip virtual switch input since board is disconnected: " + input.getId());
+                        continue;
+                    }
+                }
                 if (input.isHidden(themedContext)) {
                     logDebug(TAG, false, "updatePreferenceFragment this input hidden");
                     continue;
@@ -404,7 +422,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                     // sources.
                     continue;
                 }
-                if (needMapSwitchHdmiInput(input, useVirtualSwitchSources)) {
+                if (needMapSwitchHdmiInput(input, mIsSwitchBoardConnected)) {
                     if (!hasAddedSwitchHdmiSources) {
                         addSwitchHdmiPreferences(themedContext, input, preferenceList);
                         hasAddedSwitchHdmiSources = true;
@@ -416,7 +434,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                 Preference sourcePreference = new Preference(themedContext);
                 sourcePreference.setKey(input.getId());
                 sourcePreference.setPersistent(false);
-                sourcePreference.setIcon(getIcon(input, isInputEnabled(input)));
+                sourcePreference.setIcon(getIcon(input, isInputEnabled(input, hdmiList)));
                 sourcePreference.setTitle(getTitle(themedContext, input, audioSystem, hdmiList));
                 preferenceList.add(sourcePreference);
                 addSpecificDtv(themedContext, input, preferenceList);
@@ -537,13 +555,13 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
 
     private void addSwitchHdmiPreferences(Context themedContext, TvInputInfo input, List<Preference> preferenceList) {
         int[] titleResIds = {
-                R.string.tv_extra_hdmi1,
-                R.string.tv_extra_hdmi2,
+                // R.string.tv_extra_hdmi1,
+                // R.string.tv_extra_hdmi2,
                 R.string.tv_dp,
-                R.string.tv_type_c
+                // R.string.tv_type_c
         };
-        for (int i = 0; i < SWITCH_HDMI_PORT_COUNT; i++) {
-            int portIndex = i + 1;
+        for (int i = 0; i < titleResIds.length; i++) {
+            int portIndex = i + 4; // Port 4 for DP and type-C
             Preference sourcePreference = new Preference(themedContext);
             sourcePreference.setKey(INPUT_SOURCE_SWITCH_HDMI_PREFIX + portIndex);
             sourcePreference.setPersistent(false);
@@ -568,6 +586,18 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
         } catch (RemoteException | RuntimeException e) {
             logDebug(TAG, true, "getPortStatus failed for port " + portIndex
                     + ", reason=" + e.getClass().getSimpleName() + ": " + e.getMessage());
+            return false;
+        }
+    }
+
+    private boolean isSwitchBoardConnected() {
+        if (!isVirtualSwitchSourceSupported()) {
+            return false;
+        }
+        try {
+            return HdmiInputSwitchClient.getInstance().getRawService().getBoardStatus();
+        } catch (RemoteException | RuntimeException e) {
+            logDebug(TAG, true, "getBoardStatus failed, reason=" + e.getClass().getSimpleName() + ": " + e.getMessage());
             return false;
         }
     }
@@ -671,10 +701,29 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     }
 
     private boolean isInputEnabled(TvInputInfo input) {
+        return isInputEnabled(input, null);
+    }
+
+    private boolean isInputEnabled(TvInputInfo input, List<HdmiDeviceInfo> hdmiList) {
         HdmiDeviceInfo hdmiInfo = input.getHdmiDeviceInfo();
         if (hdmiInfo != null && !TextUtils.isEmpty(input.getParentId())) {
             logDebug(TAG, false, "isInputEnabled:  hdmiInfo=" + hdmiInfo);
             return true;
+        }
+
+        if (mIsSwitchBoardConnected && input.getType() == TvInputInfo.TYPE_HDMI) {
+            int portId = DroidLogicTvUtils.getPortId(input);
+            if (hdmiList != null) {
+                for (HdmiDeviceInfo info : hdmiList) {
+                    if (info != null && info.getPortId() == portId) {
+                        logDebug(TAG, true, "isInputEnabled: found connected CEC device on port "
+                            + portId + ": " + info);
+                        return true;
+                    }
+                }
+            }
+            boolean isPortConnected = isSwitchPortConnected(portId);
+            return isPortConnected;
         }
 
         int deviceId = DroidLogicTvUtils.getHardwareDeviceId(input);
