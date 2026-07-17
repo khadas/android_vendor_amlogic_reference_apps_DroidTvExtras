@@ -187,6 +187,12 @@
                 android:label="@string/launcher_settings_app_name"
                 android:exported="true" />
         <activity
+                android:name=".tvoption.HdmiWindowZoomActivity"
+                android:configChanges="keyboard|keyboardHidden|navigation"
+                android:excludeFromRecents="true"
+                android:theme="@style/Theme.Settings.Transparent"
+                android:exported="true" />
+        <activity
                 android:name=".tvsource.sliceprovider.InputLockForwardActivity"
                 android:configChanges="keyboard|keyboardHidden|navigation"
                 android:excludeFromRecents="true"

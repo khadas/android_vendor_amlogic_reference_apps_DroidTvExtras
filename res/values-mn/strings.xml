@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Дохионы дэлгэцийн төлөв</string>
     <string name="tv_static_frame">Статик хүрээ</string>
+    <string name="tv_hdmi_window_zoom">HDMI Цонхны Дэлгэцлэх</string>
+    <string name="tv_hdmi_window_zoom_resize">Цонхны Хэмжээ</string>
+    <string name="tv_hdmi_window_zoom_position">Цонхны Байрлал</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Бүтэн Дэлгэц</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Дээд</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Дунд</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Доод</string>
     <string name="tv_black_screen">Хар дэлгэц</string>
     <string name="tv_blue_screen">Цэнхэр дэлгэц</string>
     <string name="tv_ensure_restore">Сэргээхийг баталгаажуулна уу</string>

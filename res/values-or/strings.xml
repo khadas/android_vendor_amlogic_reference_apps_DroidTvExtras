@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">ନୋସିନାଲ୍ ସ୍କ୍ରିନ୍ ସ୍ଥିତି |</string>
     <string name="tv_static_frame">ଷ୍ଟାଟିକ୍ ଫ୍ରେମ୍ |</string>
+    <string name="tv_hdmi_window_zoom">HDMI ୱିଣ୍ଡୋ ଜୁମ୍</string>
+    <string name="tv_hdmi_window_zoom_resize">ୱିଣ୍ଡୋ ଆକାର ବଦଳାନ୍ତୁ</string>
+    <string name="tv_hdmi_window_zoom_position">ୱିଣ୍ଡୋ ସ୍ଥାନ</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">ପୂର୍ଣ୍ଣ ସ୍କ୍ରିନ୍</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">ଉପର</string>
+    <string name="tv_hdmi_window_zoom_position_middle">ମଧ୍ୟ</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">ତଳ</string>
     <string name="tv_black_screen">କଳା ପରଦା |</string>
     <string name="tv_blue_screen">ବ୍ଲୁ ସ୍କ୍ରିନ୍ |</string>
     <string name="tv_ensure_restore">ପୁନରୁଦ୍ଧାର ନିଶ୍ଚିତ କରନ୍ତୁ |</string>

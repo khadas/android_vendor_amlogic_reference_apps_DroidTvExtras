@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">무신호 화면 상태</string>
     <string name="tv_static_frame">정적 프레임</string>
+    <string name="tv_hdmi_window_zoom">HDMI 윈도우 줌</string>
+    <string name="tv_hdmi_window_zoom_resize">윈도우 크기 변경</string>
+    <string name="tv_hdmi_window_zoom_position">윈도우 위치</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">전체 화면</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">위</string>
+    <string name="tv_hdmi_window_zoom_position_middle">중간</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">아래</string>
     <string name="tv_black_screen">블랙 스크린</string>
     <string name="tv_blue_screen">블루 스크린</string>
     <string name="tv_ensure_restore">복원 보장</string>

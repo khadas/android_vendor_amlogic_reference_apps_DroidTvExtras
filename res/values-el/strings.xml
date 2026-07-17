@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Κατάσταση Οθόνης Nosignal</string>
     <string name="tv_static_frame">Στατικό πλαίσιο</string>
+    <string name="tv_hdmi_window_zoom">Μεγέθυνση παραθύρου HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">Αλλαγή μεγέθους παραθύρου</string>
+    <string name="tv_hdmi_window_zoom_position">Θέση παραθύρου</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Πλήρης οθόνη</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Κορυφή</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Μέσο</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Κάτω</string>
     <string name="tv_black_screen">Μαύρη οθόνη</string>
     <string name="tv_blue_screen">Μπλε οθόνη</string>
     <string name="tv_ensure_restore">Διασφαλίστε την επαναφορά</string>

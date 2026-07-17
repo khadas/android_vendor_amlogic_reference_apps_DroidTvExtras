@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Nosignal තිර තත්ත්වය</string>
     <string name="tv_static_frame">ස්ථිතික රාමුව</string>
+    <string name="tv_hdmi_window_zoom">HDMI කවුළු විශාල කිරීම</string>
+    <string name="tv_hdmi_window_zoom_resize">කවුළුව ප්‍රමාණය වෙනස් කිරීම</string>
+    <string name="tv_hdmi_window_zoom_position">කවුළුව පිහිටීම</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">පූර්ණ තිරය</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">ඉහල</string>
+    <string name="tv_hdmi_window_zoom_position_middle">මැද</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">පහළ</string>
     <string name="tv_black_screen">කළු තිරය</string>
     <string name="tv_blue_screen">නිල් තිරය</string>
     <string name="tv_ensure_restore">යථා තත්ත්වයට පත් කිරීම සහතික කරන්න</string>

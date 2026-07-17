@@ -456,4 +456,24 @@
         <item>Antenna</item>
         <item>Cable</item>
     </string-array>
+    <string-array name="tv_hdmi_window_zoom_resize_entries">
+        <item>@string/tv_hdmi_window_zoom_resize_full_screen</item>
+        <item>@string/tv_hdmi_window_zoom_resize_1_4</item>
+        <item>@string/tv_hdmi_window_zoom_resize_1_8</item>
+    </string-array>
+    <string-array name="tv_hdmi_window_zoom_resize_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="tv_hdmi_window_zoom_position_entries">
+        <item>@string/tv_hdmi_window_zoom_position_top</item>
+        <item>@string/tv_hdmi_window_zoom_position_middle</item>
+        <item>@string/tv_hdmi_window_zoom_position_bottom</item>
+    </string-array>
+    <string-array name="tv_hdmi_window_zoom_position_entry_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
 </resources>

@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Состояние экрана «Нет сигнала»</string>
     <string name="tv_static_frame">Статический кадр</string>
+    <string name="tv_hdmi_window_zoom">Масштаб окна HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">Изменить размер окна</string>
+    <string name="tv_hdmi_window_zoom_position">Положение окна</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Полный экран</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Верх</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Середина</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Низ</string>
     <string name="tv_black_screen">Черный экран</string>
     <string name="tv_blue_screen">Синий экран</string>
     <string name="tv_ensure_restore">Обеспечить восстановление</string>

@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Status Layar Tanpa Sinyal</string>
     <string name="tv_static_frame">Bingkai Statis</string>
+    <string name="tv_hdmi_window_zoom">Perbesar Jendela HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">Ubah Ukuran Jendela</string>
+    <string name="tv_hdmi_window_zoom_position">Posisi Jendela</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Layar Penuh</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Atas</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Tengah</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Bawah</string>
     <string name="tv_black_screen">Layar Hitam</string>
     <string name="tv_blue_screen">Layar Biru</string>
     <string name="tv_ensure_restore">Pastikan pemulihan</string>

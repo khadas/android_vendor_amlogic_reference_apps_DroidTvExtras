@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">無信号画面ステータス</string>
     <string name="tv_static_frame">静的フレーム</string>
+    <string name="tv_hdmi_window_zoom">HDMIウィンドウズーム</string>
+    <string name="tv_hdmi_window_zoom_resize">ウィンドウサイズ変更</string>
+    <string name="tv_hdmi_window_zoom_position">ウィンドウ位置</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">フルスクリーン</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">上</string>
+    <string name="tv_hdmi_window_zoom_position_middle">中</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">下</string>
     <string name="tv_black_screen">黒い画面</string>
     <string name="tv_blue_screen">ブルースクリーン</string>
     <string name="tv_ensure_restore">確実に復元する</string>

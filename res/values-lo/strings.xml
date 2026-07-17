@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">ສະຖານະໜ້າຈໍທີ່ບໍ່ມີສັນຍານ</string>
     <string name="tv_static_frame">ກອບຄົງທີ່</string>
+    <string name="tv_hdmi_window_zoom">ຊູມຫນ້າຕ່າງ HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">ປ່ຽນຂະຫນາດຫນ້າຕ່າງ</string>
+    <string name="tv_hdmi_window_zoom_position">ຕຳແຫນ່ງຫນ້າຕ່າງ</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">ເຕັມຈໍ</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">ເທິງ</string>
+    <string name="tv_hdmi_window_zoom_position_middle">ກາງ</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">ລຸ່ມ</string>
     <string name="tv_black_screen">ຈໍດຳ</string>
     <string name="tv_blue_screen">ຈໍສີຟ້າ</string>
     <string name="tv_ensure_restore">ຮັບປະກັນການຟື້ນຟູ</string>

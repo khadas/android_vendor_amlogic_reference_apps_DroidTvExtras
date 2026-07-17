@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">מצב מסך ללא אות</string>
     <string name="tv_static_frame">מסגרת סטטית</string>
+    <string name="tv_hdmi_window_zoom">זום חלון HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">שינוי גודל חלון</string>
+    <string name="tv_hdmi_window_zoom_position">מיקום חלון</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">מסך מלא</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">עליון</string>
+    <string name="tv_hdmi_window_zoom_position_middle">אמצע</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">תחתון</string>
     <string name="tv_black_screen">מסך שחור</string>
     <string name="tv_blue_screen">מסך כחול</string>
     <string name="tv_ensure_restore">ודא שחזור</string>

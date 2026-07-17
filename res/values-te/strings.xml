@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">నోసిగ్నల్ స్క్రీన్ స్థితి</string>
     <string name="tv_static_frame">స్టాటిక్ ఫ్రేమ్</string>
+    <string name="tv_hdmi_window_zoom">HDMI విండో జూమ్</string>
+    <string name="tv_hdmi_window_zoom_resize">విండో పునఃపరిమాణం</string>
+    <string name="tv_hdmi_window_zoom_position">విండో స్థానం</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">పూర్తి స్క్రీన్</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">పైభాగం</string>
+    <string name="tv_hdmi_window_zoom_position_middle">మధ్య</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">క్రింది భాగం</string>
     <string name="tv_black_screen">బ్లాక్ స్క్రీన్</string>
     <string name="tv_blue_screen">బ్లూ స్క్రీన్</string>
     <string name="tv_ensure_restore">పునరుద్ధరించడాన్ని నిర్ధారించుకోండి</string>

@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">حالة الشاشة Nosignal</string>
     <string name="tv_static_frame">إطار ثابت</string>
+    <string name="tv_hdmi_window_zoom">تكبير ونقص نافذة HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">تغيير حجم النافذة</string>
+    <string name="tv_hdmi_window_zoom_position">موقع النافذة</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">ملء الشاشة</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">أعلى</string>
+    <string name="tv_hdmi_window_zoom_position_middle">المنتصف</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">أسفل</string>
     <string name="tv_black_screen">شاشة سوداء</string>
     <string name="tv_blue_screen">شاشة زرقاء</string>
     <string name="tv_ensure_restore">تأكد من الاستعادة</string>

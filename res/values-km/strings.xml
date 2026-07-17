@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">ស្ថានភាពអេក្រង់គ្មានសញ្ញា</string>
     <string name="tv_static_frame">ស៊ុមឋិតិវន្ត</string>
+    <string name="tv_hdmi_window_zoom">ការពង្រីកផ្ទាំងបង្អួច HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">ការផ្លាស់ប្តូរទំហំផ្ទាំងបង្អួច</string>
+    <string name="tv_hdmi_window_zoom_position">ទីតាំងផ្ទាំងបង្អួច</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">អេក្រង់ពេញ</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">កំពូល</string>
+    <string name="tv_hdmi_window_zoom_position_middle">កណ្តាល</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">ក្រោម</string>
     <string name="tv_black_screen">អេក្រង់ខ្មៅ</string>
     <string name="tv_blue_screen">អេក្រង់ពណ៌ខៀវ</string>
     <string name="tv_ensure_restore">ធានាការស្តារឡើងវិញ</string>

@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">無信號屏幕狀態</string>
     <string name="tv_static_frame">靜態框架</string>
+    <string name="tv_hdmi_window_zoom">HDMI視窗縮放</string>
+    <string name="tv_hdmi_window_zoom_resize">視窗大小</string>
+    <string name="tv_hdmi_window_zoom_position">視窗位置</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">全螢幕</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">頂部</string>
+    <string name="tv_hdmi_window_zoom_position_middle">中間</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">底部</string>
     <string name="tv_black_screen">黑屏</string>
     <string name="tv_blue_screen">藍屏</string>
     <string name="tv_ensure_restore">確保恢復</string>

@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Статус екрана без сигнала</string>
     <string name="tv_static_frame">Статички оквир</string>
+    <string name="tv_hdmi_window_zoom">Увећање прозора HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">Промена величине прозора</string>
+    <string name="tv_hdmi_window_zoom_position">Позиција прозора</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Пун екран</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Горе</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Средина</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Доле</string>
     <string name="tv_black_screen">Црни екран</string>
     <string name="tv_blue_screen">Плави екран</string>
     <string name="tv_ensure_restore">Осигурајте враћање</string>

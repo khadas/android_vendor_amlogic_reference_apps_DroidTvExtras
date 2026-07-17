@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">สถานะหน้าจอ Nosignal</string>
     <string name="tv_static_frame">เฟรมคงที่</string>
+    <string name="tv_hdmi_window_zoom">ซูมหน้าต่าง HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">ปรับขนาดหน้าต่าง</string>
+    <string name="tv_hdmi_window_zoom_position">ตำแหน่งหน้าต่าง</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">เต็มหน้าจอ</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">บน</string>
+    <string name="tv_hdmi_window_zoom_position_middle">กลาง</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">ล่าง</string>
     <string name="tv_black_screen">หน้าจอสีดำ</string>
     <string name="tv_blue_screen">หน้าจอสีน้ำเงิน</string>
     <string name="tv_ensure_restore">ให้แน่ใจว่าการคืนค่า</string>

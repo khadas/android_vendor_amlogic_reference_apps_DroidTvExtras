@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Nosignal Screen Status</string>
     <string name="tv_static_frame">স্ট্যাটিক ফ্রেম</string>
+    <string name="tv_hdmi_window_zoom">এইচডিএমআই উইন্ডো জুম</string>
+    <string name="tv_hdmi_window_zoom_resize">উইন্ডোর আকার পরিবর্তন</string>
+    <string name="tv_hdmi_window_zoom_position">উইন্ডোর অবস্থান</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">পূর্ণ পর্দা</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">১/৪</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">১/৮</string>
+    <string name="tv_hdmi_window_zoom_position_top">উপরে</string>
+    <string name="tv_hdmi_window_zoom_position_middle">মাঝখানে</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">নীচে</string>
     <string name="tv_black_screen">কালো পর্দা</string>
     <string name="tv_blue_screen">নীল পর্দা</string>
     <string name="tv_ensure_restore">পুনরুদ্ধার নিশ্চিত করুন</string>

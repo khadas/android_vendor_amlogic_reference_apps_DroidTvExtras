@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Skjermstatus uten signal</string>
     <string name="tv_static_frame">Statisk ramme</string>
+    <string name="tv_hdmi_window_zoom">HDMI-vindusforstørrelse</string>
+    <string name="tv_hdmi_window_zoom_resize">Endre vindusstørrelse</string>
+    <string name="tv_hdmi_window_zoom_position">Vindusposisjon</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Fullskjerm</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Topp</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Midten</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Bunn</string>
     <string name="tv_black_screen">Svart skjerm</string>
     <string name="tv_blue_screen">Blå skjerm</string>
     <string name="tv_ensure_restore">Sørg for gjenoppretting</string>

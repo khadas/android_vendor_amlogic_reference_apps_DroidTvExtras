@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Trạng thái màn hình không có tín hiệu</string>
     <string name="tv_static_frame">Khung tĩnh</string>
+    <string name="tv_hdmi_window_zoom">Thu phóng cửa sổ HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">Thay đổi kích thước cửa sổ</string>
+    <string name="tv_hdmi_window_zoom_position">Vị trí cửa sổ</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Toàn màn hình</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Trên cùng</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Ở giữa</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Dưới cùng</string>
     <string name="tv_black_screen">Màn hình đen</string>
     <string name="tv_blue_screen">Màn hình xanh</string>
     <string name="tv_ensure_restore">Đảm bảo khôi phục</string>

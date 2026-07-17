@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Statusi i ekranit nosignal</string>
     <string name="tv_static_frame">Kornizë statike</string>
+    <string name="tv_hdmi_window_zoom">Zmadhimi i Dritares HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">Ndryshimi i Madhësisë së Dritares</string>
+    <string name="tv_hdmi_window_zoom_position">Pozicioni i Dritares</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Ekran i Plotë</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Lart</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Mes</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Poshtë</string>
     <string name="tv_black_screen">Ekran i zi</string>
     <string name="tv_blue_screen">Ekrani blu</string>
     <string name="tv_ensure_restore">Sigurohuni që të rivendosni</string>

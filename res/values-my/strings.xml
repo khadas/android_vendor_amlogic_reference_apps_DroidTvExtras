@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Nosignal မျက်နှာပြင်အခြေအနေ</string>
     <string name="tv_static_frame">Static Frame</string>
+    <string name="tv_hdmi_window_zoom">HDMI ဝင်းဒိုးချဲ့ခြင်း</string>
+    <string name="tv_hdmi_window_zoom_resize">ဝင်းဒိုးအရွယ်အစားပြောင်းခြင်း</string>
+    <string name="tv_hdmi_window_zoom_position">ဝင်းဒိုးတည်နေရာ</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">ဖန်သားပြင်အပြည့်</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">၁/၄</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">၁/၈</string>
+    <string name="tv_hdmi_window_zoom_position_top">ထိပ်</string>
+    <string name="tv_hdmi_window_zoom_position_middle">အလယ်</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">အောက်</string>
     <string name="tv_black_screen">အနက်ရောင်စခရင်</string>
     <string name="tv_blue_screen">အပြာရောင်မျက်နှာပြင်</string>
     <string name="tv_ensure_restore">ပြန်လည်ရယူကြောင်းသေချာပါစေ။</string>

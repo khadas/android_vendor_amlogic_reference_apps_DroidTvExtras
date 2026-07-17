@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Isimo Sesikrini Esingenasici</string>
     <string name="tv_static_frame">Uhlaka Olumile</string>
+    <string name="tv_hdmi_window_zoom">HDMI I-Window Zoom</string>
+    <string name="tv_hdmi_window_zoom_resize">Ukushintsha Usayizi Wefasitela</string>
+    <string name="tv_hdmi_window_zoom_position">Indawo Yefasitela</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Isikrini Esigcwele</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Phezulu</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Maphakathi</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Phansi</string>
     <string name="tv_black_screen">Isikrini Esimnyama</string>
     <string name="tv_blue_screen">Isikrini Esiluhlaza</string>
     <string name="tv_ensure_restore">Qinisekisa ukubuyisela</string>

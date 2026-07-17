@@ -88,6 +88,8 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
     private static final String OPAPP_ACTION_LAUNCH_SETTING = "opapp_setting_launch";
     private static final String OPAPP_ACTION_NOTIFY_INSTALL = "start install";
     private static final String KEY_OPAPP_INSTALLED = "opapp_installed";
+    private static final String HDMI_WINDOW_ZOOM = "tv_hdmi_window_zoom";
+    private static final String HDMI_WINDOW_POSITION = "tv_hdmi_window_position";
 
     private static final String AV_PARENTAL_CONTROLS_ON = "On";
     private static final String AV_PARENTAL_CONTROLS_OFF = "Off";
@@ -163,6 +165,8 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
         }
 
         final Preference hdmiSwitch = (Preference) findPreference(HDMI_SWITCH);
+        final ListPreference hdmiWindowZoom = (ListPreference) findPreference(HDMI_WINDOW_ZOOM);
+        final ListPreference hdmiWindowPosition = (ListPreference) findPreference(HDMI_WINDOW_POSITION);
         final Preference avParentalControls = (Preference) findPreference(AV_PARENTAL_CONTROLS);
         int deviceId = DataProviderManager.getIntValue(getContext(),
                 DroidLogicTvUtils.TV_CURRENT_DEVICE_ID, 0);
@@ -176,6 +180,8 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
         }
         if (deviceId < DroidLogicTvUtils.DEVICE_ID_HDMI1 || deviceId > DroidLogicTvUtils.DEVICE_ID_HDMI4) {
             hdmiSwitch.setVisible(false);
+            hdmiWindowZoom.setVisible(false);
+            hdmiWindowPosition.setVisible(false);
         }
         if (isParentControlEnabled) {
             avParentalControls.setSummary(AV_PARENTAL_CONTROLS_ON);
@@ -224,6 +230,11 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
 
         mVadSwitchPref = (TwoStatePreference) findPreference(KEY_VAD_SWITCH);
         mVadSwitchPref.setChecked(mDroidAudioManager.isVadEnabled());
+
+        hdmiWindowZoom.setValueIndex(0);
+        hdmiWindowZoom.setOnPreferenceChangeListener(this);
+        hdmiWindowPosition.setValueIndex(1);
+        hdmiWindowPosition.setOnPreferenceChangeListener(this);
 
         mOpAppInstallPref = findPreference(KEY_OPAPP_INSTALL);
         mOpAppUninstallPref = findPreference(KEY_OPAPP_UNINSTALL);
@@ -303,6 +314,42 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
             mTvOptionSettingManager.setNoSignalSleepTime(selection);
         } else if (TextUtils.equals(preference.getKey(), DAYLIGHT_SAVING_TIME)) {
             mTvOptionSettingManager.setDaylightSavingTime(selection);
+        } else if (TextUtils.equals(preference.getKey(), HDMI_WINDOW_ZOOM)) {
+            String action;
+            switch (selection) {
+                case 0:
+                    action = "action.hdmizoom.10";
+                    break;
+                case 1:
+                    action = "action.hdmizoom.4";
+                    break;
+                case 2:
+                    action = "action.hdmizoom.8";
+                    break;
+                default:
+                    action = "action.hdmizoom.10";
+                    break;
+            }
+            Intent intent = new Intent(action);
+            getActivity().sendBroadcast(intent);
+        } else if (TextUtils.equals(preference.getKey(), HDMI_WINDOW_POSITION)) {
+            String action;
+            switch (selection) {
+                case 0:
+                    action = "action.hdmiposition.top";
+                    break;
+                case 1:
+                    action = "action.hdmiposition.middle";
+                    break;
+                case 2:
+                    action = "action.hdmiposition.bottom";
+                    break;
+                default:
+                    action = "action.hdmiposition.middle";
+                    break;
+            }
+            Intent intent = new Intent(action);
+            getActivity().sendBroadcast(intent);
         }
         return true;
     }

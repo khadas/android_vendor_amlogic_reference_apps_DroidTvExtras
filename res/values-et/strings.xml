@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Signaalita ekraani olek</string>
     <string name="tv_static_frame">Staatiline raam</string>
+    <string name="tv_hdmi_window_zoom">HDMI akna suurendamine</string>
+    <string name="tv_hdmi_window_zoom_resize">Akna suuruse muutmine</string>
+    <string name="tv_hdmi_window_zoom_position">Akna asukoht</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Täisekraan</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Ülemine</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Keskmine</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Alumine</string>
     <string name="tv_black_screen">Must ekraan</string>
     <string name="tv_blue_screen">Sinine ekraan</string>
     <string name="tv_ensure_restore">Tagada taastamine</string>

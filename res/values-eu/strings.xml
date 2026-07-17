@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Nosignal pantailaren egoera</string>
     <string name="tv_static_frame">Marko Estatikoa</string>
+    <string name="tv_hdmi_window_zoom">HDMI Leiho Zooma</string>
+    <string name="tv_hdmi_window_zoom_resize">Leihoaren Tamaina Aldatu</string>
+    <string name="tv_hdmi_window_zoom_position">Leihoaren Kokapena</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Pantaila Osoa</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Goiko</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Erdiko</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Beheko</string>
     <string name="tv_black_screen">Pantaila Beltza</string>
     <string name="tv_blue_screen">Pantaila Urdina</string>
     <string name="tv_ensure_restore">Berreskuratzea ziurtatu</string>

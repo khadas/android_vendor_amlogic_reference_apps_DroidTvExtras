@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Носигнал экранынын абалы</string>
     <string name="tv_static_frame">Статикалык кадр</string>
+    <string name="tv_hdmi_window_zoom">HDMI терезе зумы</string>
+    <string name="tv_hdmi_window_zoom_resize">Терезе өлшемін өзгерту</string>
+    <string name="tv_hdmi_window_zoom_position">Терезе орны</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Толық экран</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Үсті</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Ортасы</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Асты</string>
     <string name="tv_black_screen">Кара экран</string>
     <string name="tv_blue_screen">Көк экран</string>
     <string name="tv_ensure_restore">Калыбына келтирүүнү камсыз кылуу</string>

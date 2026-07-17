@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Geen sein-skermstatus</string>
     <string name="tv_static_frame">Statiese raam</string>
+    <string name="tv_hdmi_window_zoom">HDMI venster-zoom</string>
+    <string name="tv_hdmi_window_zoom_resize">Venster-grootte verander</string>
+    <string name="tv_hdmi_window_zoom_position">Venster-posisie</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Volskerm</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Bovendie</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Middel</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Onderdie</string>
     <string name="tv_black_screen">Swart skerm</string>
     <string name="tv_blue_screen">Blou skerm</string>
     <string name="tv_ensure_restore">Verseker herstel</string>

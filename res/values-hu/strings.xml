@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Nincs jel képernyő állapota</string>
     <string name="tv_static_frame">Statikus keret</string>
+    <string name="tv_hdmi_window_zoom">HDMI ablak nagyítása</string>
+    <string name="tv_hdmi_window_zoom_resize">Ablakméret módosítása</string>
+    <string name="tv_hdmi_window_zoom_position">Ablakpozíció</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Teljes képernyő</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Felső</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Középső</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Alsó</string>
     <string name="tv_black_screen">Fekete képernyő</string>
     <string name="tv_blue_screen">Kék képernyő</string>
     <string name="tv_ensure_restore">Biztosítsa a visszaállítást</string>

@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">நோசிக்னல் திரையின் நிலை</string>
     <string name="tv_static_frame">நிலையான சட்டகம்</string>
+    <string name="tv_hdmi_window_zoom">HDMI ஜன்னல் பெரிதாக்குதல்</string>
+    <string name="tv_hdmi_window_zoom_resize">ஜன்னல் அளவு மாற்று</string>
+    <string name="tv_hdmi_window_zoom_position">ஜன்னல் நிலை</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">முழு திரை</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">மேல்புறம்</string>
+    <string name="tv_hdmi_window_zoom_position_middle">நடுப்பகுதி</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">கீழ்ப்பகுதி</string>
     <string name="tv_black_screen">கருப்பு திரை</string>
     <string name="tv_blue_screen">நீல திரை</string>
     <string name="tv_ensure_restore">மீட்டெடுப்பதை உறுதி செய்யவும்</string>

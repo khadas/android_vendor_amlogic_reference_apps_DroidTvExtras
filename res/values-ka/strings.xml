@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">სასიგნალო ეკრანის სტატუსი</string>
     <string name="tv_static_frame">სტატიკური ჩარჩო</string>
+    <string name="tv_hdmi_window_zoom">HDMI ფანჯრის ზუმი</string>
+    <string name="tv_hdmi_window_zoom_resize">ფანჯრის ზომის შეცვლა</string>
+    <string name="tv_hdmi_window_zoom_position">ფანჯრის მდებარეობა</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">სრული ეკრანი</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">ზედა</string>
+    <string name="tv_hdmi_window_zoom_position_middle">შუა</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">ქვედა</string>
     <string name="tv_black_screen">შავი ეკრანი</string>
     <string name="tv_blue_screen">ლურჯი ეკრანი</string>
     <string name="tv_ensure_restore">უზრუნველყოს აღდგენა</string>

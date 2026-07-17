@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Kein Signal-Bildschirmstatus</string>
     <string name="tv_static_frame">Statischer Rahmen</string>
+    <string name="tv_hdmi_window_zoom">HDMI-Fensterzoomen</string>
+    <string name="tv_hdmi_window_zoom_resize">Fenstergröße ändern</string>
+    <string name="tv_hdmi_window_zoom_position">Fensterposition</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Vollbild</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Oben</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Mitte</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Unten</string>
     <string name="tv_black_screen">Schwarzer Bildschirm</string>
     <string name="tv_blue_screen">Blauer Bildschirm</string>
     <string name="tv_ensure_restore">Stellen Sie die Wiederherstellung sicher</string>

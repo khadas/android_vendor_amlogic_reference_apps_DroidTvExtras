@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">नोसिग्नल स्क्रिन स्थिति</string>
     <string name="tv_static_frame">स्थिर फ्रेम</string>
+    <string name="tv_hdmi_window_zoom">HDMI विंडो जुम</string>
+    <string name="tv_hdmi_window_zoom_resize">विंडो आकार बदल्नुहोस्</string>
+    <string name="tv_hdmi_window_zoom_position">विंडो स्थिति</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">पूर्ण स्क्रिन</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">१/४</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">१/८</string>
+    <string name="tv_hdmi_window_zoom_position_top">माथि</string>
+    <string name="tv_hdmi_window_zoom_position_middle">बीच</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">तल</string>
     <string name="tv_black_screen">कालो स्क्रिन</string>
     <string name="tv_blue_screen">निलो स्क्रिन</string>
     <string name="tv_ensure_restore">पुनर्स्थापना सुनिश्चित गर्नुहोस्</string>

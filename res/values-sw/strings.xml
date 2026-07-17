@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Hali ya Skrini ya Nosignal</string>
     <string name="tv_static_frame">Fremu Tuli</string>
+    <string name="tv_hdmi_window_zoom">HDMI Kufungua Dirisha</string>
+    <string name="tv_hdmi_window_zoom_resize">Kubadilisha Ukubwa wa Dirisha</string>
+    <string name="tv_hdmi_window_zoom_position">Mahali pa Dirisha</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Skrini Kamili</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Juu</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Katikati</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Chini</string>
     <string name="tv_black_screen">Skrini Nyeusi</string>
     <string name="tv_blue_screen">Skrini ya Bluu</string>
     <string name="tv_ensure_restore">Hakikisha kurejesha</string>

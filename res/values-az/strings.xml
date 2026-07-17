@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Nosignal Ekran Vəziyyəti</string>
     <string name="tv_static_frame">Statik çərçivə</string>
+    <string name="tv_hdmi_window_zoom">HDMI Pəncərə Yaxınlaşdırma</string>
+    <string name="tv_hdmi_window_zoom_resize">Pəncərə Ölçüsünü Dəyişdir</string>
+    <string name="tv_hdmi_window_zoom_position">Pəncərə Yeri</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Tam Ekran</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Yuxarı</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Orta</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Aşağı</string>
     <string name="tv_black_screen">Qara Ekran</string>
     <string name="tv_blue_screen">Mavi ekran</string>
     <string name="tv_ensure_restore">bərpasını təmin edin</string>

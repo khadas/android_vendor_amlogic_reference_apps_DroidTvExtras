@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Stare ecran fără semnal</string>
     <string name="tv_static_frame">Cadru Static</string>
+    <string name="tv_hdmi_window_zoom">Zoom fereastră HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">Redimensionare fereastră</string>
+    <string name="tv_hdmi_window_zoom_position">Poziție fereastră</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Ecran complet</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Sus</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Mijloc</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Jos</string>
     <string name="tv_black_screen">Ecran negru</string>
     <string name="tv_blue_screen">Ecran albastru</string>
     <string name="tv_ensure_restore">Asigurați restaurarea</string>

@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Nosignal skjástaða</string>
     <string name="tv_static_frame">Static Frame</string>
+    <string name="tv_hdmi_window_zoom">HDMI gluggazúm</string>
+    <string name="tv_hdmi_window_zoom_resize">Breyta gluggastærð</string>
+    <string name="tv_hdmi_window_zoom_position">Gluggastilling</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Heilskjár</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Efst</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Miðju</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Neðst</string>
     <string name="tv_black_screen">Svartur skjár</string>
     <string name="tv_blue_screen">Blár skjár</string>
     <string name="tv_ensure_restore">Tryggja endurheimt</string>

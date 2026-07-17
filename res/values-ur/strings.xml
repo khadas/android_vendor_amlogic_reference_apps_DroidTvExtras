@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">نوزائیدہ اسکرین کی حیثیت</string>
     <string name="tv_static_frame">جامد فریم</string>
+    <string name="tv_hdmi_window_zoom">ایچ ڈی ایم آئی ونڈو زوم</string>
+    <string name="tv_hdmi_window_zoom_resize">ونڈو کا سائز تبدیل کریں</string>
+    <string name="tv_hdmi_window_zoom_position">ونڈو کی پوزیشن</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">فل سکرین</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">اوپر</string>
+    <string name="tv_hdmi_window_zoom_position_middle">درمیان</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">نیچے</string>
     <string name="tv_black_screen">بلیک اسکرین</string>
     <string name="tv_blue_screen">بلیو اسکرین</string>
     <string name="tv_ensure_restore">بحالی کو یقینی بنائیں</string>

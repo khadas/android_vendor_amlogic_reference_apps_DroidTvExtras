@@ -70,6 +70,20 @@
         android:fragment="com.droidlogic.tv.extras.tvoption.NoSignalScreenStatusFragment"
         android:key="tv_nosignal_screen_status"
         android:title="@string/tv_nosignal_screen_status" />
+    <ListPreference
+        android:key="tv_hdmi_window_zoom"
+        android:persistent="false"
+        android:entries="@array/tv_hdmi_window_zoom_resize_entries"
+        android:entryValues="@array/tv_hdmi_window_zoom_resize_entry_values"
+        android:title="@string/tv_hdmi_window_zoom_resize"
+        android:summary="%s" />
+    <ListPreference
+        android:key="tv_hdmi_window_position"
+        android:persistent="false"
+        android:entries="@array/tv_hdmi_window_zoom_position_entries"
+        android:entryValues="@array/tv_hdmi_window_zoom_position_entry_values"
+        android:title="@string/tv_hdmi_window_zoom_position"
+        android:summary="%s" />
     <Preference
         android:key="hdmicec"
         android:title="@string/system_cec"

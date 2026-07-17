@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">وضعیت صفحه نمایش سیگنال</string>
     <string name="tv_static_frame">قاب استاتیک</string>
+    <string name="tv_hdmi_window_zoom">بزرگ‌نمایی پنجره HDMI</string>
+    <string name="tv_hdmi_window_zoom_resize">تغییر اندازه پنجره</string>
+    <string name="tv_hdmi_window_zoom_position">موقعیت پنجره</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">تمام‌صفحه</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">۱/۴</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">۱/۸</string>
+    <string name="tv_hdmi_window_zoom_position_top">بالا</string>
+    <string name="tv_hdmi_window_zoom_position_middle">وسط</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">پایین</string>
     <string name="tv_black_screen">صفحه سیاه</string>
     <string name="tv_blue_screen">صفحه آبی</string>
     <string name="tv_ensure_restore">از بازیابی اطمینان حاصل کنید</string>

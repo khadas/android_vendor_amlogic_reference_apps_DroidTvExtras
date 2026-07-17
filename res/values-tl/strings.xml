@@ -228,6 +228,15 @@
     <string name="tv_hdmi4_switch">HDMI4</string>
     <string name="tv_nosignal_screen_status">Katayuan ng Nosignal Screen</string>
     <string name="tv_static_frame">Static na Frame</string>
+    <string name="tv_hdmi_window_zoom">HDMI Window Zoom</string>
+    <string name="tv_hdmi_window_zoom_resize">Palitan ang Sukat ng Window</string>
+    <string name="tv_hdmi_window_zoom_position">Posisyon ng Window</string>
+    <string name="tv_hdmi_window_zoom_resize_full_screen">Full Screen</string>
+    <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
+    <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_position_top">Itaas</string>
+    <string name="tv_hdmi_window_zoom_position_middle">Gitna</string>
+    <string name="tv_hdmi_window_zoom_position_bottom">Ibaba</string>
     <string name="tv_black_screen">Itim na Screen</string>
     <string name="tv_blue_screen">Asul na Screen</string>
     <string name="tv_ensure_restore">Tiyaking ibalik</string>
