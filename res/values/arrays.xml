@@ -334,13 +334,11 @@
     </string-array>
     <string-array name="pq_picture_advanced_sr_entries">
         <item>off</item>
-        <item>standard</item>
-        <item>enhance</item>
+        <item>on</item>
     </string-array>
     <string-array name="pq_picture_advanced_sr_entry_values" translatable="false">
         <item>0</item>
         <item>1</item>
-        <item>2</item>
     </string-array>
     <string-array name="pq_picture_advanced_deblock_entries">
         <item>off</item>
