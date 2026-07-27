@@ -62,6 +62,7 @@ public class TvOptionSettingManager {
     public static final int DEFAULT_MENU_TIME = DroidLogicTvUtils.DEFAULT_MENU_TIME;
     public static final String KEY_NO_SIGNAL_TIMEOUT = DroidLogicTvUtils.KEY_NO_SIGNAL_TIMEOUT;
     public static final String AUDIO_LATENCY = "vendor.media.dtv.passthrough.latencyms";
+    public static final String HDMI_EXTENSION = "vendor.tv.hdmi.port.extension.en";
 
     public static final String STRING_NAME = "name";
     public static final String STRING_STATUS = "status";
@@ -281,6 +282,11 @@ public class TvOptionSettingManager {
     }
 
     public int getNumOfHdmi() {
+        int hdmi_ext = mSystemControlManager.getPropertyInt(HDMI_EXTENSION, 0);
+        logDebug(TAG, false, "hdmi_ext = " + hdmi_ext);
+        if (hdmi_ext == 1) {
+            return 1;   //ignore the extension ports
+        }
         TvInputManager inputManager = (TvInputManager) mContext.getSystemService(Context.TV_INPUT_SERVICE);
         List<TvInputInfo> inputs = inputManager.getTvInputList();
         int num_hdmi = 0;
@@ -295,6 +301,11 @@ public class TvOptionSettingManager {
     }
 
     public int GetRelativeSourceInput() {
+        int hdmi_ext = mSystemControlManager.getPropertyInt(HDMI_EXTENSION, 0);
+        logDebug(TAG, false, "hdmi_ext = " + hdmi_ext);
+        if (hdmi_ext == 1) {
+            return 0;   //ignore the extension ports
+        }
         int result = -1;
         //hdmi1~hdmi4 5~8 TvControlManager.SourceInput.HDMI1~TvControlManager.SourceInput.HDMI4
         result = mTvControlManager.GetCurrentSourceInput() - TvControlManager.SourceInput.HDMI1.toInt();
