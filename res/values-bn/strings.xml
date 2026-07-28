@@ -234,6 +234,8 @@
     <string name="tv_hdmi_window_zoom_resize_full_screen">পূর্ণ পর্দা</string>
     <string name="tv_hdmi_window_zoom_resize_1_4">১/৪</string>
     <string name="tv_hdmi_window_zoom_resize_1_8">১/৮</string>
+    <string name="tv_hdmi_window_zoom_resize_9_21">৯/২১</string>
+    <string name="tv_hdmi_window_zoom_resize_9_32">৯/৩২</string>
     <string name="tv_hdmi_window_zoom_position_top">উপরে</string>
     <string name="tv_hdmi_window_zoom_position_middle">মাঝখানে</string>
     <string name="tv_hdmi_window_zoom_position_bottom">নীচে</string>

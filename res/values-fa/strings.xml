@@ -234,6 +234,8 @@
     <string name="tv_hdmi_window_zoom_resize_full_screen">تمام‌صفحه</string>
     <string name="tv_hdmi_window_zoom_resize_1_4">۱/۴</string>
     <string name="tv_hdmi_window_zoom_resize_1_8">۱/۸</string>
+    <string name="tv_hdmi_window_zoom_resize_9_21">۹/۲۱</string>
+    <string name="tv_hdmi_window_zoom_resize_9_32">۹/۳۲</string>
     <string name="tv_hdmi_window_zoom_position_top">بالا</string>
     <string name="tv_hdmi_window_zoom_position_middle">وسط</string>
     <string name="tv_hdmi_window_zoom_position_bottom">پایین</string>

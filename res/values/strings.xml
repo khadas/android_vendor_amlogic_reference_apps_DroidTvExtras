@@ -238,6 +238,8 @@
     <string name="tv_hdmi_window_zoom_resize_full_screen">Full Screen</string>
     <string name="tv_hdmi_window_zoom_resize_1_4">1/4</string>
     <string name="tv_hdmi_window_zoom_resize_1_8">1/8</string>
+    <string name="tv_hdmi_window_zoom_resize_9_21">9/21</string>
+    <string name="tv_hdmi_window_zoom_resize_9_32">9/32</string>
     <string name="tv_hdmi_window_zoom_position_top">Top</string>
     <string name="tv_hdmi_window_zoom_position_middle">Middle</string>
     <string name="tv_hdmi_window_zoom_position_bottom">Bottom</string>

@@ -326,6 +326,12 @@ public class DroidSettingsModeFragment extends SettingsPreferenceFragment
                 case 2:
                     action = "action.hdmizoom.8";
                     break;
+                case 3:
+                    action = "action.hdmizoom.219";
+                    break;
+                case 4:
+                    action = "action.hdmizoom.329";
+                    break;
                 default:
                     action = "action.hdmizoom.10";
                     break;

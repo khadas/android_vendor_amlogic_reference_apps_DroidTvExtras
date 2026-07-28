@@ -70,6 +70,12 @@ public class HdmiWindowZoomFragment extends SettingsPreferenceFragment
                 case 2: // 1/8
                     action = "action.hdmizoom.8";
                     break;
+                case 3: // 9/21
+                    action = "action.hdmizoom.219";
+                    break;
+                case 4: // 9/32
+                    action = "action.hdmizoom.329";
+                    break;
             }
         } else if (TextUtils.equals(preference.getKey(), KEY_POSITION)) {
 
