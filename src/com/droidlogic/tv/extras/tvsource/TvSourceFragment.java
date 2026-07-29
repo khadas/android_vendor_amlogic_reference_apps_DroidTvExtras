@@ -408,6 +408,11 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                     continue;
                 }
 
+                if (!input.isHardwareInput()) {
+                    logDebug(TAG, true, "Skip non-hardware input: " + input.getId());
+                    continue;
+                }
+
                 int deviceId = DroidLogicTvUtils.getHardwareDeviceId(input);
                 if (!isSoundBarModeEnabled
                         && (deviceId == DroidLogicTvUtils.DEVICE_ID_SPDIF
