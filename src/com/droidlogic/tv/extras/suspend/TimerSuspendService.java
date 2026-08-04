@@ -23,6 +23,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.PowerManager;
 import android.os.SystemClock;
+import android.hardware.input.InputManager;
 import android.view.InputEvent;
 import android.view.KeyEvent;
 import android.view.View;
@@ -152,14 +153,18 @@ public class TimerSuspendService extends Service {
         }
     }
 
-    private void getInjectInputEvent(InputEvent keyevent, int mode) {
+    private void injectInputEvent(InputEvent event) {
         try {
-            Class<?> cls = Class.forName("android.hardware.input.InputManager");
-            Method constructor = cls.getMethod("getInstance");
-            Method method = cls.getMethod("injectInputEvent", InputEvent.class, int.class);
-            method.invoke(constructor.invoke(null), keyevent, mode);
-        } catch(Exception e) {
-            e.printStackTrace();
+            InputManager inputManager = getSystemService(InputManager.class);
+            if (inputManager == null) {
+                logDebug(TAG, true, "injectInputEvent failed: InputManager is null");
+                return;
+            }
+
+            Method injectMethod = InputManager.class.getMethod("injectInputEvent", InputEvent.class, int.class);
+            injectMethod.invoke(inputManager, event, TimerSuspendService.INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH);
+        } catch (Exception e) {
+            logDebug(TAG, true, "injectInputEvent failed: " + e);
         }
     }
 
@@ -249,10 +254,8 @@ public class TimerSuspendService extends Service {
             return;
         }
         long now = SystemClock.uptimeMillis();
-        KeyEvent down = new KeyEvent(now, now, KeyEvent.ACTION_DOWN, DroidLogicKeyEvent.KEYCODE_POWER, 0);
-        KeyEvent up = new KeyEvent(now, now, KeyEvent.ACTION_UP, DroidLogicKeyEvent.KEYCODE_POWER, 0);
-        getInjectInputEvent(down, INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH);
-        getInjectInputEvent(up, INJECT_INPUT_EVENT_MODE_WAIT_FOR_FINISH);
+        injectInputEvent(new KeyEvent(now, now, KeyEvent.ACTION_DOWN, DroidLogicKeyEvent.KEYCODE_POWER, 0));
+        injectInputEvent(new KeyEvent(now, now, KeyEvent.ACTION_UP, DroidLogicKeyEvent.KEYCODE_POWER, 0));
     }
 
     private boolean isSystemScreenOn() {
