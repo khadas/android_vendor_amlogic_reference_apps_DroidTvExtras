@@ -434,7 +434,7 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                 Preference sourcePreference = new Preference(themedContext);
                 sourcePreference.setKey(input.getId());
                 sourcePreference.setPersistent(false);
-                sourcePreference.setIcon(getIcon(input, isInputEnabled(input, hdmiList)));
+                sourcePreference.setIcon(getIcon(input, isInputEnabled(input)));
                 sourcePreference.setTitle(getTitle(themedContext, input, audioSystem, hdmiList));
                 preferenceList.add(sourcePreference);
                 addSpecificDtv(themedContext, input, preferenceList);
@@ -615,7 +615,33 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
                 + ", label = " + label + ", customLabel = " + customLabel);
         if (input.isPassthroughInput()) {
             int portId = DroidLogicTvUtils.getPortId(input);
-            if (audioSystem != null && audioSystem.getPortId() == portId) {
+            boolean isSubBoardPresent = isSwitchBoardConnected();
+            if (isSubBoardPresent) {
+                boolean isPortConnected = isSwitchPortConnected(portId);
+                if (isPortConnected) {
+                    HdmiDeviceInfo playbackDevice = getPlaybackHdmiDeviceByPort(portId, hdmiList);
+                    if (playbackDevice != null) {
+                        if (isDirectConnectAddress(playbackDevice.getPhysicalAddress())) {
+                            title = playbackDevice.getDisplayName();
+                            if (TextUtils.isEmpty(title)) {
+                                title = getDefaultDeviceName(playbackDevice.getLogicalAddress());
+                            }
+                        } else {
+                            if (audioSystem != null && audioSystem.getPortId() == portId) {
+                                title = audioSystem.getDisplayName();
+                                if (TextUtils.isEmpty(title)) {
+                                    title = getDefaultDeviceName(audioSystem.getLogicalAddress());
+                                }
+                            }
+                        }
+                    } else if (audioSystem != null && audioSystem.getPortId() == portId) {
+                        title = audioSystem.getDisplayName();
+                        if (TextUtils.isEmpty(title)) {
+                            title = getDefaultDeviceName(audioSystem.getLogicalAddress());
+                        }
+                    }
+                }
+            } else if (audioSystem != null && audioSystem.getPortId() == portId) {
                 // there is an audiosystem connected.
                 title = audioSystem.getDisplayName();
                 if (title != null && title.length() == 0) {
@@ -638,6 +664,28 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
         }
         logDebug(TAG, true, "getTitle " + title);
         return title;
+    }
+
+    private boolean isDirectConnectAddress(int physicalAddress) {
+        return (physicalAddress & 0xF000) == physicalAddress;
+
+    }
+
+    private HdmiDeviceInfo getPlaybackHdmiDeviceByPort(int portId, List<HdmiDeviceInfo> hdmiList) {
+        if (hdmiList == null) {
+            return null;
+        }
+        for (HdmiDeviceInfo info : hdmiList) {
+            if (info.getPortId() == portId && info.getDeviceType() == HdmiDeviceInfo.DEVICE_PLAYBACK) {
+                return info;
+            }
+        }
+        for (HdmiDeviceInfo info : hdmiList) {
+            if (info.getPortId() == portId && info.getDeviceType() != HdmiDeviceInfo.DEVICE_AUDIO_SYSTEM) {
+                return info;
+            }
+        }
+        return null;
     }
 
     private CharSequence getTitleForTuner(Context themedContext, String packageName, CharSequence label, TvInputInfo input) {
@@ -701,10 +749,6 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
     }
 
     private boolean isInputEnabled(TvInputInfo input) {
-        return isInputEnabled(input, null);
-    }
-
-    private boolean isInputEnabled(TvInputInfo input, List<HdmiDeviceInfo> hdmiList) {
         HdmiDeviceInfo hdmiInfo = input.getHdmiDeviceInfo();
         if (hdmiInfo != null && !TextUtils.isEmpty(input.getParentId())) {
             logDebug(TAG, false, "isInputEnabled:  hdmiInfo=" + hdmiInfo);
@@ -713,15 +757,6 @@ public class TvSourceFragment extends SettingsPreferenceFragment {
 
         if (mIsSwitchBoardConnected && input.getType() == TvInputInfo.TYPE_HDMI) {
             int portId = DroidLogicTvUtils.getPortId(input);
-            if (hdmiList != null) {
-                for (HdmiDeviceInfo info : hdmiList) {
-                    if (info != null && info.getPortId() == portId) {
-                        logDebug(TAG, true, "isInputEnabled: found connected CEC device on port "
-                            + portId + ": " + info);
-                        return true;
-                    }
-                }
-            }
             boolean isPortConnected = isSwitchPortConnected(portId);
             return isPortConnected;
         }
